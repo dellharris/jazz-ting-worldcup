@@ -43,17 +43,17 @@
     background:var(--brown);
   }
   .hero-img{
-    position:absolute;inset:0;width:100%;height:100%;
-    object-fit:cover;object-position:center 22%; /* faces, not midsection */
-    transform:scale(1.06);
+    position:absolute;top:0;left:0;width:100%;height:60%;
+    object-fit:cover;object-position:center 14%; /* faces band, pulled back, no pixel stretch */
+    transform:scale(1.01);
     animation:slowzoom 18s ease-in-out infinite alternate;
     z-index:-3;
   }
-  @keyframes slowzoom{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.14) translateY(-1.5%)}}
+  @keyframes slowzoom{from{transform:scale(1.01)}to{transform:scale(1.045)}}
   .hero::before{ /* warm rose wash + legibility gradient */
-    content:"";position:absolute;inset:0;z-index:-2;
+    content:"";position:absolute;top:0;left:0;width:100%;height:60%;z-index:-2;
     background:
-      linear-gradient(180deg,rgba(67,35,45,.28) 0%,rgba(67,35,45,0) 34%,rgba(67,35,45,.72) 78%,rgba(67,35,45,.94) 100%),
+      linear-gradient(180deg,rgba(67,35,45,.18) 0%,rgba(67,35,45,0) 40%,rgba(67,35,45,.55) 82%,var(--brown) 100%),
       linear-gradient(90deg,rgba(212,142,132,.18),rgba(217,160,91,.12) 55%,rgba(67,35,45,.18));
     mix-blend-mode:multiply;
   }
@@ -82,7 +82,7 @@
   }
   .badge b{color:var(--red)}
 
-  .hero-copy{position:relative;z-index:2;padding:120px clamp(20px,5vw,58px) 42px;color:#fff;width:100%}
+  .hero-copy{position:relative;z-index:2;padding:min(58vh,520px) clamp(20px,5vw,58px) 42px;color:#fff;width:100%}
   .kicker{color:var(--pink-soft);font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
   h1{
     font-family:'Oswald','Arial Narrow',sans-serif;
@@ -194,7 +194,9 @@
     .stat{border-bottom:1px solid #e8c4ae}
     .grid,.links{grid-template-columns:1fr}
     .fine{text-align:left}
-    .hero{min-height:88vh}
+    .hero{min-height:0}
+    .hero-img,.hero::before{height:42vh}
+    .hero-copy{padding-top:44vh}
     .vertical{display:none}
   }
   @media(prefers-reduced-motion:reduce){
@@ -206,7 +208,7 @@
 <body>
 <main>
   <section class="hero">
-    <img class="hero-img" src="artwork-hero.jpg" alt="Use Your Heart album artwork — a vintage faded photograph of a couple leaning on a car">
+    <img class="hero-img" src="artwork.jpg" alt="Use Your Heart album artwork — a vintage faded photograph of a couple leaning on a car">
     <div class="badge">Everyday People Radio <b>011</b></div>
     <div class="vertical">Use Your Heart</div>
     <div class="hero-copy">
