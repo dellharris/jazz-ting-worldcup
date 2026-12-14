@@ -9,20 +9,31 @@
 <meta property="og:description" content="11.8K+ streams across platforms. 496 Shazams. Track 6 on Everyday People Radio 011. Rinse FM UK. Kfm Cape Town. DJ pack inside.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://radio.dellharris.com/heart/artwork.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pink:#e7a7a2; --pink-soft:#f4cfc9; --rose:#c94f42; --red:#d63a1f;
-    --cream:#f7ecdc; --paper:#fff7ea; --brown:#2b1712; --ink:#1d100c;
-    --gold:#e9a13b;
+    /* Palette sampled from the artwork — see DESIGN.md */
+    --pink:#eaafab;        /* Frame Blush */
+    --pink-soft:#f2c9b7;   /* faded highlight */
+    --rose:#d48e84;        /* Faded Rose */
+    --brick:#7d4048;       /* Brick Plum */
+    --red:#c94f42;         /* Clutch Red */
+    --cream:#fae3ca;       /* Sun Cream */
+    --paper:#fceed7;       /* Paper Cream */
+    --brown:#43232d;       /* Car Plum */
+    --ink:#43232d;
+    --gold:#d9a05b;        /* Sedan Gold */
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0;background:var(--pink);color:var(--ink);
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:'Archivo',Arial,Helvetica,sans-serif;
     border:14px solid var(--pink);
   }
-  main{max-width:1180px;margin:0 auto;background:var(--cream);box-shadow:0 24px 70px rgba(43,23,18,.35)}
+  main{max-width:1180px;margin:0 auto;background:var(--cream);box-shadow:0 24px 70px rgba(67,35,45,.35)}
 
   /* ---------- HERO : artwork as image layer ---------- */
   .hero{
@@ -42,8 +53,8 @@
   .hero::before{ /* warm rose wash + legibility gradient */
     content:"";position:absolute;inset:0;z-index:-2;
     background:
-      linear-gradient(180deg,rgba(43,23,18,.28) 0%,rgba(43,23,18,0) 34%,rgba(43,23,18,.72) 78%,rgba(29,16,12,.94) 100%),
-      linear-gradient(90deg,rgba(201,79,66,.42),rgba(233,161,59,.10) 55%,rgba(43,23,18,.18));
+      linear-gradient(180deg,rgba(67,35,45,.28) 0%,rgba(67,35,45,0) 34%,rgba(67,35,45,.72) 78%,rgba(67,35,45,.94) 100%),
+      linear-gradient(90deg,rgba(212,142,132,.45),rgba(217,160,91,.12) 55%,rgba(67,35,45,.18));
     mix-blend-mode:multiply;
   }
   .hero::after{ /* film grain */
@@ -54,6 +65,7 @@
   @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-13px)}75%{transform:translate(-8px,-6px)}100%{transform:translate(0,0)}}
 
   .vertical{
+    font-family:'Oswald','Arial Narrow',sans-serif;
     position:absolute;top:26px;right:22px;z-index:2;
     writing-mode:vertical-rl;transform:rotate(180deg);
     color:#fff;font-weight:900;letter-spacing:.34em;
@@ -73,22 +85,24 @@
   .hero-copy{position:relative;z-index:2;padding:120px clamp(20px,5vw,58px) 42px;color:#fff;width:100%}
   .kicker{color:var(--pink-soft);font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
   h1{
+    font-family:'Oswald','Arial Narrow',sans-serif;
     margin:10px 0 6px;text-transform:uppercase;letter-spacing:-.035em;line-height:.86;
     font-size:clamp(58px,12vw,138px);font-weight:900;
     text-shadow:0 6px 34px rgba(0,0,0,.45);
   }
   h1 .heart{color:var(--pink);-webkit-text-stroke:2px #fff2}
-  .artist{font-size:clamp(24px,4.4vw,46px);font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+  .artist{
+    font-family:'Oswald','Arial Narrow',sans-serif;font-size:clamp(24px,4.4vw,46px);font-weight:900;letter-spacing:.03em;text-transform:uppercase}
   .artist span{color:var(--gold)}
   .sub{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,2.7vw,27px);max-width:680px;opacity:.95}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
   .btn{
     display:inline-block;padding:16px 24px;border-radius:999px;text-decoration:none;font-weight:900;
     background:var(--red);color:#fff;border:2px solid var(--red);
-    box-shadow:0 14px 30px rgba(214,58,31,.42);
+    box-shadow:0 14px 30px rgba(212,142,132,.45);
     transition:transform .18s ease, box-shadow .18s ease;
   }
-  .btn:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 20px 38px rgba(214,58,31,.5)}
+  .btn:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 20px 38px rgba(201,79,66,.5)}
   .btn.ghost{background:rgba(255,247,234,.12);color:#fff;border-color:#fff;backdrop-filter:blur(6px)}
 
   /* equalizer */
@@ -102,24 +116,26 @@
 
   /* ---------- TICKER ---------- */
   .ticker{overflow:hidden;background:var(--brown);color:var(--cream);padding:13px 0;border-top:4px solid var(--gold)}
-  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+  .ticker-track{
+    font-family:'Oswald','Arial Narrow',sans-serif;display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
   .ticker span{padding:0 18px}
   .ticker b{color:var(--pink)}
   @keyframes tick{to{transform:translateX(-50%)}}
 
   /* ---------- STATS ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper)}
-  .stat{padding:26px 20px;border-right:1px solid #e3cdb4;transition:background .2s ease,transform .2s ease}
+  .stat{padding:26px 20px;border-right:1px solid #e8c4ae;transition:background .2s ease,transform .2s ease}
   .stat:last-child{border-right:0}
   .stat:hover{background:var(--pink-soft);transform:translateY(-4px)}
-  .num{font-size:clamp(38px,6vw,62px);font-weight:900;line-height:1;color:var(--brown)}
+  .num{
+    font-family:'Oswald','Arial Narrow',sans-serif;font-size:clamp(38px,6vw,62px);font-weight:900;line-height:1;color:var(--brown)}
   .num em{color:var(--red);font-style:normal}
   .label{font-weight:800;text-transform:uppercase;margin-top:9px;line-height:1.3;font-size:14px}
 
   /* ---------- RADIO ---------- */
   .radio{
     position:relative;overflow:hidden;color:#fff;
-    background:linear-gradient(120deg,var(--red),var(--rose) 55%,#8f2f24);
+    background:linear-gradient(120deg,var(--red),#b0524a 55%,var(--brick));
     padding:36px clamp(20px,5vw,48px);
   }
   .radio::after{
@@ -127,7 +143,8 @@
     font-size:clamp(80px,15vw,170px);font-weight:900;letter-spacing:-.03em;
     color:rgba(255,255,255,.13);line-height:1;pointer-events:none;
   }
-  .radio h2,.section h2{margin:0 0 14px;font-size:clamp(32px,5.4vw,56px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em}
+  .radio h2,.section h2{
+    font-family:'Oswald','Arial Narrow',sans-serif;margin:0 0 14px;font-size:clamp(32px,5.4vw,56px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em}
   .radio p{font-size:clamp(18px,2.6vw,25px);line-height:1.4;margin:8px 0;position:relative;z-index:1}
   .pill{display:inline-block;background:#fff;color:var(--red);border-radius:999px;padding:3px 12px;font-weight:900}
 
@@ -141,11 +158,12 @@
   ul{padding-left:22px}
   li{margin-bottom:12px}
   li::marker{color:var(--red)}
-  .big{font-size:clamp(40px,6vw,66px);font-weight:900;line-height:1;color:var(--brown)}
+  .big{
+    font-family:'Oswald','Arial Narrow',sans-serif;font-size:clamp(40px,6vw,66px);font-weight:900;line-height:1;color:var(--brown)}
   .big span{color:var(--red)}
   .art-thumb{
     width:100%;border:10px solid var(--pink);display:block;margin:6px 0 20px;
-    transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(43,23,18,.35);
+    transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(67,35,45,.35);
     transition:transform .25s ease;
   }
   .art-thumb:hover{transform:rotate(0deg) scale(1.015)}
@@ -173,7 +191,7 @@
   @media(max-width:760px){
     body{border-width:8px}
     .stats{grid-template-columns:1fr 1fr}
-    .stat{border-bottom:1px solid #e3cdb4}
+    .stat{border-bottom:1px solid #e8c4ae}
     .grid,.links{grid-template-columns:1fr}
     .fine{text-align:left}
     .hero{min-height:88vh}
