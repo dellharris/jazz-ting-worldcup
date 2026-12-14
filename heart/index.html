@@ -8,77 +8,229 @@
 <meta property="og:title" content="Use Your Heart — Dell Harris × Decoteau">
 <meta property="og:description" content="Track 6 on Everyday People Radio 011. Rinse FM UK. Kfm Cape Town. 496 Shazams. DJ pack inside.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://radio.dellharris.com/heart/artwork.jpg">
 <style>
-  :root{--cream:#f3ead9;--ink:#111;--red:#d63a1f;--paper:#fffaf0}
+  :root{
+    --pink:#e7a7a2; --pink-soft:#f4cfc9; --rose:#c94f42; --red:#d63a1f;
+    --cream:#f7ecdc; --paper:#fff7ea; --brown:#2b1712; --ink:#1d100c;
+    --gold:#e9a13b;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-  main{max-width:1080px;margin:0 auto;padding:28px 18px 56px}
-  .hero{background:var(--ink);color:var(--cream);border-top:14px solid var(--red);padding:34px clamp(20px,5vw,54px) 40px}
-  .kicker{color:#ff7a5c;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
-  h1{font-size:clamp(52px,11vw,118px);line-height:.9;margin:14px 0 10px;letter-spacing:-.04em;text-transform:uppercase}
-  .artist{font-size:clamp(24px,4vw,42px);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-  .artist span{color:var(--red)}
-  .sub{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,2.6vw,26px);opacity:.92}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .btn{display:inline-block;padding:15px 20px;background:var(--red);color:white;text-decoration:none;font-weight:800;border:2px solid var(--red)}
-  .btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink);background:var(--paper)}
-  .stat{padding:20px;border-right:1px solid var(--ink)}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--pink);color:var(--ink);
+    font-family:Arial,Helvetica,sans-serif;
+    border:14px solid var(--pink);
+  }
+  main{max-width:1180px;margin:0 auto;background:var(--cream);box-shadow:0 24px 70px rgba(43,23,18,.35)}
+
+  /* ---------- HERO : artwork as image layer ---------- */
+  .hero{
+    position:relative;overflow:hidden;isolation:isolate;
+    min-height:min(92vh,860px);
+    display:flex;align-items:flex-end;
+    background:var(--brown);
+  }
+  .hero-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 38%;
+    transform:scale(1.06);
+    animation:slowzoom 18s ease-in-out infinite alternate;
+    z-index:-3;
+  }
+  @keyframes slowzoom{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.14) translateY(-1.5%)}}
+  .hero::before{ /* warm rose wash + legibility gradient */
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      linear-gradient(180deg,rgba(43,23,18,.28) 0%,rgba(43,23,18,0) 34%,rgba(43,23,18,.72) 78%,rgba(29,16,12,.94) 100%),
+      linear-gradient(90deg,rgba(201,79,66,.42),rgba(233,161,59,.10) 55%,rgba(43,23,18,.18));
+    mix-blend-mode:multiply;
+  }
+  .hero::after{ /* film grain */
+    content:"";position:absolute;inset:-40px;z-index:-1;pointer-events:none;opacity:.20;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    animation:grain 1.1s steps(4) infinite;
+  }
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-13px)}75%{transform:translate(-8px,-6px)}100%{transform:translate(0,0)}}
+
+  .vertical{
+    position:absolute;top:26px;right:22px;z-index:2;
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    color:#fff;font-weight:900;letter-spacing:.34em;
+    font-size:clamp(15px,2.4vw,24px);text-transform:uppercase;
+    text-shadow:0 2px 18px rgba(0,0,0,.45);
+  }
+  .badge{
+    position:absolute;top:26px;left:26px;z-index:2;
+    background:var(--cream);color:var(--brown);
+    padding:10px 14px;border-radius:999px;
+    font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;
+    box-shadow:0 10px 26px rgba(0,0,0,.30);
+    transform:rotate(-2deg);
+  }
+  .badge b{color:var(--red)}
+
+  .hero-copy{position:relative;z-index:2;padding:120px clamp(20px,5vw,58px) 42px;color:#fff;width:100%}
+  .kicker{color:var(--pink-soft);font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+  h1{
+    margin:10px 0 6px;text-transform:uppercase;letter-spacing:-.035em;line-height:.86;
+    font-size:clamp(58px,12vw,138px);font-weight:900;
+    text-shadow:0 6px 34px rgba(0,0,0,.45);
+  }
+  h1 .heart{color:var(--pink);-webkit-text-stroke:2px #fff2}
+  .artist{font-size:clamp(24px,4.4vw,46px);font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+  .artist span{color:var(--gold)}
+  .sub{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,2.7vw,27px);max-width:680px;opacity:.95}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+  .btn{
+    display:inline-block;padding:16px 24px;border-radius:999px;text-decoration:none;font-weight:900;
+    background:var(--red);color:#fff;border:2px solid var(--red);
+    box-shadow:0 14px 30px rgba(214,58,31,.42);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 20px 38px rgba(214,58,31,.5)}
+  .btn.ghost{background:rgba(255,247,234,.12);color:#fff;border-color:#fff;backdrop-filter:blur(6px)}
+
+  /* equalizer */
+  .eq{display:flex;gap:4px;align-items:flex-end;height:34px;margin-left:6px}
+  .eq i{display:block;width:6px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--red));animation:eq 0.9s ease-in-out infinite alternate}
+  .eq i:nth-child(1){height:40%;animation-delay:0s}.eq i:nth-child(2){height:85%;animation-delay:.15s}
+  .eq i:nth-child(3){height:55%;animation-delay:.3s}.eq i:nth-child(4){height:100%;animation-delay:.45s}
+  .eq i:nth-child(5){height:65%;animation-delay:.6s}.eq i:nth-child(6){height:90%;animation-delay:.75s}
+  .eq i:nth-child(7){height:45%;animation-delay:.9s}
+  @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+
+  /* ---------- TICKER ---------- */
+  .ticker{overflow:hidden;background:var(--brown);color:var(--cream);padding:13px 0;border-top:4px solid var(--gold)}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+  .ticker span{padding:0 18px}
+  .ticker b{color:var(--pink)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper)}
+  .stat{padding:26px 20px;border-right:1px solid #e3cdb4;transition:background .2s ease,transform .2s ease}
   .stat:last-child{border-right:0}
-  .num{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1}
+  .stat:hover{background:var(--pink-soft);transform:translateY(-4px)}
+  .num{font-size:clamp(38px,6vw,62px);font-weight:900;line-height:1;color:var(--brown)}
   .num em{color:var(--red);font-style:normal}
-  .label{font-weight:800;text-transform:uppercase;margin-top:8px;line-height:1.25}
-  .radio{background:var(--red);color:white;padding:28px clamp(20px,5vw,44px);margin-top:18px}
-  .radio h2,.section h2{margin:0 0 14px;font-size:clamp(30px,5vw,52px);line-height:1;text-transform:uppercase}
-  .radio p{font-size:clamp(18px,2.6vw,25px);line-height:1.35;margin:8px 0}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-  .section{background:var(--paper);border:3px solid var(--ink);padding:28px}
-  .section.dark{background:var(--ink);color:var(--cream)}
-  .eyebrow{color:var(--red);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
-  .section p,.section li{font-size:19px;line-height:1.45}
+  .label{font-weight:800;text-transform:uppercase;margin-top:9px;line-height:1.3;font-size:14px}
+
+  /* ---------- RADIO ---------- */
+  .radio{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(120deg,var(--red),var(--rose) 55%,#8f2f24);
+    padding:36px clamp(20px,5vw,48px);
+  }
+  .radio::after{
+    content:"ON AIR";position:absolute;right:-8px;bottom:-26px;
+    font-size:clamp(80px,15vw,170px);font-weight:900;letter-spacing:-.03em;
+    color:rgba(255,255,255,.13);line-height:1;pointer-events:none;
+  }
+  .radio h2,.section h2{margin:0 0 14px;font-size:clamp(32px,5.4vw,56px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em}
+  .radio p{font-size:clamp(18px,2.6vw,25px);line-height:1.4;margin:8px 0;position:relative;z-index:1}
+  .pill{display:inline-block;background:#fff;color:var(--red);border-radius:999px;padding:3px 12px;font-weight:900}
+
+  /* ---------- SECTIONS ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .section{background:var(--paper);padding:34px clamp(20px,4vw,40px)}
+  .section.dark{background:var(--brown);color:var(--cream)}
+  .eyebrow{color:var(--red);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+  .dark .eyebrow{color:var(--gold)}
+  .section p,.section li{font-size:19px;line-height:1.5}
   ul{padding-left:22px}
-  .big{font-size:clamp(38px,6vw,64px);font-weight:900;line-height:1}
+  li{margin-bottom:12px}
+  li::marker{color:var(--red)}
+  .big{font-size:clamp(40px,6vw,66px);font-weight:900;line-height:1;color:var(--brown)}
   .big span{color:var(--red)}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-  .links a{border:2px solid var(--ink);padding:16px;color:var(--ink);text-decoration:none;font-weight:800;background:var(--paper)}
-  .links a:first-child{background:var(--red);border-color:var(--red);color:white}
-  footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;font-weight:800}
-  .fine{font-weight:400;opacity:.72;max-width:520px;text-align:right}
-  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--ink)}.grid,.links{grid-template-columns:1fr}.fine{text-align:left}}
+  .art-thumb{
+    width:100%;border:10px solid var(--pink);display:block;margin:6px 0 20px;
+    transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(43,23,18,.35);
+    transition:transform .25s ease;
+  }
+  .art-thumb:hover{transform:rotate(0deg) scale(1.015)}
+
+  /* ---------- LINKS ---------- */
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px;background:var(--cream)}
+  .links a{
+    border:2px solid var(--brown);border-radius:16px;padding:18px;color:var(--brown);
+    text-decoration:none;font-weight:900;background:var(--paper);
+    transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .links a:hover{transform:translateY(-3px) rotate(-.4deg);background:var(--pink-soft)}
+  .links a:first-child{background:var(--red);border-color:var(--red);color:#fff;font-size:20px}
+  .links a:first-child:hover{background:var(--rose)}
+
+  footer{
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding:26px clamp(20px,5vw,48px) 34px;background:var(--brown);color:var(--cream);font-weight:800;line-height:1.6;
+  }
+  .fine{font-weight:400;opacity:.75;max-width:520px;text-align:right}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    body{border-width:8px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-bottom:1px solid #e3cdb4}
+    .grid,.links{grid-template-columns:1fr}
+    .fine{text-align:left}
+    .hero{min-height:88vh}
+    .vertical{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero-img,.hero::after,.ticker-track,.eq i{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
 </style>
 </head>
 <body>
 <main>
   <section class="hero">
-    <div class="kicker">Everyday People Radio 011 · Apple Music DJ Mix</div>
-    <h1>Use Your Heart</h1>
-    <div class="artist">Dell Harris <span>×</span> Decoteau</div>
-    <p class="sub">Track 6 in Decoteau’s mix, with chart, radio, streaming and Shazam proof.</p>
-    <div class="cta">
-      <a class="btn" href="https://github.com/dellharris/useyourheart/releases/download/v1.0.0/use-your-heart-rukus-pack.zip">Download DJ Pack</a>
-      <a class="btn ghost" href="https://music.apple.com/us/album/everyday-people-radio-011-decoteau-dj-mix/1763893656">Listen on Apple Music</a>
+    <img class="hero-img" src="artwork.jpg" alt="Use Your Heart album artwork — a vintage faded photograph of a couple leaning on a car">
+    <div class="badge">Everyday People Radio <b>011</b></div>
+    <div class="vertical">Use Your Heart</div>
+    <div class="hero-copy">
+      <div class="kicker">Apple Music DJ Mix · Track 6</div>
+      <h1>Use Your<br><span class="heart">Heart</span></h1>
+      <div class="artist">Dell Harris <span>×</span> Decoteau</div>
+      <p class="sub">The amapiano record that slipped through the cracks — Rinse FM UK, Kfm Cape Town, and still climbing.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/dellharris/useyourheart/releases/download/v1.0.0/use-your-heart-rukus-pack.zip">Download DJ Pack</a>
+        <a class="btn ghost" href="https://music.apple.com/us/album/everyday-people-radio-011-decoteau-dj-mix/1763893656">Listen on Apple Music</a>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
     </div>
   </section>
 
-  <section class="stats" aria-label="Highlights">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Cape Town <b>●</b></span><span>London <b>●</b></span><span>496 Shazams <b>●</b></span><span>#46 UK iTunes Jazz <b>●</b></span><span>Everyday People Radio 011 <b>●</b></span><span>Amapiano <b>●</b></span><span>Afro House <b>●</b></span>
+      <span>Cape Town <b>●</b></span><span>London <b>●</b></span><span>496 Shazams <b>●</b></span><span>#46 UK iTunes Jazz <b>●</b></span><span>Everyday People Radio 011 <b>●</b></span><span>Amapiano <b>●</b></span><span>Afro House <b>●</b></span>
+    </div>
+  </div>
+
+  <section class="stats reveal" aria-label="Highlights">
     <div class="stat"><div class="num"><em>#</em>6</div><div class="label">“Use Your Heart (Mixed)” in the mix</div></div>
     <div class="stat"><div class="num"><em>#</em>46</div><div class="label">UK iTunes Jazz Chart peak</div></div>
     <div class="stat"><div class="num">8</div><div class="label">Radio spins through Dec 12, 2026</div></div>
     <div class="stat"><div class="num">325.6K</div><div class="label">@everydayppl followers, checked Dec 14, 2026</div></div>
   </section>
 
-  <section class="radio">
+  <section class="radio reveal">
     <h2>8 Radio Spins</h2>
-    <p><strong>Kfm 94.5 — 3</strong> · Cape Town</p>
-    <p><strong>Rinse FM 106.8 — 1</strong> · London</p>
+    <p><span class="pill">Kfm 94.5 — 3</span> Cape Town</p>
+    <p><span class="pill">Rinse FM 106.8 — 1</span> London</p>
     <p>Top stations shown also include Free Radio SAIC, Chicago (1) · Scorch Radio 101.1 FM, Port of Spain (1) · IAAH Radio, Raeford (1).</p>
     <p>“Use Your Heart (Mixed)” · All-time through Dec 12, 2026 · Apple Music for Artists</p>
   </section>
 
   <div class="grid">
-    <section class="section">
+    <section class="section reveal">
       <div class="eyebrow">The Full Mix</div>
       <h2>An Apple Music placement in the Everyday People archive</h2>
+      <img class="art-thumb" src="artwork.jpg" alt="Use Your Heart single artwork">
       <ul>
         <li><em>Everyday People Radio 011: DeCoteau (DJ Mix)</em> — Apple Music, August 30, 2024; 23 tracks, 45 minutes. “Use Your Heart (Mixed)” is track 6.</li>
         <li>Listed as EP RADIO 011 in Everyday People’s official mix archive.</li>
@@ -89,7 +241,7 @@
       <p>Through Dec 12, 2026: <strong>2.7K Mixed + 943 original.</strong> Mixed top region shown: US 1,817. Original: 8 purchases.</p>
     </section>
 
-    <section class="section dark">
+    <section class="section dark reveal">
       <div class="eyebrow">The Track — Not The Full Mix</div>
       <h2>A record with a life of its own</h2>
       <ul>
@@ -98,10 +250,11 @@
         <li><strong>4,555 all-time Spotify streams</strong><br>Original single · Last 12 months: 571 streams · 187 listeners · 3.1 streams per listener</li>
         <li><strong>496 combined Shazams — original + Mixed</strong> through Dec 12, 2026.<br>249 original (US 117, UK 38, Japan 15, Canada 13, South Africa 13) + 247 Mixed (US 116, UK 38, Japan 15 shown).</li>
       </ul>
+      <p style="font-family:Georgia,serif;font-style:italic;font-size:22px">“We’re really close to breaking this record all the way open.”</p>
     </section>
   </div>
 
-  <section class="links" aria-label="Listen and proof links">
+  <section class="links reveal" aria-label="Listen and proof links">
     <a href="https://github.com/dellharris/useyourheart/releases/download/v1.0.0/use-your-heart-rukus-pack.zip">Download DJ Pack →</a>
     <a href="https://music.apple.com/us/album/everyday-people-radio-011-decoteau-dj-mix/1763893656">Apple Music — full mix →</a>
     <a href="https://www.everydayppl.nyc/mixes">Everyday People archive →</a>
@@ -115,5 +268,11 @@
     <div class="fine">Follower and Instagram counts as checked December 14, 2026. Full mix: Apple Music / Everyday People archive. Spotify link is the original single.</div>
   </footer>
 </main>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
