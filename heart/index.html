@@ -209,9 +209,47 @@
     .hero-img,.hero::after,.ticker-track,.eq i{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
   }
+
+  /* ===== Y2K / MySpace UX layer — same artwork colors, period controls ===== */
+  body{font-family:Verdana,Tahoma,Arial,sans-serif}
+  .topnav{background:linear-gradient(180deg,#7D4048,#43232D);color:#fff;font:700 11px Verdana,Tahoma,sans-serif;
+    padding:7px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:2px outset #EAAFAB;position:relative;z-index:5}
+  .topnav b{color:#D9A05B;letter-spacing:.06em}
+  .topnav a{color:#fff;text-decoration:underline}
+  .topnav .online{color:#7CFC00;margin-left:auto}
+  .btn{border-radius:3px!important;border:2px outset #ffd9d2!important;font-family:Verdana,Tahoma,sans-serif!important;
+    font-size:13px!important;font-weight:700;letter-spacing:.02em;padding:11px 18px!important;
+    background:linear-gradient(180deg,#e88a7a,#C94F42 45%,#a83a2f)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),2px 2px 0 rgba(0,0,0,.45)!important;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+  .btn:active{border-style:inset!important;transform:translate(1px,1px);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)!important}
+  .btn.ghost{background:linear-gradient(180deg,#6b4a55,#43232D 50%,#2e161e)!important;border-color:#EAAFAB!important}
+  .player{background:#FFF8F0;color:#43232D;border:2px outset #EAAFAB;max-width:430px;margin:18px 0 6px;
+    box-shadow:3px 3px 0 rgba(0,0,0,.4);font:11px Verdana,Tahoma,sans-serif}
+  .player .p-head{background:linear-gradient(180deg,#e88a7a,#C94F42);color:#fff;font-weight:700;padding:5px 8px;
+    display:flex;justify-content:space-between;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+  .player .p-body{display:flex;gap:10px;padding:9px;align-items:center}
+  .player img{width:58px;height:58px;object-fit:cover;border:1px solid #43232D}
+  .player .p-title{font-weight:700;font-size:12px}
+  .player .p-sub{color:#7D4048;margin:2px 0 7px}
+  .player .p-controls{display:flex;gap:6px;align-items:center}
+  .player button{font:700 11px Verdana,Tahoma,sans-serif;color:#43232D;cursor:pointer;border-radius:2px;
+    border:2px outset #fff;background:linear-gradient(180deg,#fff,#f3d9cf);padding:5px 12px}
+  .player button:active{border-style:inset}
+  .player .p-bar{flex:1;height:10px;border:1px inset #c9a294;background:#fff;position:relative}
+  .player .p-fill{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,#C94F42 0 6px,#D9A05B 6px 12px)}
+  .badge{border-radius:2px!important;border:2px outset #fff;font-family:Verdana,Tahoma,sans-serif!important;font-size:10px!important;transform:none!important}
+  .stats{border:2px outset #EAAFAB}
+  .stat{border:1px solid #d8b3a6!important;background:linear-gradient(180deg,#FFFDF9,#FFF1E6)}
+  .stat .label{font-family:Verdana,Tahoma,sans-serif;font-size:11px}
+  section h2,.panel h2{background:linear-gradient(180deg,#e88a7a,#C94F42);color:#fff!important;
+    font-family:Verdana,Tahoma,sans-serif!important;font-size:15px!important;letter-spacing:.04em;
+    padding:7px 10px;border:2px outset #ffd9d2;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+  .ticker{font-family:Verdana,Tahoma,sans-serif}
+  a{cursor:pointer}
 </style>
 </head>
 <body>
+<nav class="topnav"><b>dellharris.com</b><span>|</span><a href="https://radio.dellharris.com/">Home</a><span>|</span><a href="https://music.apple.com/us/album/everyday-people-radio-011-decoteau-dj-mix/1763893656">Music</a><span>|</span><a href="https://github.com/dellharris/useyourheart/releases/download/v1.0.0/use-your-heart-rukus-pack.zip">DJ Pack</a><span class="online">● ONLINE NOW</span></nav>
 <main>
   <section class="hero">
     <video class="hero-img" src="decoteau-live.mp4" poster="artwork.jpg" autoplay muted loop playsinline aria-label="Decoteau DJing live to a crowd under red neon"></video>
@@ -224,6 +262,23 @@
       <div class="artist">Dell Harris <span>×</span> Decoteau</div>
       <p class="sub">The amapiano record that slipped through the cracks — <strong>11.8K+ streams across platforms, 496 Shazams</strong>, Rinse FM UK, Kfm Cape Town, and still climbing.</p>
       <div class="cta">
+        
+        <div class="player">
+          <div class="p-head"><span>♪ NOW PLAYING</span><span>115 BPM</span></div>
+          <div class="p-body">
+            <img src="artwork.jpg" alt="Use Your Heart artwork">
+            <div style="flex:1">
+              <div class="p-title">Use Your Heart (Amapiano Mix)</div>
+              <div class="p-sub">Dell Harris &amp; Decoteau · plays: 11.8K+</div>
+              <div class="p-controls">
+                <button id="p-play" type="button">▶ Play</button>
+                <div class="p-bar"><div class="p-fill" id="p-fill"></div></div>
+                <span id="p-time">0:00</span>
+              </div>
+            </div>
+          </div>
+          <audio id="p-audio" src="preview.mp3" preload="none"></audio>
+        </div>
         <a class="btn" href="https://github.com/dellharris/useyourheart/releases/download/v1.0.0/use-your-heart-rukus-pack.zip">Download DJ Pack</a>
         <a class="btn ghost" href="https://music.apple.com/us/album/everyday-people-radio-011-decoteau-dj-mix/1763893656">Listen on Apple Music</a>
         <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -305,6 +360,13 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold: .12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<script>
+(function(){var a=document.getElementById('p-audio'),b=document.getElementById('p-play'),f=document.getElementById('p-fill'),t=document.getElementById('p-time');
+if(!a)return;b.onclick=function(){if(a.paused){a.play();b.textContent='❚❚ Pause'}else{a.pause();b.textContent='▶ Play'}};
+a.ontimeupdate=function(){if(a.duration){f.style.width=(a.currentTime/a.duration*100)+'%';
+var m=Math.floor(a.currentTime/60),s=Math.floor(a.currentTime%60);t.textContent=m+':'+(s<10?'0':'')+s}};
+a.onended=function(){b.textContent='▶ Play';f.style.width='0'}})();
 </script>
 </body>
 </html>
