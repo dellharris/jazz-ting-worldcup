@@ -12,14 +12,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DELL HARRIS — Signal Deck</title>
-<meta name="description" content="Dell Harris live stats: 9,000 combined audience across platforms, 381 lead-record Shazams, radio transmissions, and a 72-song catalog constellation. Data as of Dec 19, 2026.">
+<meta name="description" content="Dell Harris live stats: 12,840 combined audience across platforms, 381 lead-record Shazams, radio transmissions, and a 72-song catalog constellation. Data as of Dec 19, 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
   --void:#04050e; --ink:#eef1ff; --dim:#97a3d9;
-  --cyan:#4de8ff; --violet:#9d6bff; --magenta:#ff4dd8; --amber:#ffb84d; --green:#4dffb8; --red:#ff5d5d;
+  --cyan:#4de8ff; --violet:#9d6bff; --magenta:#ff4dd8; --amber:#ffb84d; --green:#4dffb8; --red:#ff5d5d; --blue:#4d9fff;
   --glass:rgba(18,22,54,.55); --line:rgba(130,165,255,.22);
   --grad:linear-gradient(92deg,var(--cyan),var(--violet) 52%,var(--magenta));
 }
@@ -71,10 +71,12 @@ main{position:relative;z-index:1;margin-left:264px;padding:26px 30px 70px;max-wi
 .ring.r2{inset:12.5%;border-color:rgba(157,107,255,.4)}
 .ring.r3{inset:25%;border-style:dashed;border-color:rgba(77,232,255,.35)}
 .ring.r4{inset:-4.5%;border-color:rgba(255,77,216,.14)}
+.ring.r5{inset:6.25%;border-color:rgba(77,159,255,.38)}
 .spin{position:absolute;inset:0;animation:rot 44s linear infinite}
 .spin.s2{inset:12.5%;animation-duration:29s;animation-direction:reverse}
 .spin.s3{inset:25%;animation-duration:62s}
 .spin.s4{inset:-4.5%;animation-duration:90s;animation-direction:reverse}
+.spin.s5{inset:6.25%;animation-duration:36s;animation-direction:reverse}
 @keyframes rot{to{transform:rotate(360deg)}}
 .sat{position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;box-shadow:0 0 22px currentColor}
 .sat::after{content:"";position:absolute;inset:-9px;border:1px solid currentColor;border-radius:50%;opacity:.45}
@@ -219,12 +221,13 @@ footer a:hover{color:#fff}
   <div class="hero">
     <div class="hero-grid">
     <div class="orbit" aria-hidden="true">
-      <div class="ring r4"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="ring r4"></div><div class="ring"></div><div class="ring r5"></div><div class="ring r2"></div><div class="ring r3"></div>
       <div class="spin s4"><div class="sat" style="color:var(--green);background:var(--green)"></div></div>
       <div class="spin"><div class="sat" style="color:var(--magenta);background:var(--magenta)"></div></div>
+      <div class="spin s5"><div class="sat" title="Facebook · 3,840 followers" style="color:var(--blue);background:var(--blue);width:20px;height:20px;margin-left:-10px;top:-10px"></div></div>
       <div class="spin s2"><div class="sat" style="color:var(--cyan);background:var(--cyan)"></div></div>
       <div class="spin s3"><div class="sat" style="color:var(--amber);background:var(--amber)"></div></div>
-      <div class="core"><div class="num" data-count="9000">0</div><div class="lbl">Combined audience in orbit</div></div>
+      <div class="core"><div class="num" data-count="12840">0</div><div class="lbl">Combined audience in orbit</div></div>
     </div>
     <figure class="reel-feature">
       <div class="reel-chip"><span class="dot"></span>Best performing reel</div>
@@ -243,10 +246,11 @@ footer a:hover{color:#fff}
     <div class="sec-head"><span class="idx">01</span><h2>The Orbit</h2><div class="rule"></div></div>
     <div class="row g-3">
       <div class="col-6 col-lg"><div class="gcard" style="--c:var(--magenta)"><div class="topline"></div><div class="chip">◎</div><div class="plat">Instagram</div><div class="big" data-count="5668">0</div><div class="sub">followers · 227 posts</div><div class="bar-track"><div class="bar-fill" data-bar="100"></div></div></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--blue)"><div class="topline"></div><div class="chip">f</div><div class="plat">Facebook</div><div class="big" data-count="3840">0</div><div class="sub">followers · second-biggest orbit</div><div class="bar-track"><div class="bar-fill" data-bar="68"></div></div></div></div>
       <div class="col-6 col-lg"><div class="gcard" style="--c:var(--amber)"><div class="topline"></div><div class="chip">☁</div><div class="plat">SoundCloud</div><div class="big" data-count="2987">0</div><div class="sub">followers · 57 tracks</div><div class="bar-track"><div class="bar-fill" data-bar="53"></div></div></div></div>
       <div class="col-6 col-lg"><div class="gcard" style="--c:var(--green)"><div class="topline"></div><div class="chip">♫</div><div class="plat">Spotify</div><div class="big" data-count="324">0</div><div class="sub">followers and climbing</div><div class="bar-track"><div class="bar-fill" data-bar="14"></div></div></div></div>
       <div class="col-6 col-lg"><div class="gcard" style="--c:var(--red)"><div class="topline"></div><div class="chip">▶</div><div class="plat">YouTube</div><div class="big" data-count="21214">0</div><div class="sub">views · 19 subscribers</div><span class="delta">▲ +941 views since Nov 24</span></div></div>
-      <div class="col-12 col-lg"><div class="gcard" style="--c:var(--violet)"><div class="topline"></div><div class="chip">✦</div><div class="plat">Deezer</div><div class="big" data-count="2">0</div><div class="sub">the first two. every orbit starts somewhere</div><div class="bar-track"><div class="bar-fill" data-bar="4"></div></div></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--violet)"><div class="topline"></div><div class="chip">✦</div><div class="plat">Deezer</div><div class="big" data-count="2">0</div><div class="sub">the first two. every orbit starts somewhere</div><div class="bar-track"><div class="bar-fill" data-bar="4"></div></div></div></div>
     </div>
   </section>
 
@@ -264,7 +268,7 @@ footer a:hover{color:#fff}
     <div class="row g-3">
       <div class="col-lg-7"><div class="gcard" style="--c:var(--cyan)"><div class="topline"></div>
         <div class="plat">Audience by platform</div>
-        <div class="sub mb-3">Where the 9,000 live — followers per platform, Dec 19, 2026</div>
+        <div class="sub mb-3">Where the 12,840 live — followers per platform, Dec 19, 2026</div>
         <div class="chart-wrap"><canvas id="platformChart"></canvas></div>
       </div></div>
       <div class="col-lg-5"><div class="gcard" style="--c:var(--magenta)"><div class="topline"></div>
@@ -306,7 +310,7 @@ footer a:hover{color:#fff}
 (function(){
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* ticker */
-  var items = ['<b>9,000</b> combined audience','<b>381</b> lead-record Shazams','<b>72</b> songs in the catalog',
+  var items = ['<b>12,840</b> combined audience','<b>381</b> lead-record Shazams','<b>72</b> songs in the catalog',
     '<b>33</b> radio detections','<b>21,214</b> YouTube views','Atlanta → the world','One signal · every frequency'];
   var half = items.map(function(s){return '&nbsp;&nbsp;✦&nbsp;&nbsp;'+s;}).join('');
   document.getElementById('ticker').innerHTML = half + half;
@@ -364,10 +368,10 @@ footer a:hover{color:#fff}
     function grad(hex){var g=pctx.createLinearGradient(0,0,0,290);
       g.addColorStop(0,hex);g.addColorStop(1,hex+'22');return g;}
     new Chart(pc,{type:'bar',
-      data:{labels:['Instagram','SoundCloud','Spotify','YouTube subs','Deezer'],
-        datasets:[{data:[5668,2987,324,19,2],
-          backgroundColor:[grad('#ff4dd8'),grad('#ffb84d'),grad('#4dffb8'),grad('#ff5d5d'),grad('#9d6bff')],
-          borderColor:['#ff4dd8','#ffb84d','#4dffb8','#ff5d5d','#9d6bff'],
+      data:{labels:['Instagram','Facebook','SoundCloud','Spotify','YouTube subs','Deezer'],
+        datasets:[{data:[5668,3840,2987,324,19,2],
+          backgroundColor:[grad('#ff4dd8'),grad('#4d9fff'),grad('#ffb84d'),grad('#4dffb8'),grad('#ff5d5d'),grad('#9d6bff')],
+          borderColor:['#ff4dd8','#4d9fff','#ffb84d','#4dffb8','#ff5d5d','#9d6bff'],
           borderWidth:1.5,borderRadius:12,barPercentage:.62}]},
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(10,13,40,.92)',borderColor:'rgba(130,165,255,.4)',borderWidth:1,
@@ -375,9 +379,9 @@ footer a:hover{color:#fff}
         scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(130,165,255,.1)'},border:{display:false},
           ticks:{callback:function(v){return v.toLocaleString('en-US');}}}}}});
     new Chart(document.getElementById('shareChart'),{type:'doughnut',
-      data:{labels:['Instagram 5,668','SoundCloud 2,987','Spotify 324','YouTube 19','Deezer 2'],
-        datasets:[{data:[5668,2987,324,19,2],
-          backgroundColor:['#ff4dd8','#ffb84d','#4dffb8','#ff5d5d','#9d6bff'],
+      data:{labels:['Instagram 5,668','Facebook 3,840','SoundCloud 2,987','Spotify 324','YouTube 19','Deezer 2'],
+        datasets:[{data:[5668,3840,2987,324,19,2],
+          backgroundColor:['#ff4dd8','#4d9fff','#ffb84d','#4dffb8','#ff5d5d','#9d6bff'],
           borderColor:'#0a0d2c',borderWidth:3,hoverOffset:12}]},
       options:{responsive:true,maintainAspectRatio:false,cutout:'68%',
         plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,borderRadius:3,usePointStyle:true,padding:14,font:{size:11}}},
