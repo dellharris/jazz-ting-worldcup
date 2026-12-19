@@ -113,6 +113,7 @@ main{position:relative;z-index:1;margin-left:264px;padding:26px 30px 70px;max-wi
   50%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 56px rgba(77,232,255,.42),0 0 110px rgba(255,77,216,.34)}}
 .reel-inner{border-radius:23px;overflow:hidden;background:rgba(8,10,32,.9);line-height:0}
 .reel-inner iframe{display:block;width:100%;aspect-ratio:330/592;border:0;background:#000}
+.reel-video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 .reel-poster{position:relative;display:block;line-height:0}
 .reel-poster img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
 .reel-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,26,.05),rgba(5,6,26,.45))}
@@ -228,9 +229,9 @@ footer a:hover{color:#fff}
     <figure class="reel-feature">
       <div class="reel-chip"><span class="dot"></span>Best performing reel</div>
       <div class="reel-frame"><div class="reel-inner">
-        <a class="reel-poster" href="https://www.instagram.com/reel/DYigpU3PxqL/" target="_blank" rel="noopener" aria-label="Play Coast to Coast on Instagram"><img src="coast-to-coast.jpg" alt="Coast to Coast — Dell Harris reel" loading="lazy"><span class="reel-play"></span></a>
+        <video class="reel-video" src="https://raw.githubusercontent.com/dellharris/umma/main/event_recap.mp4" poster="coast-to-coast.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Coast to Coast — Dell Harris best performing reel"></video>
       </div></div>
-      <figcaption class="reel-cap"><b>Coast to Coast</b><span class="views">78,961 views</span> · tap to play · <a href="https://www.instagram.com/reel/DYigpU3PxqL/" target="_blank" rel="noopener">open on Instagram</a></figcaption>
+      <figcaption class="reel-cap"><b>Coast to Coast</b><span class="views">78,961 views</span> · <a href="https://www.instagram.com/reel/DYigpU3PxqL/" target="_blank" rel="noopener">open on Instagram</a></figcaption>
     </figure>
     </div>
     <h1>One signal.<br><em>Every frequency.</em></h1>
