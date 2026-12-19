@@ -94,6 +94,32 @@ main{position:relative;z-index:1;margin-left:264px;padding:26px 30px 70px;max-wi
 .ticker-track{display:inline-block;padding:10px 0;animation:tick 30s linear infinite;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
 .ticker-track b{color:#fff}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---------- hero reel feature ---------- */
+.hero-grid{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);flex-wrap:wrap}
+.hero-grid .orbit{margin:0}
+.reel-feature{position:relative;width:min(330px,88vw);text-align:center}
+.reel-feature::before{content:"";position:absolute;inset:-14% -18%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 42% at 50% 46%,rgba(255,77,216,.34),rgba(157,107,255,.16) 55%,transparent 74%);filter:blur(26px)}
+.reel-chip{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:700;letter-spacing:.26em;
+  text-transform:uppercase;color:#fff;padding:8px 16px;border-radius:999px;margin-bottom:16px;
+  background:linear-gradient(92deg,rgba(77,232,255,.18),rgba(255,77,216,.2));
+  border:1px solid rgba(255,77,216,.45);box-shadow:0 0 24px rgba(255,77,216,.28),inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter:blur(10px)}
+.reel-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--magenta);box-shadow:0 0 12px var(--magenta);animation:pulse 1.8s infinite}
+.reel-frame{position:relative;border-radius:26px;padding:3px;background:var(--grad);
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(157,107,255,.42),0 0 90px rgba(255,77,216,.22);
+  animation:reelglow 5s ease-in-out infinite}
+@keyframes reelglow{0%,100%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 38px rgba(157,107,255,.38),0 0 80px rgba(255,77,216,.18)}
+  50%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 56px rgba(77,232,255,.42),0 0 110px rgba(255,77,216,.34)}}
+.reel-inner{border-radius:23px;overflow:hidden;background:rgba(8,10,32,.9);line-height:0}
+.reel-inner iframe{display:block;width:100%;aspect-ratio:330/592;border:0;background:#000}
+.reel-cap{margin-top:16px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.reel-cap b{display:block;font-family:"Space Grotesk";font-size:19px;letter-spacing:.14em;color:#fff;margin-bottom:5px}
+.reel-cap .views{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.reel-cap a{color:var(--cyan);text-decoration:none}
+.reel-cap a:hover{color:#fff}
+@media(max-width:860px){.hero-grid{flex-direction:column}.reel-feature{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.reel-frame,.reel-chip .dot{animation:none}}
 /* ---------- glass cards (Creative Tim pattern) ---------- */
 section{margin-top:64px;scroll-margin-top:30px}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
@@ -182,6 +208,7 @@ footer a:hover{color:#fff}
   </div>
 
   <div class="hero">
+    <div class="hero-grid">
     <div class="orbit" aria-hidden="true">
       <div class="ring r4"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
       <div class="spin s4"><div class="sat" style="color:var(--green);background:var(--green)"></div></div>
@@ -189,6 +216,14 @@ footer a:hover{color:#fff}
       <div class="spin s2"><div class="sat" style="color:var(--cyan);background:var(--cyan)"></div></div>
       <div class="spin s3"><div class="sat" style="color:var(--amber);background:var(--amber)"></div></div>
       <div class="core"><div class="num" data-count="9000">0</div><div class="lbl">Combined audience in orbit</div></div>
+    </div>
+    <figure class="reel-feature">
+      <div class="reel-chip"><span class="dot"></span>Best performing reel</div>
+      <div class="reel-frame"><div class="reel-inner">
+        <iframe src="https://www.instagram.com/reel/DYigpU3PxqL/embed" title="Coast to Coast — Dell Harris on Instagram" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </div></div>
+      <figcaption class="reel-cap"><b>Coast to Coast</b><span class="views">78,961 views</span> · tap to play · <a href="https://www.instagram.com/reel/DYigpU3PxqL/" target="_blank" rel="noopener">open on Instagram</a></figcaption>
+    </figure>
     </div>
     <h1>One signal.<br><em>Every frequency.</em></h1>
     <p class="tag">Producer / DJ out of Atlanta. The audience, the transmissions, and the catalog — tracked across platforms, straight from the source.</p>
