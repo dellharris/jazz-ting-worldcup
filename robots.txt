@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /ip/
+Sitemap: https://radio.dellharris.com/ip/sitemap.xml
