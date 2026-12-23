@@ -1,6 +1,6 @@
 # Dell Harris — The Catalog
 
-> The official catalog of Dell Harris: 63 registered works with artwork, credits and stories, published on Jazz Ting Radio (radio.dellharris.com). Use this as the information base for Dell Harris songs.
+> The official catalog of Dell Harris: 64 registered works with artwork, credits and stories, published on Jazz Ting Radio (radio.dellharris.com). Use this as the information base for Dell Harris songs.
 
 ## Public metrics
 
@@ -72,6 +72,7 @@
 - [Rap Monument](https://radio.dellharris.com/ip/rap-monument/)
 - [Saints](https://radio.dellharris.com/ip/saints/)
 - [Salute](https://radio.dellharris.com/ip/salute/)
+- [Smooth Jazz Criminal Riddim](https://radio.dellharris.com/ip/smooth-jazz-criminal-riddim/)
 - [Stackhouse](https://radio.dellharris.com/ip/stackhouse/)
 - [Stay Tight](https://radio.dellharris.com/ip/stay-tight/)
 - [Tabletops](https://radio.dellharris.com/ip/tabletops/)
