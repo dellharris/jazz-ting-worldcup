@@ -1,0 +1,323 @@
+/* Dell's Pioneer CDJ-3000 player, adapted from dellharris/jazz-ting-worldcup sf/index.html (Southern Frequency) for The Catalog: single unit, preview-audio playback. */
+/* ── Pioneer CDJ-3000 ─────────────────────────────────────── */
+.cdj{max-width:540px;margin:28px auto}
+
+.cdj {
+  background: linear-gradient(180deg, #191919 0%, #111 100%);
+  border-radius: 8px;
+  border: 1px solid #2c2c2c;
+  padding: 12px 12px 14px;
+  box-shadow:
+    0 16px 56px rgba(0,0,0,0.95),
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    inset 0 -1px 0 rgba(0,0,0,0.5);
+  display: flex; flex-direction: column; gap: 8px;
+  user-select: none;
+}
+
+/* Top source buttons */
+.cdj-top-row {
+  display: flex; gap: 4px; justify-content: center;
+}
+.cdj-top-btn {
+  background: #1e1e1e; border: 1px solid #2e2e2e;
+  color: rgba(255,255,255,0.22); border-radius: 3px;
+  font-family: "Courier Prime", monospace;
+  font-size: 7px; letter-spacing: 0.12em;
+  padding: 3px 5px; cursor: default;
+  text-transform: uppercase;
+}
+.cdj-top-btn.hi {
+  color: rgba(80,180,255,0.85);
+  border-color: rgba(80,180,255,0.25);
+}
+
+/* Display screen */
+.cdj-screen {
+  background: #08090c;
+  border-radius: 5px;
+  border: 1px solid #222;
+  box-shadow: inset 0 2px 12px rgba(0,0,0,0.9), 0 0 0 1px #000;
+  position: relative; overflow: hidden;
+  padding: 10px 12px 8px;
+  min-height: 180px;
+}
+.cdj-screen::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,180,255,0.015) 2px, rgba(0,180,255,0.015) 3px);
+  pointer-events: none;
+}
+.cdj.playing .cdj-screen { background: #060a0c; }
+
+.cdj-screen-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 4px;
+}
+.cdj-screen-platform {
+  font-family: "Courier Prime", monospace;
+  font-size: 8px; letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+.cdj-platform-spotify  { color: rgba(30,215,96,0.9); }
+.cdj-platform-apple    { color: rgba(252,60,68,0.85); }
+
+.cdj-screen-bpm {
+  font-family: "Courier Prime", monospace;
+  font-size: 14px; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.7);
+}
+.cdj-screen-bpm span { font-size: 8px; opacity: 0.5; letter-spacing: 0.2em; }
+
+.cdj-screen-track {
+  font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700; font-size: 13px; letter-spacing: 1px;
+  color: rgba(255,255,255,0.88); text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cdj-screen-artist {
+  font-family: "Courier Prime", monospace;
+  font-size: 8px; letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.35); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Waveform */
+.cdj-wave {
+  display: flex; align-items: center;
+  gap: 1px; height: 38px; overflow: hidden;
+}
+.cdj-wave-bar {
+  flex-shrink: 0;
+  width: 2px; border-radius: 1px;
+  background: linear-gradient(to top, rgba(255,140,0,0.8) 0%, rgba(0,160,255,0.6) 60%, rgba(0,100,255,0.3) 100%);
+  transition: height 0.18s ease;
+}
+.cdj.playing .cdj-wave-bar { animation: wbar 0.7s ease-in-out infinite; }
+@keyframes wbar {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1;   }
+}
+
+.cdj-screen-time {
+  font-family: "Courier Prime", monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.25); margin-top: 4px;
+}
+
+/* Embed iframe over screen when playing */
+
+.cdj.playing 
+
+
+/* Hot cue buttons A–H */
+.cdj-hot-cues {
+  display: flex; gap: 3px;
+}
+.hcq {
+  flex: 1; padding: 4px 0;
+  border-radius: 3px; border: none;
+  font-family: "Courier Prime", monospace;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.1em;
+  cursor: default;
+}
+.hcq-a,.hcq-b { background:#0a3a28; color:rgba(30,215,96,0.8); border:1px solid #0d5236; }
+.hcq-c,.hcq-d { background:#2a1a00; color:rgba(255,165,0,0.8); border:1px solid #3a2500; }
+.hcq-e,.hcq-f { background:#200808; color:rgba(220,60,60,0.8); border:1px solid #3a1010; }
+.hcq-g,.hcq-h { background:#0a0a2a; color:rgba(80,120,255,0.8); border:1px solid #10103a; }
+
+/* Body: left | jog | right */
+.cdj-body {
+  display: grid;
+  grid-template-columns: 60px 1fr 52px;
+  gap: 8px; align-items: center;
+}
+
+/* Left control strip */
+.cdj-left {
+  display: flex; flex-direction: column;
+  gap: 5px; align-items: center;
+}
+.cdj-mini-row {
+  display: flex; gap: 3px;
+}
+.cdj-mini {
+  background: #1c1c1c; border: 1px solid #2a2a2a;
+  border-radius: 2px; padding: 3px 4px;
+  font-family: "Courier Prime", monospace;
+  font-size: 6px; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.3); cursor: default;
+  text-transform: uppercase;
+}
+.cdj-knob-sm {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #383838, #181818);
+  border: 1px solid #2e2e2e;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.04);
+  position: relative;
+}
+.cdj-knob-sm::after {
+  content: ''; position: absolute;
+  top: 3px; left: 50%; transform: translateX(-50%);
+  width: 1.5px; height: 5px;
+  background: rgba(255,255,255,0.25); border-radius: 1px;
+}
+.cdj-knob-row { display: flex; gap: 5px; }
+
+/* Prominent CUE + PLAY buttons */
+.cdj-cue-btn, .cdj-play-btn {
+  border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.1s; font-weight: 700;
+  font-family: "Courier Prime", monospace;
+  letter-spacing: 0.1em; font-size: 7px;
+}
+.cdj-cue-btn {
+  width: 44px; height: 44px;
+  background: radial-gradient(circle at 40% 35%, #2a2200, #181200);
+  color: rgba(255,165,0,0.85);
+  box-shadow: 0 0 0 2.5px rgba(255,145,0,0.6), 0 0 16px rgba(255,145,0,0.25), 0 4px 12px rgba(0,0,0,0.8);
+}
+.cdj-cue-btn:hover { box-shadow: 0 0 0 2.5px rgba(255,165,0,0.9), 0 0 24px rgba(255,165,0,0.45), 0 4px 12px rgba(0,0,0,0.8); }
+.cdj-play-btn {
+  width: 54px; height: 54px;
+  background: radial-gradient(circle at 40% 35%, #002210, #001208);
+  color: rgba(30,215,96,0.9);
+  box-shadow: 0 0 0 2.5px rgba(30,215,96,0.65), 0 0 16px rgba(30,215,96,0.2), 0 4px 12px rgba(0,0,0,0.8);
+}
+.cdj-play-btn:hover, .cdj-play-btn:active {
+  box-shadow: 0 0 0 2.5px rgba(30,215,96,1), 0 0 28px rgba(30,215,96,0.5), 0 4px 12px rgba(0,0,0,0.8);
+}
+.cdj-play-btn svg { width: 20px; height: 20px; }
+.cdj.playing .cdj-play-btn {
+  background: radial-gradient(circle at 40% 35%, #003820, #001f10);
+  box-shadow: 0 0 0 2.5px rgba(30,215,96,1), 0 0 32px rgba(30,215,96,0.7), 0 4px 12px rgba(0,0,0,0.8);
+}
+
+/* Jog wheel */
+.cdj-jog-wrap { display: flex; justify-content: center; }
+.cdj-jog {
+  width: 160px; height: 160px; border-radius: 50%;
+  position: relative;
+  /* Rubber ribbed outer rim */
+  background:
+    radial-gradient(circle, #1c1c1c 55%, #141414 56%, #1e1e1e 58%, #141414 60%, #1c1c1c 100%);
+  box-shadow:
+    0 0 0 2px #0a0a0a,
+    0 8px 28px rgba(0,0,0,0.9),
+    inset 0 0 20px rgba(0,0,0,0.6);
+  transition: transform 0.2s;
+}
+.cdj.playing .cdj-jog { animation: jog-spin 2.2s linear infinite; }
+@keyframes jog-spin { to { transform: rotate(360deg); } }
+
+/* Silver inner ring */
+.cdj-jog-ring {
+  position: absolute; inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1f1f1f 65%, #2a2a2a 100%);
+  border: 2px solid #3a3a3a;
+  box-shadow: 0 0 0 1px #111, inset 0 0 12px rgba(0,0,0,0.7);
+}
+
+/* Illuminated color ring */
+.cdj-jog-ring::after {
+  content: '';
+  position: absolute; inset: 8px;
+  border-radius: 50%;
+  border: 3px solid rgba(0,120,255,0.35);
+  box-shadow: 0 0 12px rgba(0,120,255,0.15), inset 0 0 8px rgba(0,120,255,0.1);
+}
+.cdj.playing .cdj-jog-ring::after {
+  border-color: rgba(255,100,0,0.7);
+  box-shadow: 0 0 20px rgba(255,100,0,0.4), inset 0 0 12px rgba(255,80,0,0.2);
+}
+
+/* Art center */
+.cdj-jog-art {
+  position: absolute; inset: 30px;
+  border-radius: 50%; overflow: hidden;
+  background: #111;
+  border: 2px solid #2a2a2a;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
+}
+.cdj-jog-art img {
+  width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.65;
+  border-radius: 50%;
+}
+.cdj-jog-dot {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  border-radius: 50%; z-index: 2;
+  background: #111;
+  border: 2px solid #333;
+  box-shadow: 0 0 0 3px #111;
+}
+
+/* Right controls */
+.cdj-right {
+  display: flex; flex-direction: column;
+  gap: 5px; align-items: center;
+}
+.cdj-mode-grp { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+.cdj-mode-btn {
+  background: #1a1a1a; border: 1px solid #2a2a2a;
+  border-radius: 2px; padding: 3px 4px;
+  font-family: "Courier Prime", monospace;
+  font-size: 6px; letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.28); cursor: default;
+  text-transform: uppercase; text-align: center;
+  width: 100%;
+}
+.cdj-mode-btn.on {
+  background: #201800; color: rgba(255,190,0,0.85);
+  border-color: rgba(200,150,0,0.3);
+}
+
+/* Tempo fader */
+.cdj-tempo-wrap {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 4px; flex: 1;
+}
+.cdj-tempo-lbl {
+  font-family: "Courier Prime", monospace;
+  font-size: 6px; letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.2); text-transform: uppercase;
+}
+.cdj-tempo-track {
+  width: 4px; height: 70px; background: #111;
+  border-radius: 2px; border: 1px solid #222;
+  position: relative; box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+.cdj-tempo-fader {
+  width: 14px; height: 8px;
+  background: linear-gradient(to bottom, #444, #333);
+  border: 1px solid #555; border-radius: 2px;
+  position: absolute; left: 50%; top: 40%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+.cdj-tempo-val {
+  font-family: "Courier Prime", monospace;
+  font-size: 7px; color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+}
+
+/* Footer */
+.cdj-footer-bar {
+  text-align: right;
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-weight: 800; font-size: 10px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.14); text-transform: uppercase;
+  padding-right: 4px;
+}
+
+.playlist__links {
+  display: flex; gap: 36px; margin-bottom: 52px;
+}
+.playlist__stream-link {
+  font-size: 10px; letter-spacing: 0.42em;
+
+.cdj a{color:inherit}.cdj-screen-links{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}.cdj-screen-links a{color:rgba(30,215,96,.9);text-decoration:none;margin-right:14px}.cdj.no-preview .cdj-play-btn{opacity:.35}
