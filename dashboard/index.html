@@ -194,15 +194,21 @@ footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){.spin,.aurora,.ticker-track,.core{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 
 /* Impact meteor crash — landing-aligned, crater behind scrim, Dell 2026-12-23 */
-#impact-card{position:relative;overflow:visible;isolation:isolate;--land-x:50%;--land-y:82%}
+#records{position:relative}
+#records .row,#records .note{position:relative;z-index:2}
+#impact-card{position:relative;z-index:2;overflow:visible;--land-x:50%;--land-y:82%}
+#impact-card.crashed{background:linear-gradient(160deg,rgba(30,36,84,.46),rgba(10,13,40,.52))}
 #impact-card .plat,#impact-card .impact-num,#impact-card .sub{position:relative;z-index:3;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
 /* meteor frame landing point measured ~21% x, 80% y of the 960x540 alpha video */
-.impact-overlay{position:absolute;z-index:4;width:112%;max-width:none;left:var(--land-x);top:var(--land-y);transform:translate(-21%,-80%);opacity:0;pointer-events:none}
+/* flight: above Us Vs Jazz Scene; landed: behind Impact glass, translucent */
+.impact-overlay{position:absolute;z-index:30;max-width:none;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.impact-overlay.flying{opacity:1}
+.impact-overlay.landed{z-index:1;opacity:.55}
+.impact-overlay.away{opacity:0;visibility:hidden}
 /* crater center aligned to same landing point, smaller + faded */
 .impact-crater{position:absolute;z-index:0;width:74%;max-width:none;left:var(--land-x);top:var(--land-y);transform:translate(-50%,-55%);opacity:0;pointer-events:none;filter:saturate(1.05)}
 .impact-scrim{position:absolute;inset:-4% -2%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 88% 82% at 50% 46%,rgba(5,6,14,.78),rgba(5,6,14,.55) 58%,transparent 82%)}
 .impact-flash{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--land-x) var(--land-y),rgba(255,190,90,.95),rgba(255,90,0,.45) 30%,transparent 62%)}
-#impact-card.crashed .impact-overlay{opacity:1;animation:meteor-away .9s ease-in 2.05s forwards}
 #impact-card.crashed .impact-crater{animation:crater-in 1.2s ease-out 1.15s forwards,crater-glow 2.6s ease-in-out 2.4s infinite}
 #impact-card.crashed .impact-flash{animation:impact-flash 1.6s ease-out forwards}
 #impact-card.crashed{animation:impact-shake .55s ease-in-out 1.15s}
@@ -213,7 +219,7 @@ footer a:hover{color:#fff}
 @keyframes impact-flash{0%,68%{opacity:0}80%{opacity:1}100%{opacity:0}}
 @keyframes impact-shake{0%,100%{transform:translate(0,0)}18%{transform:translate(-7px,4px)}38%{transform:translate(6px,-3px)}58%{transform:translate(-4px,-2px)}78%{transform:translate(3px,2px)}}
 @keyframes impact-glow{0%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 26px rgba(255,160,60,.5)}28%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 64px rgba(255,170,60,1),0 0 22px #fff}100%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 26px rgba(255,160,60,.55)}}
-@media(max-width:640px){.impact-overlay{width:138%}.impact-crater{width:88%}}
+@media(max-width:640px){.impact-crater{width:88%}}
 @media(prefers-reduced-motion:reduce){.impact-overlay{display:none}.impact-crater{opacity:.60}#impact-card.crashed,#impact-card.crashed .impact-num,#impact-card.crashed .impact-crater{animation:none}}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Dell Harris","url":"https://radio.dellharris.com/","description":"Atlanta DJ/producer. Impact 26.9M+ combined streams, screen views, plays and Shazams; 12,840 combined audience; radio in 5 countries.","interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/ListenAction","userInteractionCount":26929734,"name":"Impact — combined streams, screen views, plays and Shazams"},{"@type":"InteractionCounter","interactionType":"https://schema.org/FollowAction","userInteractionCount":12840,"name":"Combined audience across platforms"}],"additionalProperty":[{"@type":"PropertyValue","name":"Spotify plays (Use Your Heart)","value":4555},{"@type":"PropertyValue","name":"Shazams (Use Your Heart, combined)","value":496},{"@type":"PropertyValue","name":"Streams (Use Your Heart, combined)","value":"11.8K+"},{"@type":"PropertyValue","name":"Radio countries","value":5},{"@type":"PropertyValue","name":"UK iTunes Jazz peak","value":"#46"},{"@type":"PropertyValue","name":"Catalog songs","value":72}]}</script>
 </head>
@@ -388,7 +394,7 @@ footer a:hover{color:#fff}
     /* Mask meteorite: real-time chroma-key of green-screen master onto transparent canvas.
        iOS Safari has no VP9-alpha (black box) and HEVC-alpha needs Apple HW encode, so canvas masking is the no-background route everywhere. */
     function maskMeteor(){
-      var cv=impact.querySelector('canvas.impact-overlay'),v=impact.querySelector('.impact-green');
+      var cv=document.querySelector('canvas.impact-overlay'),v=impact.querySelector('.impact-green');
       if(!cv||!v)return;
       var ctx=cv.getContext('2d',{willReadFrequently:true});if(!ctx)return;
       var W=cv.width,H=cv.height,raf=null;
@@ -408,12 +414,28 @@ footer a:hover{color:#fff}
       var pr=v.play();
       if(pr&&pr.then)pr.then(function(){frame();}).catch(function(){});
       else frame();
-      setTimeout(function(){if(raf)cancelAnimationFrame(raf);try{v.pause();}catch(e){}ctx.clearRect(0,0,W,H);},3400);
+      setTimeout(function(){if(raf)cancelAnimationFrame(raf);try{v.pause();}catch(e){}ctx.clearRect(0,0,W,H);cv.classList.add('away');},3400);
     }
     if(reduced){impact.classList.add('crashed');}
-    else{var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
-      io2.disconnect();impact.classList.add('crashed');maskMeteor();setTimeout(impactCount,1150);});},{threshold:.35});
-      io2.observe(impact);}
+    else{
+      /* canvas lives in the section so it can fly OVER Us Vs Jazz Scene, then drop BEHIND Impact */
+      var sec=document.getElementById('records'),cv0=impact.querySelector('canvas.impact-overlay');
+      if(sec&&cv0)sec.appendChild(cv0);
+      function placeMeteor(){
+        if(!sec||!cv0)return;
+        var sr=sec.getBoundingClientRect(),ir=impact.getBoundingClientRect();
+        var w=ir.width*(window.innerWidth<=640?1.38:1.12);
+        cv0.style.width=w+'px';
+        cv0.style.left=(ir.left-sr.left+ir.width*.50-w*.21)+'px';
+        cv0.style.top=(ir.top-sr.top+ir.height*.82-(w*406/720)*.80)+'px';
+      }
+      var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+        io2.disconnect();placeMeteor();
+        if(cv0)cv0.classList.add('flying');
+        impact.classList.add('crashed');maskMeteor();
+        setTimeout(function(){if(cv0)cv0.classList.add('landed');impactCount();},1150);
+      });},{threshold:.25});
+      io2.observe(sec||impact);}
   }
 
   /* card spotlight follows cursor */
