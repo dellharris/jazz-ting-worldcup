@@ -196,20 +196,21 @@ footer a:hover{color:#fff}
 /* Impact meteor crash — green-screen alpha overlay, Dell 2026-12-23 */
 #impact-card{position:relative;overflow:visible;isolation:isolate}
 #impact-card .plat,#impact-card .impact-num,#impact-card .sub{position:relative;z-index:3}
-.impact-overlay{position:absolute;z-index:4;width:190%;max-width:none;left:50%;top:50%;transform:translate(-50%,-58%);opacity:0;pointer-events:none}
-.impact-crater{position:absolute;z-index:2;width:150%;max-width:none;left:50%;bottom:-38%;transform:translateX(-50%);opacity:0;pointer-events:none;filter:saturate(1.15)}
+.impact-overlay{position:absolute;z-index:4;width:112%;max-width:none;left:50%;top:50%;transform:translate(-50%,-58%);opacity:0;pointer-events:none}
+.impact-crater{position:absolute;z-index:2;width:104%;max-width:none;left:50%;bottom:-14%;transform:translateX(-50%);opacity:0;pointer-events:none;filter:saturate(1.15)}
 .impact-flash{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(255,190,90,.95),rgba(255,90,0,.45) 34%,transparent 68%)}
-#impact-card.crashed .impact-overlay{opacity:1}
+#impact-card.crashed .impact-overlay{opacity:1;animation:meteor-away .9s ease-in 2.05s forwards}
 #impact-card.crashed .impact-crater{animation:crater-in 1.2s ease-out 1.15s forwards,crater-glow 2.6s ease-in-out 2.4s infinite}
 #impact-card.crashed .impact-flash{animation:impact-flash 1.6s ease-out forwards}
 #impact-card.crashed{animation:impact-shake .55s ease-in-out 1.15s}
 #impact-card.crashed .impact-num{animation:impact-glow 1.6s ease-out 1.15s}
+@keyframes meteor-away{to{opacity:0;visibility:hidden}}
 @keyframes crater-in{from{opacity:0;transform:translateX(-50%) scale(.82)}to{opacity:.92;transform:translateX(-50%) scale(1)}}
 @keyframes crater-glow{0%,100%{filter:saturate(1.1) brightness(1)}50%{filter:saturate(1.35) brightness(1.22)}}
 @keyframes impact-flash{0%,68%{opacity:0}80%{opacity:1}100%{opacity:0}}
 @keyframes impact-shake{0%,100%{transform:translate(0,0)}18%{transform:translate(-7px,4px)}38%{transform:translate(6px,-3px)}58%{transform:translate(-4px,-2px)}78%{transform:translate(3px,2px)}}
 @keyframes impact-glow{0%{text-shadow:0 0 26px rgba(255,160,60,.5)}28%{text-shadow:0 0 64px rgba(255,170,60,1),0 0 22px #fff}100%{text-shadow:0 0 26px rgba(255,160,60,.55)}}
-@media(max-width:640px){.impact-overlay{width:230%}.impact-crater{width:180%;bottom:-30%}}
+@media(max-width:640px){.impact-overlay{width:138%}.impact-crater{width:122%;bottom:-10%}}
 @media(prefers-reduced-motion:reduce){.impact-overlay{display:none}.impact-crater{opacity:.85}#impact-card.crashed,#impact-card.crashed .impact-num,#impact-card.crashed .impact-crater{animation:none}}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Dell Harris","url":"https://radio.dellharris.com/","description":"Atlanta DJ/producer. Impact 26.9M+ combined streams, screen views, plays and Shazams; 12,840 combined audience; radio in 5 countries.","interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/ListenAction","userInteractionCount":26929734,"name":"Impact — combined streams, screen views, plays and Shazams"},{"@type":"InteractionCounter","interactionType":"https://schema.org/FollowAction","userInteractionCount":12840,"name":"Combined audience across platforms"}],"additionalProperty":[{"@type":"PropertyValue","name":"Spotify plays (Use Your Heart)","value":4555},{"@type":"PropertyValue","name":"Shazams (Use Your Heart, combined)","value":496},{"@type":"PropertyValue","name":"Streams (Use Your Heart, combined)","value":"11.8K+"},{"@type":"PropertyValue","name":"Radio countries","value":5},{"@type":"PropertyValue","name":"UK iTunes Jazz peak","value":"#46"},{"@type":"PropertyValue","name":"Catalog songs","value":72}]}</script>
