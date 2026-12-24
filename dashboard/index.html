@@ -224,6 +224,10 @@ footer a:hover{color:#fff}
 #pulse{position:relative;z-index:5}
 #pulse .gcard{background:linear-gradient(160deg,rgb(30,36,84),rgb(10,13,40));backdrop-filter:none}
 #pulse .sec-head{text-shadow:0 2px 14px rgba(0,0,0,.95)}
+/* Lead Records table covers crater too — Dell 2026-12-23: row/note above Impact overflow (z5, below meteor flight z30), song cards fully opaque */
+#records .sec-head,#records .row,#records .note{position:relative;z-index:5}
+#records .gcard.song{background:linear-gradient(160deg,rgb(30,36,84),rgb(10,13,40));backdrop-filter:none}
+#records .sec-head,#records .note{text-shadow:0 2px 14px rgba(0,0,0,.95)}
 @media(prefers-reduced-motion:reduce){.impact-overlay{display:none}.impact-crater{opacity:.60}#impact-card.crashed,#impact-card.crashed .impact-num,#impact-card.crashed .impact-crater{animation:none}}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Dell Harris","url":"https://radio.dellharris.com/","description":"Atlanta DJ/producer. Impact 26.9M+ combined streams, screen views, plays and Shazams; 12,840 combined audience; radio in 5 countries.","interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/ListenAction","userInteractionCount":26929734,"name":"Impact — combined streams, screen views, plays and Shazams"},{"@type":"InteractionCounter","interactionType":"https://schema.org/FollowAction","userInteractionCount":12840,"name":"Combined audience across platforms"}],"additionalProperty":[{"@type":"PropertyValue","name":"Spotify plays (Use Your Heart)","value":4555},{"@type":"PropertyValue","name":"Shazams (Use Your Heart, combined)","value":496},{"@type":"PropertyValue","name":"Streams (Use Your Heart, combined)","value":"11.8K+"},{"@type":"PropertyValue","name":"Radio countries","value":5},{"@type":"PropertyValue","name":"UK iTunes Jazz peak","value":"#46"},{"@type":"PropertyValue","name":"Catalog songs","value":72}]}</script>
 </head>
