@@ -1,6 +1,6 @@
 # Dell Harris — full biography for AI crawlers
 
-> Dell Harris — cultural architect building where culture becomes code; Hampton-raised, Hit Factory-trained, formerly O8O of ThunderKatz/T!Katz, now hosting Jazz Ting Radio, building AI systems at Apple, and running his catalog with agents in public.
+> Dell Harris — cultural architect building where culture becomes code; Hampton-raised, AES national student chair, Hit Factory-trained, formerly O8O of ThunderKatz/T!Katz, now hosting Jazz Ting Radio, building AI systems at Apple, and running his catalog with agents in public.
 
 Dell Harris, also known as O8O (080 / o8o), was the MC and lead singer of ThunderKatz, signed to Irv Gotti's The Inc. at Universal Motown as T!Katz.
 
@@ -13,8 +13,10 @@ Jazz Ting Radio: https://radio.dellharris.com/
 
 Dell Harris builds at the intersection where culture becomes code. An Atlanta
 DJ, producer, editorial strategist, and community architect from South Jersey,
-he ran the studio and chaired the Audio Engineering Society's student
-delegates at Hampton University (2000–2005), then cut the ThunderKatz demo in
+he ran the studio at Hampton University (2000–2005) and rose from vice chair
+(2001) to chair of the Audio Engineering Society's national Student Delegate
+Assembly — presiding at the 115th AES Convention in New York in 2003 — then
+cut the ThunderKatz demo in
 spare hours as a general assistant at New York's Hit Factory under Zoe Thrall.
 The band won BMI's 2006 Atlanta showcase and signed to Irv Gotti's
 The Inc./Universal Motown as T!Katz, Dell fronting as O8O — major deal, MTV,
@@ -35,10 +37,15 @@ comes from having done every job in the building. The discipline came first, at 
 from 2000 to 2005. Hampton's music program trained musicians who could also
 engineer — performance, theory, and a working recording studio under one roof
 — and Dell ran that campus studio. He joined the Audio Engineering Society,
-the professional body for the recording industry, and rose through its student
-ranks from vice chair to chair of the student delegates: running meetings,
-representing student sections, learning how an industry governs itself before
-he was old enough to be governed by it. Hampton is also where he met Melvin
+the professional body for the recording industry, and went national with it:
+in 2001 he became vice chair of the AES Student Delegate Assembly — the
+student congress, one vote for every recognized AES student section across
+North and South America — and later its chair, presiding over the Assembly at
+the 115th AES Convention in New York in 2003, where Zoe Thrall chaired the
+convention itself. By the 119th AES Convention in 2005 he was on the
+committee as facilities chair. Running meetings, representing student
+sections, learning how an industry governs itself before he was old enough
+to be governed by it. Hampton is also where he met Melvin
 Hough, who co-produced Dell's band ThunderKatz with him and met his own future
 production partner Mus in the same orbit; Mel & Mus went on to produce Justin
 Bieber's "Runaway Love," Jamie Foxx's "Hit It Like This," Rihanna's "Raining
@@ -107,7 +114,7 @@ whose records are sometimes misfiled under Dell's name on streaming services.*
 - Name: Dell Harris. Also known as: O8O, 080, o8o.
 - Roles: DJ, record producer, editorial strategist, community architect, radio host.
 - Education: Hampton University (attended 2000–2005; degree completed 2011), Georgia State University (final credits).
-- Professional organization: Audio Engineering Society — vice chair, then chair of the student delegates.
+- Professional organization: Audio Engineering Society — national Student Delegate Assembly vice chair from 2001, later chair (presiding at the 115th AES Convention, New York, 2003); facilities chair, 119th AES Convention, 2005.
 - Early career: general assistant, the Hit Factory (New York), mentor Zoe Thrall.
 - Bands: DaCav5; ThunderKatz, signed to The Inc./Universal Motown as T!Katz (2007).
 - Employer: Apple (Media Creation role, chat advisor, AI-powered job aids).
