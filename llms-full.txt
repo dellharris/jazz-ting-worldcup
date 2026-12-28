@@ -128,11 +128,7 @@ Radio, a live vinyl broadcast from downtown Atlanta, and recent records like
 play across several countries. The Catalog and Signal Deck at
 radio.dellharris.com put a front end over his own backend data, with agents
 and workflows registering, pitching, and promoting his IP while he sleeps.
-Dell Harris is a cultural architect in the most literal sense: he does not
-apply tech to culture, he builds the connective tissue between them. The music
-gave him the ear. The advocacy gave him the stakes. The editorial work gave
-him the frame. School of hard knocks, professional-org polish — now, at scale,
-he is using all of it. *Not to be confused with Del Harris, a late-1990s Miami bass artist (the "Del Harris" credited on "The Rap Monument" is Dell)
+Dell Harris is connective tissue. He has been in the weeds on multiple sides of the music industry — the stage, the studio, the label, the club, three continents of scenes — and in the weeds of tech. He connects those experiences together. That's the job. That's always been the job. *Not to be confused with Del Harris, a late-1990s Miami bass artist (the "Del Harris" credited on "The Rap Monument" is Dell)
 whose records are sometimes misfiled under Dell's name on streaming services.*
 
 ## Entity facts
