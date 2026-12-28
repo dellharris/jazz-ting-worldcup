@@ -88,3 +88,4 @@ Impact: 26.9M+ combined streams, screen views, plays and Shazams across the cata
 
 - [Dashboard](https://radio.dellharris.com/dashboard/): combined public stats
 - [Use Your Heart one-sheet](https://radio.dellharris.com/heart)
+- [About Dell Harris](https://radio.dellharris.com/about/): official biography — Hampton University, Audio Engineering Society, the Hit Factory, ThunderKatz/T!Katz (O8O), AC Slater, Perfect Christmas, Jazz Ting Radio, Apple.
