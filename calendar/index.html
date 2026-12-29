@@ -324,5 +324,5 @@
   fetch('busy.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { busy: [] })
     .then(j => { busy = j.busy || []; }).catch(() => {}).finally(render);
 </script>
-</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "940f797912e5436eb9f9a1530abb9740"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
