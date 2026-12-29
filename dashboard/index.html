@@ -19,9 +19,9 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
-  --void:#04050e; --ink:#eef1ff; --dim:#97a3d9;
-  --cyan:#4de8ff; --violet:#9d6bff; --magenta:#ff4dd8; --amber:#ffb84d; --green:#4dffb8; --red:#ff5d5d; --blue:#4d9fff;
-  --glass:rgba(18,22,54,.55); --line:rgba(130,165,255,.22);
+  --void:#04050e; --ink:#eef1ff; --dim:#cbbd97;
+  --cyan:#e8d880; --violet:#c8a820; --magenta:#d98a4d; --amber:#e8b84d; --green:#9db86a; --red:#c9553d; --blue:#8aa3b8;
+  --glass:rgba(36,26,8,.55); --line:rgba(200,168,32,.22);
   --grad:linear-gradient(92deg,var(--cyan),var(--violet) 52%,var(--magenta));
 }
 *{box-sizing:border-box}
@@ -31,18 +31,18 @@ h1,h2,.display-font{font-family:"Space Grotesk",Inter,sans-serif}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.75;
   background:
-   radial-gradient(38% 30% at 78% 8%,rgba(157,107,255,.5),transparent 70%),
-   radial-gradient(34% 28% at 8% 88%,rgba(77,232,255,.34),transparent 70%),
-   radial-gradient(26% 22% at 88% 82%,rgba(255,77,216,.3),transparent 70%),
-   radial-gradient(22% 18% at 30% 30%,rgba(77,255,184,.16),transparent 70%);
+   radial-gradient(38% 30% at 78% 8%,rgba(200,168,32,.5),transparent 70%),
+   radial-gradient(34% 28% at 8% 88%,rgba(232,216,128,.34),transparent 70%),
+   radial-gradient(26% 22% at 88% 82%,rgba(217,138,77,.3),transparent 70%),
+   radial-gradient(22% 18% at 30% 30%,rgba(157,184,106,.16),transparent 70%);
   animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
 .grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.14;
-  background:linear-gradient(rgba(120,160,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.35) 1px,transparent 1px);
+  background:linear-gradient(rgba(200,168,32,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(200,168,32,.35) 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
 /* ---------- sidebar chrome (Creative Tim pattern) ---------- */
 .sidebar{position:fixed;z-index:5;top:18px;left:18px;bottom:18px;width:228px;border-radius:22px;
-  background:linear-gradient(180deg,rgba(24,20,64,.82),rgba(8,10,32,.86));
+  background:linear-gradient(180deg,rgba(36,26,8,.82),rgba(18,13,4,.86));
   border:1px solid var(--line);backdrop-filter:blur(16px);padding:26px 18px;
   box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column}
 .brand{font-family:"Space Grotesk";font-weight:700;letter-spacing:.3em;font-size:14px;line-height:1.7}
@@ -52,8 +52,8 @@ h1,h2,.display-font{font-family:"Space Grotesk",Inter,sans-serif}
 .navdeck a{color:var(--dim);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.08em;
   padding:11px 14px;border-radius:12px;display:flex;align-items:center;gap:11px;transition:.25s}
 .navdeck a i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;
-  background:rgba(130,165,255,.12);color:var(--cyan);box-shadow:inset 0 0 0 1px var(--line)}
-.navdeck a:hover,.navdeck a.active{color:#fff;background:linear-gradient(92deg,rgba(77,232,255,.16),rgba(255,77,216,.16));transform:translateX(3px)}
+  background:rgba(200,168,32,.12);color:var(--cyan);box-shadow:inset 0 0 0 1px var(--line)}
+.navdeck a:hover,.navdeck a.active{color:#fff;background:linear-gradient(92deg,rgba(232,216,128,.16),rgba(217,138,77,.16));transform:translateX(3px)}
 .side-foot{margin-top:auto;font-size:11px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;line-height:1.9}
 .pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
@@ -69,10 +69,10 @@ main{position:relative;z-index:1;margin-left:264px;padding:26px 30px 70px;max-wi
 .hero{position:relative;text-align:center;padding:64px 10px 26px}
 .orbit{position:relative;width:min(470px,88vw);aspect-ratio:1;margin:0 auto}
 .ring{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
-.ring.r2{inset:12.5%;border-color:rgba(157,107,255,.4)}
-.ring.r3{inset:25%;border-style:dashed;border-color:rgba(77,232,255,.35)}
-.ring.r4{inset:-4.5%;border-color:rgba(255,77,216,.14)}
-.ring.r5{inset:6.25%;border-color:rgba(77,159,255,.38)}
+.ring.r2{inset:12.5%;border-color:rgba(200,168,32,.4)}
+.ring.r3{inset:25%;border-style:dashed;border-color:rgba(232,216,128,.35)}
+.ring.r4{inset:-4.5%;border-color:rgba(217,138,77,.14)}
+.ring.r5{inset:6.25%;border-color:rgba(138,163,184,.38)}
 .spin{position:absolute;inset:0;animation:rot 44s linear infinite}
 .spin.s2{inset:12.5%;animation-duration:29s;animation-direction:reverse}
 .spin.s3{inset:25%;animation-duration:62s}
@@ -82,49 +82,45 @@ main{position:relative;z-index:1;margin-left:264px;padding:26px 30px 70px;max-wi
 .sat{position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;box-shadow:0 0 22px currentColor}
 .sat::after{content:"";position:absolute;inset:-9px;border:1px solid currentColor;border-radius:50%;opacity:.45}
 .core{position:absolute;inset:30.5%;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,#4a34b8,#0a0d2c 74%);
-  border:1px solid rgba(157,107,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;
-  box-shadow:0 0 80px rgba(130,90,255,.45),inset 0 0 46px rgba(77,232,255,.18);animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{0%,100%{box-shadow:0 0 70px rgba(130,90,255,.4),inset 0 0 46px rgba(77,232,255,.16)}50%{box-shadow:0 0 105px rgba(255,77,216,.45),inset 0 0 56px rgba(77,232,255,.26)}}
+  background:radial-gradient(circle at 34% 28%,#4a3808,#17100a 74%);
+  border:1px solid rgba(200,168,32,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 80px rgba(130,90,255,.45),inset 0 0 46px rgba(232,216,128,.18);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 70px rgba(130,90,255,.4),inset 0 0 46px rgba(232,216,128,.16)}50%{box-shadow:0 0 105px rgba(217,138,77,.45),inset 0 0 56px rgba(232,216,128,.26)}}
 .core .num{font-family:"Space Grotesk";font-size:clamp(42px,9vw,64px);font-weight:700;line-height:1;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .core .lbl{font-size:10px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase;margin-top:9px;padding:0 14px}
 .hero h1{font-size:clamp(34px,6.6vw,62px);letter-spacing:.12em;font-weight:700;margin-top:44px;text-transform:uppercase;line-height:1.08}
 .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{color:var(--dim);max-width:640px;margin:16px auto 0;font-size:16px}
-.ticker{margin:36px auto 0;max-width:860px;overflow:hidden;border:1px solid var(--line);border-radius:999px;
-  background:rgba(10,13,38,.6);backdrop-filter:blur(10px);white-space:nowrap}
-.ticker-track{display:inline-block;padding:10px 0;animation:tick 30s linear infinite;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
-.ticker-track b{color:#fff}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
 /* ---------- hero reel feature ---------- */
 .hero-grid{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);flex-wrap:wrap}
 .hero-grid .orbit{margin:0}
 .reel-feature{position:relative;width:min(330px,88vw);text-align:center}
 .reel-feature::before{content:"";position:absolute;inset:-14% -18%;z-index:-1;pointer-events:none;
-  background:radial-gradient(50% 42% at 50% 46%,rgba(255,77,216,.34),rgba(157,107,255,.16) 55%,transparent 74%);filter:blur(26px)}
+  background:radial-gradient(50% 42% at 50% 46%,rgba(217,138,77,.34),rgba(200,168,32,.16) 55%,transparent 74%);filter:blur(26px)}
 .reel-chip{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:700;letter-spacing:.26em;
   text-transform:uppercase;color:#fff;padding:8px 16px;border-radius:999px;margin-bottom:16px;
-  background:linear-gradient(92deg,rgba(77,232,255,.18),rgba(255,77,216,.2));
-  border:1px solid rgba(255,77,216,.45);box-shadow:0 0 24px rgba(255,77,216,.28),inset 0 1px 0 rgba(255,255,255,.14);
+  background:linear-gradient(92deg,rgba(232,216,128,.18),rgba(217,138,77,.2));
+  border:1px solid rgba(217,138,77,.45);box-shadow:0 0 24px rgba(217,138,77,.28),inset 0 1px 0 rgba(255,255,255,.14);
   backdrop-filter:blur(10px)}
 .reel-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--magenta);box-shadow:0 0 12px var(--magenta);animation:pulse 1.8s infinite}
 .reel-frame{position:relative;border-radius:26px;padding:3px;background:var(--grad);
-  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(157,107,255,.42),0 0 90px rgba(255,77,216,.22);
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(200,168,32,.42),0 0 90px rgba(217,138,77,.22);
   animation:reelglow 5s ease-in-out infinite}
-@keyframes reelglow{0%,100%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 38px rgba(157,107,255,.38),0 0 80px rgba(255,77,216,.18)}
-  50%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 56px rgba(77,232,255,.42),0 0 110px rgba(255,77,216,.34)}}
-.reel-inner{border-radius:23px;overflow:hidden;background:rgba(8,10,32,.9);line-height:0}
+@keyframes reelglow{0%,100%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 38px rgba(200,168,32,.38),0 0 80px rgba(217,138,77,.18)}
+  50%{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 56px rgba(232,216,128,.42),0 0 110px rgba(217,138,77,.34)}}
+.reel-inner{border-radius:23px;overflow:hidden;background:rgba(18,13,4,.9);line-height:0}
 .reel-inner iframe{display:block;width:100%;aspect-ratio:330/592;border:0;background:#000}
 .reel-video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 .reel-poster{position:relative;display:block;line-height:0}
 .reel-poster img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
 .reel-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,26,.05),rgba(5,6,26,.45))}
 .reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:84px;height:84px;border-radius:50%;
-  background:rgba(8,10,32,.55);border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  background:rgba(18,13,4,.55);border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(6px);
   display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease}
 .reel-play::before{content:"";margin-left:6px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
-.reel-poster:hover .reel-play{transform:translate(-50%,-50%) scale(1.1);background:rgba(157,107,255,.65)}
+.reel-poster:hover .reel-play{transform:translate(-50%,-50%) scale(1.1);background:rgba(200,168,32,.65)}
 .reel-cap{margin-top:16px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .reel-cap b{display:block;font-family:"Space Grotesk";font-size:19px;letter-spacing:.14em;color:#fff;margin-bottom:5px}
 .reel-cap .views{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
@@ -139,12 +135,12 @@ section{margin-top:64px;scroll-margin-top:30px}
 .sec-head h2{font-size:21px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;margin:0}
 .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .gcard{position:relative;height:100%;border-radius:20px;padding:24px;overflow:hidden;
-  background:linear-gradient(160deg,rgba(30,36,84,.62),rgba(10,13,40,.66));
+  background:linear-gradient(160deg,rgba(42,32,16,.62),rgba(23,16,10,.66));
   border:1px solid var(--line);backdrop-filter:blur(14px);
   box-shadow:0 20px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);
   transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.gcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(140,180,255,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
-.gcard:hover{transform:translateY(-6px);box-shadow:0 30px 64px rgba(0,0,0,.55),0 0 34px rgba(110,90,255,.22)}
+.gcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(232,216,128,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.gcard:hover{transform:translateY(-6px);box-shadow:0 30px 64px rgba(0,0,0,.55),0 0 34px rgba(200,168,32,.22)}
 .gcard:hover::before{opacity:1}
 .gcard .topline{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c,var(--cyan)),transparent)}
 .chip{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;
@@ -154,32 +150,32 @@ section{margin-top:64px;scroll-margin-top:30px}
 .big{font-family:"Space Grotesk";font-size:42px;font-weight:700;line-height:1.1;color:var(--c,#fff);text-shadow:0 0 26px color-mix(in srgb,var(--c,#fff) 45%,transparent)}
 .sub{font-size:13px;color:var(--dim)}
 .delta{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:999px;
-  color:var(--green);background:rgba(77,255,184,.1);border:1px solid rgba(77,255,184,.35)}
-.bar-track{height:6px;border-radius:99px;background:rgba(130,165,255,.14);margin-top:16px;overflow:hidden}
+  color:var(--green);background:rgba(157,184,106,.1);border:1px solid rgba(157,184,106,.35)}
+.bar-track{height:6px;border-radius:99px;background:rgba(200,168,32,.14);margin-top:16px;overflow:hidden}
 .bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c,var(--cyan)),#fff3);box-shadow:0 0 14px var(--c,var(--cyan));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 .song .big{font-size:56px}
 .song-link{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
 .song-link:hover,.song-link:focus-visible{color:#fff;text-decoration:underline}
 .note{margin-top:18px;font-size:13.5px;color:var(--dim);border-left:3px solid var(--violet);padding:8px 0 8px 16px;
-  background:linear-gradient(90deg,rgba(157,107,255,.12),transparent);border-radius:0 12px 12px 0}
+  background:linear-gradient(90deg,rgba(200,168,32,.12),transparent);border-radius:0 12px 12px 0}
 .note b{color:#fff}
 .chart-wrap{position:relative;height:290px}
 .chart-wrap.small{height:250px}
-.tx-row{display:grid;grid-template-columns:118px 1fr auto;gap:16px;padding:17px 8px;border-bottom:1px solid rgba(130,165,255,.14);align-items:center;transition:.25s;border-radius:10px}
-.tx-row:hover{background:rgba(120,160,255,.06);transform:translateX(4px)}
+.tx-row{display:grid;grid-template-columns:118px 1fr auto;gap:16px;padding:17px 8px;border-bottom:1px solid rgba(200,168,32,.14);align-items:center;transition:.25s;border-radius:10px}
+.tx-row:hover{background:rgba(200,168,32,.06);transform:translateX(4px)}
 .tx-row:last-child{border-bottom:none}
 .tx-row .when{font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;font-family:"Space Grotesk"}
 .tx-row .what b{font-size:17px}
 .tx-row .what span{display:block;color:var(--dim);font-size:13px}
 .kind{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap;
-  color:var(--green);background:rgba(77,255,184,.1);border:1px solid rgba(77,255,184,.4);box-shadow:0 0 16px rgba(77,255,184,.18)}
+  color:var(--green);background:rgba(157,184,106,.1);border:1px solid rgba(157,184,106,.4);box-shadow:0 0 16px rgba(157,184,106,.18)}
 .kind.frag{color:var(--amber);background:rgba(255,184,77,.1);border-color:rgba(255,184,77,.4);box-shadow:0 0 16px rgba(255,184,77,.15)}
 .constel{position:relative;height:340px;border-radius:20px;overflow:hidden;border:1px solid var(--line);
-  background:radial-gradient(ellipse at 50% 62%,rgba(58,38,140,.55),rgba(5,6,18,.25) 72%);backdrop-filter:blur(8px);
+  background:radial-gradient(ellipse at 50% 62%,rgba(74,56,8,.55),rgba(5,6,18,.25) 72%);backdrop-filter:blur(8px);
   box-shadow:0 20px 48px rgba(0,0,0,.45)}
 .constel canvas{position:absolute;inset:0;width:100%;height:100%}
 .constel .cap{position:absolute;left:24px;bottom:18px;right:24px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.constel .n{font-family:"Space Grotesk";font-size:48px;font-weight:700;color:var(--cyan);text-shadow:0 0 28px rgba(77,232,255,.6)}
+.constel .n{font-family:"Space Grotesk";font-size:48px;font-weight:700;color:var(--cyan);text-shadow:0 0 28px rgba(232,216,128,.6)}
 .constel .t{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
 footer{margin-top:70px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
   font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
@@ -192,13 +188,13 @@ footer a:hover{color:#fff}
   main{margin-left:0;padding:18px 16px 60px}
 }
 @media(max-width:560px){.tx-row{grid-template-columns:1fr auto}.tx-row .when{grid-column:1/-1}.big{font-size:36px}}
-@media(prefers-reduced-motion:reduce){.spin,.aurora,.ticker-track,.core{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.spin,.aurora,.core{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 
 /* Impact meteor crash — landing-aligned, crater behind scrim, Dell 2026-12-23 */
 #records{position:relative}
 #records .row,#records .note{position:relative;z-index:2}
 #impact-card{position:relative;z-index:2;overflow:visible;--land-x:50%;--land-y:82%}
-#impact-card.crashed{background:linear-gradient(160deg,rgba(30,36,84,.46),rgba(10,13,40,.52))}
+#impact-card.crashed{background:linear-gradient(160deg,rgba(42,32,16,.46),rgba(23,16,10,.52))}
 #impact-card .plat,#impact-card .impact-num,#impact-card .sub{position:relative;z-index:3;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
 /* meteor frame landing point measured ~21% x, 80% y of the 960x540 alpha video */
 /* flight: above Us Vs Jazz Scene; landed: behind Impact glass, translucent */
@@ -209,25 +205,25 @@ footer a:hover{color:#fff}
 /* crater center aligned to same landing point, smaller + faded */
 .impact-crater{position:absolute;z-index:0;width:74%;max-width:none;left:var(--land-x);top:var(--land-y);transform:translate(-50%,-55%);opacity:0;pointer-events:none;filter:saturate(1.05)}
 .impact-scrim{position:absolute;inset:-4% -2%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 88% 82% at 50% 46%,rgba(5,6,14,.78),rgba(5,6,14,.55) 58%,transparent 82%)}
-.impact-flash{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--land-x) var(--land-y),rgba(160,245,255,.95),rgba(77,232,255,.45) 30%,transparent 62%)}
+.impact-flash{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--land-x) var(--land-y),rgba(160,245,255,.95),rgba(232,216,128,.45) 30%,transparent 62%)}
 #impact-card.crashed .impact-crater{animation:crater-in 1.2s ease-out 1.15s forwards,crater-glow 2.6s ease-in-out 2.4s infinite}
 #impact-card.crashed .impact-flash{animation:impact-flash 1.6s ease-out forwards}
 #impact-card.crashed{animation:impact-shake .55s ease-in-out 1.15s}
 #impact-card.crashed .impact-num{animation:impact-glow 1.6s ease-out 1.15s}
 @keyframes meteor-away{to{opacity:0;visibility:hidden}}
 @keyframes crater-in{from{opacity:0;transform:translate(-50%,-55%) scale(.82)}to{opacity:.60;transform:translate(-50%,-55%) scale(1)}}
-@keyframes crater-glow{0%,100%{filter:saturate(1.05) brightness(.95) drop-shadow(0 0 10px rgba(77,232,255,.35))}50%{filter:saturate(1.25) brightness(1.12) drop-shadow(0 0 28px rgba(77,232,255,.6))}}
+@keyframes crater-glow{0%,100%{filter:saturate(1.05) brightness(.95) drop-shadow(0 0 10px rgba(232,216,128,.35))}50%{filter:saturate(1.25) brightness(1.12) drop-shadow(0 0 28px rgba(232,216,128,.6))}}
 @keyframes impact-flash{0%,68%{opacity:0}80%{opacity:1}100%{opacity:0}}
 @keyframes impact-shake{0%,100%{transform:translate(0,0)}18%{transform:translate(-7px,4px)}38%{transform:translate(6px,-3px)}58%{transform:translate(-4px,-2px)}78%{transform:translate(3px,2px)}}
-@keyframes impact-glow{0%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 26px rgba(77,232,255,.5)}28%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 64px rgba(77,232,255,1),0 0 22px #fff}100%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 26px rgba(77,232,255,.6)}}
+@keyframes impact-glow{0%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 26px rgba(232,216,128,.5)}28%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 64px rgba(232,216,128,1),0 0 22px #fff}100%{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 26px rgba(232,216,128,.6)}}
 @media(max-width:640px){.impact-crater{width:88%}}
 /* Signal Pulse table covers crater completely — Dell 2026-12-23: section sits above Impact overflow, cards fully opaque */
 #pulse{position:relative;z-index:5}
-#pulse .gcard{background:linear-gradient(160deg,rgb(30,36,84),rgb(10,13,40));backdrop-filter:none}
+#pulse .gcard{background:linear-gradient(160deg,rgb(42,32,16),rgb(23,16,10));backdrop-filter:none}
 #pulse .sec-head{text-shadow:0 2px 14px rgba(0,0,0,.95)}
 /* Lead Records table covers crater too — Dell 2026-12-23: row/note above Impact overflow (z5, below meteor flight z30), song cards fully opaque */
 #records .sec-head,#records .row,#records .note{position:relative;z-index:5}
-#records .gcard.song{background:linear-gradient(160deg,rgb(30,36,84),rgb(10,13,40));backdrop-filter:none}
+#records .gcard.song{background:linear-gradient(160deg,rgb(42,32,16),rgb(23,16,10));backdrop-filter:none}
 #records .sec-head,#records .note{text-shadow:0 2px 14px rgba(0,0,0,.95)}
 @media(prefers-reduced-motion:reduce){.impact-overlay{display:none}.impact-crater{opacity:.60}#impact-card.crashed,#impact-card.crashed .impact-num,#impact-card.crashed .impact-crater{animation:none}}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Dell Harris","url":"https://radio.dellharris.com/","description":"Atlanta DJ/producer. Impact 26.9M+ combined streams, screen views, plays and Shazams; 12,840 combined audience; radio in 5 countries.","interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/ListenAction","userInteractionCount":26929734,"name":"Impact — combined streams, screen views, plays and Shazams"},{"@type":"InteractionCounter","interactionType":"https://schema.org/FollowAction","userInteractionCount":12840,"name":"Combined audience across platforms"}],"additionalProperty":[{"@type":"PropertyValue","name":"Spotify plays (Use Your Heart)","value":4555},{"@type":"PropertyValue","name":"Shazams (Use Your Heart, combined)","value":496},{"@type":"PropertyValue","name":"Streams (Use Your Heart, combined)","value":"11.8K+"},{"@type":"PropertyValue","name":"Radio countries","value":5},{"@type":"PropertyValue","name":"UK iTunes Jazz peak","value":"#46"},{"@type":"PropertyValue","name":"Catalog songs","value":72}]}</script>
@@ -288,8 +284,123 @@ footer a:hover{color:#fff}
   ]
 }
   </script>
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;600;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet"><style id="jt8b">
+/* ===== 8B / Jazz Ting system (Perfect Christmas splash, Dell-stamped) ===== */
+:root{--jt-bg:#120d04;--jt-ink:#f4ecd8;--jt-mut:#cbbd97;--jt-brass:#c8a820;--jt-brass2:#e8d880;--jt-line:#c8a82044;--jt-fill:linear-gradient(90deg,var(--jt-brass),var(--jt-brass2))}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 85% -120px,#c8a82022,transparent 65%),radial-gradient(760px 480px at -10% 32%,#c8a82014,transparent 65%),var(--jt-bg)!important;color:var(--jt-ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:88px}
+h1,h2{font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;text-transform:uppercase}
+h1{line-height:.88;letter-spacing:.01em}
+@keyframes jtTitleLift{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes jtEyebrowIn{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.34em}}
+h1{animation:jtTitleLift 1.1s cubic-bezier(.2,.8,.2,1) both}
+[data-jt-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+[data-jt-reveal].jt-in{opacity:1;transform:none}
+.jt-orbit{position:absolute;border:1px dashed #c8a82055;border-radius:50%;pointer-events:none;animation:jtSpin 26s linear infinite;z-index:0}
+.jt-orbit.o1{width:340px;height:340px;right:-140px;top:-70px}
+.jt-orbit.o2{width:210px;height:210px;left:-100px;bottom:-50px;animation-direction:reverse}
+.jt-orbit i{position:absolute;top:-6px;left:50%;width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--jt-brass),var(--jt-brass2))}
+@keyframes jtSpin{to{transform:rotate(360deg)}}
+@supports (animation-timeline:view()){
+ .jt-ring{animation:jtRingGrow linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
+ @keyframes jtRingGrow{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+}
+.jt-rings{position:relative;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:54px 0 6px}
+.jt-ring{width:104px;height:104px;border-radius:50%;border:2px solid var(--jt-brass);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--jt-brass2);background:radial-gradient(circle,#c8a82014,transparent 70%);padding:10px}
+.jt-ring.r2{border-color:#d98a4d;color:#f0c39a}.jt-ring.r3{border-color:#9db86a;color:#cfe0ae}
+.jt-ring b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:25px;letter-spacing:.04em;line-height:1}
+.jt-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 20px;background:linear-gradient(180deg,#120d04e8,#120d0400)}
+.jt-nav .jt-brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.22em;font-size:19px;text-decoration:none;color:var(--jt-ink);white-space:nowrap}
+.jt-nav .jt-brand b{color:var(--jt-brass2)}
+.jt-nav .jt-links{display:flex;gap:22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.jt-nav .jt-links a{text-decoration:none;color:var(--jt-mut);white-space:nowrap}
+.jt-nav .jt-links a:hover,.jt-nav .jt-links a[aria-current="page"]{color:var(--jt-brass2)}
+@media(max-width:640px){.jt-nav{padding:12px 14px}.jt-nav .jt-links{gap:14px;font-size:11px;letter-spacing:.12em}.jt-nav .jt-brand{font-size:16px;letter-spacing:.16em}}
+.jt-player{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#241a08f2,#120d04fa);border-top:1px solid var(--jt-line);backdrop-filter:blur(10px)}
+.jt-player .pbar-btn{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--jt-brass2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.jt-player .pbar-btn svg{width:20px;height:20px;min-width:20px;display:block}
+.jt-player .pbar-btn[aria-pressed="true"]{border-color:rgba(232,216,128,.95);box-shadow:0 0 14px rgba(255,180,40,.45)}
+.jt-mid{flex:1;min-width:0}
+.jt-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--jt-ink)}
+.jt-label b{color:var(--jt-brass2)}
+.jt-track{height:4px;border-radius:2px;background:#c8a82033;margin-top:6px;overflow:hidden}
+.jt-fill{height:100%;width:0;background:var(--jt-fill)}
+.jt-sc{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+@media(prefers-reduced-motion:reduce){h1,.jt-orbit,.jt-ring{animation:none}[data-jt-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+:root{--void:#120d04;--ink:#f4ecd8;--dim:#cbbd97;--cyan:#e8d880;--violet:#c8a820;--magenta:#d98a4d;--amber:#e8b84d;--green:#9db86a;--red:#c9553d;--blue:#8aa3b8;--glass:rgba(36,26,8,.55);--line:#c8a82044;--grad:linear-gradient(92deg,#e8d880,#c8a820 52%,#d98a4d)}
+.aurora{opacity:.55;background:radial-gradient(38% 30% at 78% 8%,#c8a82040,transparent 70%),radial-gradient(34% 28% at 8% 88%,#d98a4d2e,transparent 70%),radial-gradient(26% 22% at 88% 82%,#e8d88024,transparent 70%),radial-gradient(22% 18% at 30% 30%,#9db86a1a,transparent 70%)}
+.grid-overlay{opacity:.1;background:linear-gradient(#c8a82059 1px,transparent 1px),linear-gradient(90deg,#c8a82059 1px,transparent 1px);background-size:64px 64px}
+.sidebar{top:82px;background:linear-gradient(180deg,#241a08d9,#120d04e0);border-color:var(--jt-line)}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.22em;font-size:18px;color:var(--jt-ink)}
+.brand span{background:none;-webkit-text-fill-color:var(--jt-brass2);color:var(--jt-brass2)}
+.brand small{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.navdeck a{color:var(--jt-mut)}
+.navdeck a i{background:#c8a8201a;color:var(--jt-brass2);box-shadow:inset 0 0 0 1px var(--jt-line)}
+.navdeck a i svg{width:15px;height:15px;display:block}
+.navdeck a:hover,.navdeck a.active{color:var(--jt-ink);background:linear-gradient(92deg,#c8a82029,#d98a4d29)}
+.side-foot{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.pulse-dot{background:var(--green);box-shadow:0 0 12px var(--green)}
+main{padding-top:92px}
+.topbar{background:var(--glass);border-color:var(--jt-line)}
+.crumb{font-family:'Courier Prime',monospace;color:var(--jt-mut)}.crumb b{color:var(--jt-ink)}
+.stamp{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.stamp b{color:var(--green);display:inline-flex;align-items:center;gap:6px}
+.stamp b svg{width:10px;height:10px}
+.hero h1{font-size:clamp(54px,9vw,112px);letter-spacing:.02em;color:var(--jt-ink)}
+.hero h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--jt-mut)}
+.ring{border-color:var(--jt-line)}
+.ring.r2{border-color:#c8a82066}.ring.r3{border-color:#e8d88059}.ring.r4{border-color:#d98a4d2e}.ring.r5{border-color:#8aa3b861}
+.core{background:radial-gradient(circle at 34% 28%,#4a3808,#120d04 74%);border-color:#c8a82099;box-shadow:0 0 80px #c8a82059,inset 0 0 46px #e8d88024}
+.core .num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(52px,10vw,78px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.core .lbl{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.reel-feature::before{background:radial-gradient(50% 42% at 50% 46%,#c8a82047,#d98a4d29 55%,transparent 74%)}
+.reel-chip{background:#c8a82024;border-color:#c8a82073;box-shadow:0 0 24px #c8a82040;font-family:'Courier Prime',monospace;color:var(--jt-ink)}
+.reel-chip .dot{background:var(--jt-brass2);box-shadow:0 0 12px var(--jt-brass2)}
+.reel-frame{background:var(--grad);box-shadow:0 30px 70px #0009,0 0 44px #c8a82059}
+.reel-inner{background:#120d04}
+.reel-cap{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.reel-cap b{font-family:'Barlow Condensed',sans-serif;font-size:24px;letter-spacing:.12em;color:var(--jt-ink)}
+.reel-cap .views{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reel-cap a{color:var(--jt-brass2)}
+section{scroll-margin-top:84px}
+.sec-head .idx{font-family:'Courier Prime',monospace;color:var(--jt-brass)}
+.sec-head h2{font-size:clamp(36px,6vw,58px);line-height:.95;letter-spacing:.03em;color:#6b5a33;transition:color 1s}
+.reveal.in .sec-head h2,section.in .sec-head h2{color:var(--jt-ink)}
+.sec-head .rule{background:linear-gradient(90deg,var(--jt-brass),transparent);opacity:.55}
+.gcard{background:linear-gradient(160deg,#2a2010a6,#17100aa8);border-color:var(--jt-line)}
+.gcard::before{background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),#e8d88024,transparent 65%)}
+.gcard:hover{box-shadow:0 30px 64px #000a,0 0 34px #c8a82038}
+.chip{color:#1c1404}
+.chip svg{width:22px;height:22px;display:block}
+.plat{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.big{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:54px;line-height:1}
+.song .big{font-size:68px}
+.sub{color:var(--jt-mut)}
+.delta{color:var(--green);background:#9db86a1a;border-color:#9db86a59;display:inline-flex;align-items:center;gap:5px}
+.delta svg{width:9px;height:9px}
+.bar-track{background:#c8a82024}
+.note{border-left-color:var(--jt-brass);background:linear-gradient(90deg,#c8a8201f,transparent);color:var(--jt-mut)}
+.note b{color:var(--jt-ink)}
+.tx-row{border-bottom-color:#c8a82024}
+.tx-row:hover{background:#c8a82014}
+.tx-row .when{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.tx-row .what span{color:var(--jt-mut)}
+.kind{color:var(--green);background:#9db86a1a;border-color:#9db86a66;box-shadow:none;font-family:'Courier Prime',monospace}
+.kind.frag{color:var(--amber);background:#e8b84d1a;border-color:#e8b84d66}
+.constel{border-color:var(--jt-line);background:radial-gradient(ellipse at 50% 62%,#4a38088c,#120d0440 72%)}
+.constel .n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:60px;color:var(--jt-brass2);text-shadow:0 0 28px #c8a82073}
+.constel .t{font-family:'Courier Prime',monospace;color:var(--jt-mut)}
+.getty-embed{border:1px solid var(--jt-line);border-radius:10px;background:#1a1408;padding:18px 14px 6px}
+.getty-embed figcaption{color:var(--jt-mut)!important;opacity:1!important}
+footer{border-top-color:var(--jt-line);color:var(--jt-mut);font-family:'Courier Prime',monospace}
+footer a{color:var(--jt-brass2)}footer a:hover{color:var(--jt-ink)}
+#pulse .gcard,#records .gcard.song{background:linear-gradient(160deg,#2a2010,#17100a)}
+@media(max-width:991px){main{padding:84px 16px 60px}}
+@media(prefers-reduced-motion:reduce){.spin,.aurora,.core,.reel-frame{animation:none}}
+</style></head>
+<body><nav class="jt-nav"><a class="jt-brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="jt-links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a><a href="/dashboard/" aria-current="page">Signal Deck</a></div></nav>
 <canvas id="stars"></canvas>
 <div class="aurora"></div>
 <div class="grid-overlay"></div>
@@ -297,14 +408,14 @@ footer a:hover{color:#fff}
 <aside class="sidebar">
   <div class="brand">DELL HARRIS<span> // DECK</span><small>Signal Command</small></div>
   <nav class="navdeck">
-    <a href="#orbit" class="active"><i>◉</i>The Orbit</a>
-    <a href="#records"><i>♪</i>Lead Records</a>
-    <a href="#pulse"><i>∿</i>Signal Pulse</a>
-    <a href="#transmissions"><i>≋</i>Transmissions</a>
-    <a href="#constellation"><i>✦</i>Constellation</a>
-    <a href="#about"><i>◎</i>About Dell Harris</a>
-    <a href="https://radio.dellharris.com/ip/"><i>▦</i>The Catalog</a>
-    <a href="https://radio.dellharris.com/"><i>⌂</i>Jazz Ting Radio</a>
+    <a href="#orbit" class="active"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></i>The Orbit</a>
+    <a href="#records"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.36V4l12-2.5V15a3.5 3.5 0 1 1-2-3.16V5.6L9 7.1v11.4z"/></svg></i>Lead Records</a>
+    <a href="#pulse"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.4-4.2 5-3.4v3.2c-1.6-.8-2.5.4-5 3.4s-5 5-7.5 0-5-5-7.5 0z"/></svg></i>Signal Pulse</a>
+    <a href="#transmissions"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M2 7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.4-2.2 5-1.8v3c-1.6-.4-2.5.4-5 1.8s-5 2.6-7.5 0-5-2.6-7.5 0V7zm0 7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.4-2.2 5-1.8v3c-1.6-.4-2.5.4-5 1.8s-5 2.6-7.5 0-5-2.6-7.5 0v-3z"/></svg></i>Transmissions</a>
+    <a href="#constellation"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1z"/></svg></i>Constellation</a>
+    <a href="#about"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3.4a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg></i>About Dell Harris</a>
+    <a href="https://radio.dellharris.com/ip/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></i>The Catalog</a>
+    <a href="https://radio.dellharris.com/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg></i>Jazz Ting Radio</a>
   </nav>
   <div class="side-foot">
     <span class="pulse-dot"></span>&nbsp; Live signal<br>
@@ -314,8 +425,8 @@ footer a:hover{color:#fff}
 
 <main>
   <div class="topbar">
-    <div class="crumb">Artist / <b>Signal Deck</b> · <a href="https://radio.dellharris.com/ip/" style="color:var(--cyan);text-decoration:none">The Catalog</a> · <a href="https://radio.dellharris.com/" style="color:var(--cyan);text-decoration:none">Jazz Ting Radio ⌂</a></div>
-    <div class="stamp"><b>● Live</b>&nbsp;&nbsp;Data as of Dec 19, 2026 · Soundcharts</div>
+    <div class="crumb">Artist / <b>Signal Deck</b> · <a href="https://radio.dellharris.com/ip/" style="color:var(--cyan);text-decoration:none">The Catalog</a> · <a href="https://radio.dellharris.com/" style="color:var(--cyan);text-decoration:none">Jazz Ting Radio <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="url(#jt-g)" d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg></a></div>
+    <div class="stamp"><b><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg> Live</b>&nbsp;&nbsp;Data as of Dec 19, 2026 · Soundcharts</div>
   </div>
 
   <div class="hero">
@@ -339,18 +450,18 @@ footer a:hover{color:#fff}
     </div>
     <h1>One signal.<br><em>Every frequency.</em></h1>
     <p class="tag">Producer / DJ out of Atlanta. The audience, the transmissions, and the catalog — tracked across platforms, straight from the source.</p>
-    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+    
   </div>
 
   <section id="orbit" class="reveal">
     <div class="sec-head"><span class="idx">01</span><h2>The Orbit</h2><div class="rule"></div></div>
     <div class="row g-3">
-      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--magenta)"><div class="topline"></div><div class="chip">◎</div><div class="plat">Instagram</div><div class="big" data-count="5668">0</div><div class="sub">followers · 227 posts</div><div class="bar-track"><div class="bar-fill" data-bar="100"></div></div></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--magenta)"><div class="topline"></div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="#1c1404" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3.4a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg></div><div class="plat">Instagram</div><div class="big" data-count="5668">0</div><div class="sub">followers · 227 posts</div><div class="bar-track"><div class="bar-fill" data-bar="100"></div></div></div></div>
       <div class="col-6 col-lg"><div class="gcard" style="--c:var(--blue)"><div class="topline"></div><div class="chip">f</div><div class="plat">Facebook</div><div class="big" data-count="3840">0</div><div class="sub">followers · second-biggest orbit</div><div class="bar-track"><div class="bar-fill" data-bar="68"></div></div></div></div>
-      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--amber)"><div class="topline"></div><div class="chip">☁</div><div class="plat">SoundCloud</div><div class="big" data-count="2987">0</div><div class="sub">followers · 57 tracks</div><div class="bar-track"><div class="bar-fill" data-bar="53"></div></div></div></div>
-      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--green)"><div class="topline"></div><div class="chip">♫</div><div class="plat">Spotify</div><div class="big" data-count="4555">0</div><div class="sub">plays on Use Your Heart alone — total catalog plays still counting</div><div class="bar-track"><div class="bar-fill" data-bar="80"></div></div></div></div>
-      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--red)"><div class="topline"></div><div class="chip">▶</div><div class="plat">YouTube</div><div class="big" data-count="21214">0</div><div class="sub">views · 19 subscribers</div><span class="delta">▲ +941 views since Nov 24</span></div></div>
-      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--violet)"><div class="topline"></div><div class="chip">✦</div><div class="plat">Deezer</div><div class="big" data-count="2">0</div><div class="sub">the first two. every orbit starts somewhere</div><div class="bar-track"><div class="bar-fill" data-bar="4"></div></div></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--amber)"><div class="topline"></div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="#1c1404" d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.6 4.8 4.8 0 0 1 17.5 18H7z"/></svg></div><div class="plat">SoundCloud</div><div class="big" data-count="2987">0</div><div class="sub">followers · 57 tracks</div><div class="bar-track"><div class="bar-fill" data-bar="53"></div></div></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--green)"><div class="topline"></div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="#1c1404" d="M8 18.5A3 3 0 1 1 5 15.5c.42 0 .82.1 1.17.27V5l11-2.2V14a3 3 0 1 1-1.83-2.75V6.1L8 7.5v11z"/></svg></div><div class="plat">Spotify</div><div class="big" data-count="4555">0</div><div class="sub">plays on Use Your Heart alone — total catalog plays still counting</div><div class="bar-track"><div class="bar-fill" data-bar="80"></div></div></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--red)"><div class="topline"></div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="#1c1404" d="M7 4.5v15l13-7.5z"/></svg></div><div class="plat">YouTube</div><div class="big" data-count="21214">0</div><div class="sub">views · 19 subscribers</div><span class="delta"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="currentColor" d="M12 5l8 13H4z"/></svg> +941 views since Nov 24</span></div></div>
+      <div class="col-6 col-lg"><div class="gcard" style="--c:var(--violet)"><div class="topline"></div><div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="jt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d880"/><stop offset="1" stop-color="#d98a4d"/></linearGradient></defs><path fill="#1c1404" d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1z"/></svg></div><div class="plat">Deezer</div><div class="big" data-count="2">0</div><div class="sub">the first two. every orbit starts somewhere</div><div class="bar-track"><div class="bar-fill" data-bar="4"></div></div></div></div>
     </div>
   </section>
 
@@ -409,7 +520,7 @@ footer a:hover{color:#fff}
       <figcaption style="font-size:13px;line-height:1.5;opacity:.75;margin-top:10px">DJ Dell Harris performs at Up Close &amp; Personal With Pretty Lights at W Atlanta - Downtown on April 24, 2014 (Photo by Chris McKay/Getty Images for NARAS)</figcaption>
     </figure>
       <p style="font-size:15px;line-height:1.75;color:var(--dim);margin:0 0 22px">Dell Harris builds at the intersection where culture becomes code. An Atlanta DJ, producer, editorial strategist, and community architect from South Jersey, he ran the studio at Hampton University (2000–2005) and rose from vice chair (2001) to chair of the Audio Engineering Society's national Student Delegate Assembly — presiding at the 115th AES Convention in New York in 2003 — then cut the ThunderKatz demo in spare hours as a general assistant at New York's Hit Factory under Zoe Thrall. The band won BMI's 2006 Atlanta showcase and signed to Irv Gotti's The Inc./Universal Motown as T!Katz, Dell fronting as O8O — major deal, MTV, no album released. He rebuilt indie in Atlanta with AC Slater, wrote "Perfect Christmas" for Charlie Murphy, survived a public 5 Fingers of Death flameout on Sway in the Morning to return a year later with Lantana for a legendary comeback freestyle, and raps on Noisey's 42-minute "The Rap Monument" (credited "Del Harris") alongside Young Thug, Killer Mike and YG, entered his China era (2015–present; full story and receipts at <a href="https://radio.dellharris.com/samo/" style="color:inherit;text-decoration:underline">$AMO — The China Receipts</a>) as an East-West cultural ambassador — touring, bringing Rome Fortune, recording with Higher Brothers, Psy.P, Benzo and Bloodz Boi, and later aiding Skai IsYourGod's first U.S. tour and Project Pat collaboration — finished his Hampton degree in 2011 via Georgia State, and now hosts Jazz Ting Radio, builds AI tools at Apple, and runs his catalog with agents in public.</p>
-      <a href="https://radio.dellharris.com/about/" style="display:inline-block;padding:12px 22px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-decoration:none;box-shadow:0 10px 28px rgba(157,107,255,.45)">Read the full bio →</a>
+      <a href="https://radio.dellharris.com/about/" style="display:inline-block;padding:12px 22px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-decoration:none;box-shadow:0 10px 28px rgba(200,168,32,.45)">Read the full bio →</a>
     </div>
   </section>
 
@@ -424,11 +535,7 @@ footer a:hover{color:#fff}
 <script>
 (function(){
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* ticker */
-  var items = ['<b>26.9M+</b> Impact — streams, views &amp; Shazams','<b>12,840</b> combined audience','<b>381</b> lead-record Shazams','<b>72</b> songs in the catalog',
-    '<b>33</b> radio detections','<b>21,214</b> YouTube views','Atlanta → the world','One signal · every frequency'];
-  var half = items.map(function(s){return '&nbsp;&nbsp;✦&nbsp;&nbsp;'+s;}).join('');
-  document.getElementById('ticker').innerHTML = half + half;
+  
 
   /* starfield */
   var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[],shoot=null;
@@ -436,13 +543,13 @@ footer a:hover{color:#fff}
     stars=Array.from({length:Math.min(260,innerWidth/5)},function(){return{x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.2,p:Math.random()*6.28}});}
   size();addEventListener('resize',size);
   (function draw(t){x.clearRect(0,0,c.width,c.height);
-    stars.forEach(function(s){x.globalAlpha=.3+.6*Math.abs(Math.sin(t/1300+s.p));x.fillStyle='#cdd8ff';
+    stars.forEach(function(s){x.globalAlpha=.3+.6*Math.abs(Math.sin(t/1300+s.p));x.fillStyle='#f4ecd8';
       x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();});
     if(!reduced){
       if(!shoot && Math.random()<.004) shoot={x:Math.random()*c.width*.7+c.width*.2,y:Math.random()*c.height*.3,vx:-(7+Math.random()*5),vy:4+Math.random()*3,life:1};
       if(shoot){shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.life-=.016;
         var g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*14,shoot.y-shoot.vy*14);
-        g.addColorStop(0,'rgba(255,255,255,'+(.9*shoot.life)+')');g.addColorStop(1,'rgba(77,232,255,0)');
+        g.addColorStop(0,'rgba(255,255,255,'+(.9*shoot.life)+')');g.addColorStop(1,'rgba(232,216,128,0)');
         x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2;x.beginPath();
         x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-shoot.vx*14,shoot.y-shoot.vy*14);x.stroke();
         if(shoot.life<=0)shoot=null;}
@@ -535,29 +642,29 @@ footer a:hover{color:#fff}
 
   /* charts — Creative Tim style gradient panels */
   if(window.Chart){
-    Chart.defaults.color='#97a3d9';Chart.defaults.font.family='Inter';
+    Chart.defaults.color='#cbbd97';Chart.defaults.font.family='Inter';
     var pc=document.getElementById('platformChart'),pctx=pc.getContext('2d');
     function grad(hex){var g=pctx.createLinearGradient(0,0,0,290);
       g.addColorStop(0,hex);g.addColorStop(1,hex+'22');return g;}
     new Chart(pc,{type:'bar',
       data:{labels:['Instagram','Facebook','SoundCloud','Spotify','YouTube subs','Deezer'],
         datasets:[{data:[5668,3840,2987,324,19,2],
-          backgroundColor:[grad('#ff4dd8'),grad('#4d9fff'),grad('#ffb84d'),grad('#4dffb8'),grad('#ff5d5d'),grad('#9d6bff')],
-          borderColor:['#ff4dd8','#4d9fff','#ffb84d','#4dffb8','#ff5d5d','#9d6bff'],
+          backgroundColor:[grad('#d98a4d'),grad('#8aa3b8'),grad('#e8b84d'),grad('#9db86a'),grad('#c9553d'),grad('#c8a820')],
+          borderColor:['#d98a4d','#8aa3b8','#e8b84d','#9db86a','#c9553d','#c8a820'],
           borderWidth:1.5,borderRadius:12,barPercentage:.62}]},
       options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(10,13,40,.92)',borderColor:'rgba(130,165,255,.4)',borderWidth:1,
+        plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(23,16,10,.92)',borderColor:'rgba(200,168,32,.4)',borderWidth:1,
           titleColor:'#fff',padding:12,callbacks:{label:function(c){return ' '+c.parsed.y.toLocaleString('en-US')+' followers';}}}},
-        scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(130,165,255,.1)'},border:{display:false},
+        scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(200,168,32,.1)'},border:{display:false},
           ticks:{callback:function(v){return v.toLocaleString('en-US');}}}}}});
     new Chart(document.getElementById('shareChart'),{type:'doughnut',
       data:{labels:['Instagram 5,668','Facebook 3,840','SoundCloud 2,987','Spotify 324','YouTube 19','Deezer 2'],
         datasets:[{data:[5668,3840,2987,324,19,2],
-          backgroundColor:['#ff4dd8','#4d9fff','#ffb84d','#4dffb8','#ff5d5d','#9d6bff'],
-          borderColor:'#0a0d2c',borderWidth:3,hoverOffset:12}]},
+          backgroundColor:['#d98a4d','#8aa3b8','#e8b84d','#9db86a','#c9553d','#c8a820'],
+          borderColor:'#17100a',borderWidth:3,hoverOffset:12}]},
       options:{responsive:true,maintainAspectRatio:false,cutout:'68%',
         plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,borderRadius:3,usePointStyle:true,padding:14,font:{size:11}}},
-          tooltip:{backgroundColor:'rgba(10,13,40,.92)',borderColor:'rgba(130,165,255,.4)',borderWidth:1,titleColor:'#fff',padding:12}}}});
+          tooltip:{backgroundColor:'rgba(23,16,10,.92)',borderColor:'rgba(200,168,32,.4)',borderWidth:1,titleColor:'#fff',padding:12}}}});
   }
 
   /* catalog constellation: 72 stars, linked, drifting */
@@ -574,14 +681,33 @@ footer a:hover{color:#fff}
     cx.lineWidth=1;
     for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){
       var a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d<118){cx.strokeStyle='rgba(120,160,255,'+(.2*(1-d/118))+')';
+      if(d<118){cx.strokeStyle='rgba(200,168,32,'+(.2*(1-d/118))+')';
         cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
     pts.forEach(function(p,i){var tw=.6+.4*Math.sin(t/850+i);
-      cx.globalAlpha=tw;cx.fillStyle=p.big?'#ff4dd8':'#bcd2ff';
+      cx.globalAlpha=tw;cx.fillStyle=p.big?'#d98a4d':'#e8d880';
       cx.shadowBlur=p.big?18:7;cx.shadowColor=cx.fillStyle;
       cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();});
     cx.globalAlpha=1;cx.shadowBlur=0;requestAnimationFrame(cdraw);})(0);
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "940f797912e5436eb9f9a1530abb9740"}'></script><!-- End Cloudflare Web Analytics --></body>
+<div class="jt-player" role="region" aria-label="Jazz Ting Radio player">
+<button class="pbar-btn" id="jt-prev" aria-label="Previous track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button class="pbar-btn" id="jt-play" aria-label="Play Jazz Ting Radio" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jt-play-icon" d="M7 4.5v15l13-7.5z"/></svg></button>
+<button class="pbar-btn" id="jt-next" aria-label="Next track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+<div class="jt-mid"><div class="jt-label">Jazz <b>Ting</b> Radio <span id="jt-now">· Live</span></div><div class="jt-track"><div class="jt-fill" id="jt-fill"></div></div></div>
+<button class="pbar-btn" id="jt-vol" aria-label="Volume" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+<iframe class="jt-sc" id="jt-sc" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" title="Jazz Ting Radio on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+</div><script src="https://w.soundcloud.com/player/api.js"></script><script>(function(){var f=document.getElementById('jt-sc');if(!f)return;var tries=0;
+function init(){if(!window.SC||!SC.Widget){if(++tries<40)setTimeout(init,300);return;}
+var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),playing=false,muted=false;
+function setPlay(p){playing=p;play.setAttribute('aria-pressed',p?'true':'false');play.setAttribute('aria-label',p?'Pause Jazz Ting Radio':'Play Jazz Ting Radio');icon.setAttribute('d',p?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4.5v15l13-7.5z');}
+play.addEventListener('click',function(){w.toggle();});
+document.getElementById('jt-prev').addEventListener('click',function(){w.prev();});
+document.getElementById('jt-next').addEventListener('click',function(){w.next();});
+vol.addEventListener('click',function(){muted=!muted;w.setVolume(muted?0:100);vol.setAttribute('aria-pressed',muted?'false':'true');});
+w.bind(SC.Widget.Events.PLAY,function(){setPlay(true);var pl=document.getElementById('plWidget');if(pl){try{SC.Widget(pl).pause();}catch(e){}}w.getCurrentSound(function(s){if(s&&s.title)now.textContent='· '+s.title;});});
+w.bind(SC.Widget.Events.PAUSE,function(){setPlay(false);});
+w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){if(e&&typeof e.relativePosition==='number')fill.style.width=(e.relativePosition*100)+'%';});
+}
+init();})();</script><script>(function(){var els=[].slice.call(document.querySelectorAll('.topbar, .hero, footer'));els=els.filter(function(e){return !e.classList.contains('reveal');});els.forEach(function(e){e.setAttribute('data-jt-reveal','');});if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('jt-in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jt-in');io.unobserve(e.target);}});},{threshold:.08});els.forEach(function(e){io.observe(e)});})();</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "940f797912e5436eb9f9a1530abb9740"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
