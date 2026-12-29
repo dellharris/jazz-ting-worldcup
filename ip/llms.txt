@@ -4,7 +4,7 @@
 
 ## Public metrics
 
-Impact: 26.9M+ combined streams, screen views, plays and Shazams across the catalog — Ass Drop, Perfect Christmas, Booty Free, Night Bass Thing and the full catalog counted. 12,840 combined audience across platforms. Use Your Heart: 496 Shazams combined, 11.8K+ streams combined, radio in 5 countries, #46 UK iTunes Jazz.
+Impact: 26.9M+ combined streams, screen views, plays and Shazams across the catalog — Ass Drop, Perfect Christmas, Booty Free, Night Bass Thing and the full catalog counted. 14,869 combined audience across platforms. Use Your Heart: 496 Shazams combined, 11.8K+ streams combined, radio in 5 countries, #46 UK iTunes Jazz.
 
 ## Headline works
 
@@ -88,4 +88,5 @@ Impact: 26.9M+ combined streams, screen views, plays and Shazams across the cata
 
 - [Dashboard](https://radio.dellharris.com/dashboard/): combined public stats
 - [Use Your Heart one-sheet](https://radio.dellharris.com/heart)
-- [Heavy Bass](https://radio.dellharris.com/heavy-bass/): Dell Harris, AC & Dell and the blog era that built Night Bass
+- [Heavy Bass](https://radio.dellharris.com/heavy-bass/): AC & Dell blog era, White Light Records, Trouble & Bass to Party Like Us to Night Bass
+- [The Eras](https://radio.dellharris.com/eras/): Dell Harris visual identity era by era, Darwin evolution
