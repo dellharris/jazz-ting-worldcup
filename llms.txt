@@ -131,3 +131,4 @@ Impact: 26.9M+ combined streams, screen views, plays and Shazams across the cata
 - [About Dell Harris](https://radio.dellharris.com/about/): official biography — Hampton University, Audio Engineering Society, the Hit Factory, ThunderKatz/T!Katz (O8O), AC Slater, Perfect Christmas, Jazz Ting Radio, Apple.
 
 - [The Eras](https://radio.dellharris.com/eras/): Dell Harris visual identity era by era — ThunderKatz, White Light Syndrome, AC & Dell, Night Bass, Club DJ, Dad Rap, DellGod, Modern/Evolved Dell, with style breakdowns.
+- [Evolution Template](https://radio.dellharris.com/evolution-template/): Make your own Evolution — upload nine era figures, download Darwin poster, strip and 10-slide carousel. Open template, fork on GitHub dellharris/jazz-ting-worldcup branch evolution-template.
