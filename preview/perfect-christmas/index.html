@@ -20,17 +20,17 @@ nav .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:.22em;f
 nav .brand b{color:var(--brass2)}
 nav .links{display:flex;gap:22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--brass2)}
-.hero{position:relative;background:#000;height:100svh;min-height:560px}
-.hero-frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.hero-frame img,.hero-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
-.hero-shade{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(180deg,transparent,#120d04f2 78%);pointer-events:none}
-.hero-copy{position:absolute;left:0;right:0;bottom:0;padding:0 76px 30px;text-align:center;pointer-events:none;z-index:2}
+.hero{position:relative;background:#000;width:100vw;height:100vh;height:100svh;min-height:640px;margin:0;overflow:hidden}
+.hero-frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:0}
+.hero-frame img,.hero-frame video,.hero-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 30%;display:block!important;z-index:0}
+.hero-shade{position:absolute;inset:auto 0 0;height:62%;z-index:1;background:linear-gradient(180deg,transparent,#120d04f2 78%);pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding:0 76px 30px;text-align:center;pointer-events:none;z-index:3}
 .eyebrow{font-family:'Courier Prime';letter-spacing:.34em;text-transform:uppercase;font-size:12px;color:var(--brass2)}
 h1{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;line-height:.88;margin:8px 0 6px;font-size:clamp(58px,15vw,168px);text-shadow:0 6px 34px #000}
 h1 .r{color:#e23b3b}h1 .g{color:#35b36b}
 .feat{font-family:'Barlow Condensed';font-size:clamp(17px,4.6vw,34px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .feat b{color:var(--brass2)}
-.speaker{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);box-shadow:0 3px 8px rgba(0,0,0,.7);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;padding:0}
+.speaker{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);box-shadow:0 3px 8px rgba(0,0,0,.7);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:4;padding:0}
 .speaker svg{width:27px;height:27px;color:var(--brass2)}
 .speaker[aria-pressed="true"]{border-color:rgba(232,216,128,.95);box-shadow:0 3px 8px rgba(0,0,0,.7),0 0 14px rgba(255,180,40,.5)}
 main{max-width:980px;margin:auto;padding:56px 20px 30px}section{scroll-margin-top:76px}
@@ -76,12 +76,6 @@ body{padding-bottom:76px}
 .eyebrow{animation:eyebrowIn 1.2s .2s both}
 h1 .r,h1 .g{display:inline-block;transition:transform .2s linear}
 @supports (animation-timeline:view()){
- .hero-frame video,.hero-frame img{animation:heroZoom linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
- @keyframes heroZoom{to{transform:scale(1.14)}}
- h1 .r{animation:splitL linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
- h1 .g{animation:splitR linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
- @keyframes splitL{to{transform:translateX(-9vw);opacity:.25}}
- @keyframes splitR{to{transform:translateX(9vw);opacity:.25}}
  .bill .name strong{animation:glideHeat linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
  @keyframes glideHeat{from{transform:translateX(-4vw);color:#6b5a33}to{transform:none;color:var(--ink)}}
  .ring{animation:ringGrow linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
@@ -103,7 +97,7 @@ main{position:relative}
 </style></head><body>
 <nav><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a></div></nav>
 <header class="hero"><div class="hero-frame" id="hero-frame">
-<img id="hero-poster" src="/ip/perfect-christmas/hero-poster.svg" alt="Charlie Murphy as J-Jizzy in The Perfect Holiday" width="540" height="960">
+<img class="hero-media" id="hero-poster" src="/ip/perfect-christmas/hero-poster.svg" alt="Charlie Murphy as J-Jizzy in The Perfect Holiday" width="540" height="960">
 <div class="hero-shade"></div>
 <div class="hero-copy"><div class="eyebrow">The Perfect Holiday · 2007</div>
 <h1><span class="r">Perfect</span><br><span class="g">Christmas</span></h1>
@@ -134,7 +128,7 @@ Perfect Christmas — Dell Harris ft. Charlie Murphy (J-Jizzy) · The Perfect Ho
 <script>
 (function(){var b=document.getElementById('hero-play'),f=document.getElementById('hero-frame'),poster=document.getElementById('hero-poster');if(!b)return;var v=null,loading=false;var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setLabel(){var on=v&&!v.muted;b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Mute':'Tap for sound';}
-function load(sound){if(v||loading)return;loading=true;var base='/ip/perfect-christmas/';Promise.all(['hero-video-1.b64','hero-video-2.b64','hero-video-3.b64','hero-video-4.b64','hero-video-5.b64'].map(function(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});})).then(function(ps){var bin=atob(ps.join('').replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);v=document.createElement('video');v.muted=!sound;v.defaultMuted=!sound;v.loop=!reduced;v.autoplay=!reduced;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label','Perfect Christmas clip from The Perfect Holiday');v.poster=base+'hero-poster.svg';v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));f.insertBefore(v,f.querySelector('.hero-shade'));if(poster)poster.style.display='none';v.addEventListener('click',function(){if(v.paused){v.play().catch(function(){});}else{v.pause();}});if(sound){v.muted=false;v.play().catch(function(){});}setLabel();}).catch(function(){loading=false;});}
+function load(sound){if(v||loading)return;loading=true;var base='/ip/perfect-christmas/';Promise.all(['hero-video-1.b64','hero-video-2.b64','hero-video-3.b64','hero-video-4.b64','hero-video-5.b64'].map(function(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});})).then(function(ps){var bin=atob(ps.join('').replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);v=document.createElement('video');v.className='hero-media';var P=String.fromCharCode(37);v.style.cssText='position:absolute;inset:0;width:100'+P+';height:100'+P+';max-width:none;object-fit:cover;object-position:center 30'+P+';display:block;z-index:0';v.muted=!sound;v.defaultMuted=!sound;v.loop=!reduced;v.autoplay=!reduced;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label','Perfect Christmas clip from The Perfect Holiday');v.poster=base+'hero-poster.svg';v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));f.insertBefore(v,f.querySelector('.hero-shade'));if(poster)poster.style.display='none';v.addEventListener('click',function(){if(v.paused){v.play().catch(function(){});}else{v.pause();}});if(sound){v.muted=false;v.play().catch(function(){});}setLabel();}).catch(function(){loading=false;});}
 b.addEventListener('click',function(){if(!v){load(true);return;}v.muted=!v.muted;if(!v.muted)v.play().catch(function(){});setLabel();});
 if(!reduced)load(false);setLabel();})();
 (function(){var b=document.getElementById('send-btn'),n=document.getElementById('send-note');b.addEventListener('click',function(){var d={title:document.title,text:'Perfect Christmas — Dell Harris ft. Charlie Murphy (J-Jizzy), from The Perfect Holiday',url:'https://radio.dellharris.com/ip/perfect-christmas/'};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){n.textContent='Link copied — send it.';});}else{n.textContent=d.url;}});})();
