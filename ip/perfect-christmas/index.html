@@ -33,13 +33,9 @@ h1 .r{color:#e23b3b}h1 .g{color:#35b36b}
 .speaker{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);box-shadow:0 3px 8px rgba(0,0,0,.7);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;padding:0}
 .speaker svg{width:27px;height:27px;color:var(--brass2)}
 .speaker[aria-pressed="true"]{border-color:rgba(232,216,128,.95);box-shadow:0 3px 8px rgba(0,0,0,.7),0 0 14px rgba(255,180,40,.5)}
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:#1c1407;padding:10px 0;white-space:nowrap}
-.marquee div{display:inline-block;animation:mq 26s linear infinite;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:16px;color:var(--mut)}
-.marquee b{color:var(--brass2)}@keyframes mq{to{transform:translateX(-50%)}}
 main{max-width:980px;margin:auto;padding:56px 20px 30px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee div{animation:none}}
-.lede{font-size:clamp(19px,3.4vw,24px);line-height:1.55;max-width:680px;margin:0 auto;text-align:center}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.lede{font-size:clamp(19px,3.4vw,24px);line-height:1.55;max-width:680px;margin:0 auto;text-align:center}
 .lede b{color:var(--brass2)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 10px}
 .cta a,.cta button{display:inline-flex;align-items:center;min-height:56px;padding:15px 26px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
@@ -81,7 +77,6 @@ body{padding-bottom:76px}
 <div class="feat">Dell Harris <b>ft. Charlie Murphy</b> · J-Jizzy</div></div>
 <button class="speaker" id="hero-play" aria-pressed="false" aria-label="Volume — tap for sound" title="Tap for sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
 </div></header>
-<div class="marquee" aria-hidden="true"><div>Perfect Christmas <b>·</b> Dell Harris <b>·</b> Charlie Murphy as J-Jizzy <b>·</b> Written with Melvin Hough <b>·</b> The Perfect Holiday 2007 <b>·</b> Perfect Christmas <b>·</b> Dell Harris <b>·</b> Charlie Murphy as J-Jizzy <b>·</b> Written with Melvin Hough <b>·</b> The Perfect Holiday 2007 <b>·</b>&nbsp;</div></div>
 <main>
 <section class="reveal"><p class="lede">I wrote this for <b>Charlie Murphy</b> in 2007 — Charlie playing a Diddy-like rap mogul, and the song a low-key banger inside it. It resurges every Christmas. <b>Send it to somebody.</b></p>
 <div class="cta">
