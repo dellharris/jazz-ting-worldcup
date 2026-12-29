@@ -94,10 +94,18 @@ h1 .r,h1 .g{display:inline-block;transition:transform .2s linear}
 @keyframes spin{to{transform:rotate(360deg)}}
 main{position:relative}
 @media(prefers-reduced-motion:reduce){.hero-copy,.eyebrow,.orbit{animation:none}h1 .r,h1 .g{animation:none}}
+
+/* Hero full-bleed hardening: hero is direct body child; breakout guarantees
+   edge-to-edge even if an ancestor ever constrains width. */
+html,body{width:100%;max-width:none;margin:0;padding-left:0;padding-right:0}
+body{padding-bottom:76px}
+.hero{width:100vw!important;max-width:none!important;position:relative!important;left:50%!important;right:50%!important;margin-left:-50vw!important;margin-right:-50vw!important;height:100svh!important;min-height:640px!important;aspect-ratio:auto!important}
+.hero-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important}
+.hero-frame img,.hero-frame video,.hero-media{min-width:100%!important;min-height:100%!important;max-height:none!important;aspect-ratio:auto!important}
 </style></head><body>
 <nav><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a></div></nav>
 <header class="hero"><div class="hero-frame" id="hero-frame">
-<img class="hero-media" id="hero-poster" src="/ip/perfect-christmas/hero-poster.svg" alt="Charlie Murphy as J-Jizzy in The Perfect Holiday" width="540" height="960">
+<img class="hero-media" id="hero-poster" src="/ip/perfect-christmas/hero-poster.svg" alt="Charlie Murphy as J-Jizzy in The Perfect Holiday">
 <div class="hero-shade"></div>
 <div class="hero-copy"><div class="eyebrow">The Perfect Holiday · 2007</div>
 <h1><span class="r">Perfect</span><br><span class="g">Christmas</span></h1>
@@ -128,7 +136,7 @@ Perfect Christmas — Dell Harris ft. Charlie Murphy (J-Jizzy) · The Perfect Ho
 <script>
 (function(){var b=document.getElementById('hero-play'),f=document.getElementById('hero-frame'),poster=document.getElementById('hero-poster');if(!b)return;var v=null,loading=false;var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setLabel(){var on=v&&!v.muted;b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Mute':'Tap for sound';}
-function load(sound){if(v||loading)return;loading=true;var base='/ip/perfect-christmas/';Promise.all(['hero-video-1.b64','hero-video-2.b64','hero-video-3.b64','hero-video-4.b64','hero-video-5.b64'].map(function(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});})).then(function(ps){var bin=atob(ps.join('').replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);v=document.createElement('video');v.className='hero-media';var P=String.fromCharCode(37);v.style.cssText='position:absolute;inset:0;width:100'+P+';height:100'+P+';max-width:none;object-fit:cover;object-position:center 30'+P+';display:block;z-index:0';v.muted=!sound;v.defaultMuted=!sound;v.loop=!reduced;v.autoplay=!reduced;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label','Perfect Christmas clip from The Perfect Holiday');v.poster=base+'hero-poster.svg';v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));f.insertBefore(v,f.querySelector('.hero-shade'));if(poster)poster.style.display='none';v.addEventListener('click',function(){if(v.paused){v.play().catch(function(){});}else{v.pause();}});if(sound){v.muted=false;v.play().catch(function(){});}setLabel();}).catch(function(){loading=false;});}
+function load(sound){if(v||loading)return;loading=true;var base='/ip/perfect-christmas/';Promise.all(['hero-video-1.b64','hero-video-2.b64','hero-video-3.b64','hero-video-4.b64','hero-video-5.b64'].map(function(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});})).then(function(ps){var bin=atob(ps.join('').replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);v=document.createElement('video');v.className='hero-media';var P=String.fromCharCode(37);v.style.cssText='position:absolute;inset:0;width:100'+P+';height:100'+P+';max-width:none;min-width:100'+P+';min-height:100'+P+';object-fit:cover;object-position:center 30'+P+';display:block;z-index:0';v.muted=!sound;v.defaultMuted=!sound;v.loop=!reduced;v.autoplay=!reduced;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label','Perfect Christmas clip from The Perfect Holiday');v.poster=base+'hero-poster.svg';v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));f.insertBefore(v,f.querySelector('.hero-shade'));if(poster)poster.style.display='none';v.addEventListener('click',function(){if(v.paused){v.play().catch(function(){});}else{v.pause();}});if(sound){v.muted=false;v.play().catch(function(){});}setLabel();}).catch(function(){loading=false;});}
 b.addEventListener('click',function(){if(!v){load(true);return;}v.muted=!v.muted;if(!v.muted)v.play().catch(function(){});setLabel();});
 if(!reduced)load(false);setLabel();})();
 (function(){var b=document.getElementById('send-btn'),n=document.getElementById('send-note');b.addEventListener('click',function(){var d={title:document.title,text:'Perfect Christmas — Dell Harris ft. Charlie Murphy (J-Jizzy), from The Perfect Holiday',url:'https://radio.dellharris.com/ip/perfect-christmas/'};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){n.textContent='Link copied — send it.';});}else{n.textContent=d.url;}});})();

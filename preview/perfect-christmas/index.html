@@ -94,10 +94,18 @@ h1 .r,h1 .g{display:inline-block;transition:transform .2s linear}
 @keyframes spin{to{transform:rotate(360deg)}}
 main{position:relative}
 @media(prefers-reduced-motion:reduce){.hero-copy,.eyebrow,.orbit{animation:none}h1 .r,h1 .g{animation:none}}
+
+/* Hero full-bleed hardening: hero is direct body child; breakout guarantees
+   edge-to-edge even if an ancestor ever constrains width. */
+html,body{width:100%;max-width:none;margin:0;padding-left:0;padding-right:0}
+body{padding-bottom:76px}
+.hero{width:100vw!important;max-width:none!important;position:relative!important;left:50%!important;right:50%!important;margin-left:-50vw!important;margin-right:-50vw!important;height:100svh!important;min-height:640px!important;aspect-ratio:auto!important}
+.hero-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important}
+.hero-frame img,.hero-frame video,.hero-media{min-width:100%!important;min-height:100%!important;max-height:none!important;aspect-ratio:auto!important}
 </style></head><body>
 <nav><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a></div></nav>
 <header class="hero"><div class="hero-frame" id="hero-frame">
-<img class="hero-media" id="hero-poster" src="/ip/perfect-christmas/hero-poster.svg" alt="Charlie Murphy as J-Jizzy in The Perfect Holiday" width="540" height="960">
+<img class="hero-media" id="hero-poster" src="/ip/perfect-christmas/hero-poster.svg" alt="Charlie Murphy as J-Jizzy in The Perfect Holiday">
 <div class="hero-shade"></div>
 <div class="hero-copy"><div class="eyebrow">The Perfect Holiday · 2007</div>
 <h1><span class="r">Perfect</span><br><span class="g">Christmas</span></h1>
