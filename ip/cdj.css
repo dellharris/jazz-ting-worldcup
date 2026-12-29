@@ -321,3 +321,32 @@
   font-size: 10px; letter-spacing: 0.42em;
 
 .cdj a{color:inherit}.cdj-screen-links{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}.cdj-screen-links a{color:rgba(30,215,96,.9);text-decoration:none;margin-right:14px}.cdj.no-preview .cdj-play-btn{opacity:.35}
+
+}
+/* 8B / Jazz Ting brass restyle (appended by build_ip_catalog.py) */
+.cdj{background:linear-gradient(180deg,#241a08,#120d04);border:1px solid #c8a82055;box-shadow:0 24px 50px -18px #000c,inset 0 1px 0 rgba(232,216,128,.08)}
+.cdj-top-btn{color:#cbbd9788;border-color:#c8a82033;background:#1a1206}
+.cdj-top-btn.hi{color:#e8d880;border-color:#c8a82088}
+.cdj-screen{background:#0d0903;border-color:#c8a82044}
+.cdj-screen::before{background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(200,168,32,.03) 2px,rgba(200,168,32,.03) 3px)}
+.cdj-platform-spotify,.cdj-platform-apple{color:#e8d880}
+.cdj-screen-track{color:#f4ecd8}
+.cdj-screen-artist,.cdj-screen-time{color:#cbbd97}
+.cdj-screen-bpm{color:#e8d880}
+.cdj-wave-bar{background:linear-gradient(to top,#c8a820,#e8d880)}
+.cdj-screen-links a{color:#e8d880}
+.hcq{background:#1a1206!important;color:#e8d880!important;border:1px solid #c8a82055!important}
+.hcq:hover{border-color:#e8d880!important}
+.cdj-mini{color:#cbbd97;border-color:#c8a82033;background:#1a1206}
+.cdj-knob-sm{background:radial-gradient(circle at 35% 30%,#3a2c10,#171106);border-color:#c8a82055}
+.cdj-cue-btn{background:radial-gradient(circle at 40% 35%,#2a2010,#0d0a04);color:#e8d880;box-shadow:0 0 0 2.5px rgba(200,168,32,.65),0 0 16px rgba(200,168,32,.25),0 4px 12px rgba(0,0,0,.8)}
+.cdj-play-btn,.cdj.playing .cdj-play-btn{background:radial-gradient(circle at 40% 35%,#2a2010,#0d0a04);color:#e8d880;box-shadow:0 0 0 2.5px rgba(232,216,128,.8),0 0 18px rgba(255,180,40,.3),0 4px 12px rgba(0,0,0,.8)}
+.cdj-jog-ring{border-color:#c8a82066}
+.cdj-jog-ring::after{border-color:rgba(200,168,32,.45);box-shadow:0 0 12px rgba(200,168,32,.2),inset 0 0 8px rgba(200,168,32,.15)}
+.cdj.playing .cdj-jog-ring::after{border-color:rgba(232,216,128,.85);box-shadow:0 0 20px rgba(255,180,40,.4),inset 0 0 12px rgba(255,180,40,.25)}
+.cdj-jog-art{border-color:#c8a82055}
+.cdj-mode-btn{color:#cbbd97}
+.cdj-mode-btn.on{color:#1c1404;background:linear-gradient(180deg,#e8d880,#c8a820)}
+.cdj-tempo-lbl,.cdj-tempo-val{color:#cbbd97}
+.cdj-footer-bar{color:#a08c5f;letter-spacing:.3em}
+@media(prefers-reduced-motion:reduce){.cdj.playing .cdj-jog,.cdj.playing .cdj-wave-bar{animation:none}}

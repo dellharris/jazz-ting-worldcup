@@ -9,14 +9,14 @@
 // gotta be an intuitive flip that you do on the vinyl when you're
 // inspecting it"): the pull-out is now a held inspection view that stays
 // until Dell chooses. Swipe/drag horizontally on the sleeve, double-tap
-// it, press F, or tap "Flip it over ↻" and the sleeve flips 3D to its
-// back cover — title/artist/year + a big "Open the record →" button to
+// it, press F, or tap "Flip it over" and the sleeve flips 3D to its
+// back cover — title/artist/year + a big "Open the record" button to
 // the work page (CDJ + details). Flip again to return to the front. A
-// plain "Open record page →" button is also visible on the front view,
+// plain "Open record page" button is also visible on the front view,
 // so nobody has to discover the gesture.
 //
 // No-trap rules kept from bb9bad3 (Dell: "Once you tap a spine, I can't
-// get out of there. It breaks it."): ✕ button, Esc, and backdrop tap all
+// get out of there. It breaks it."): X button, Esc, and backdrop tap all
 // exit and restore the index; pageshow cleans up bfcache restores; one
 // inspection at a time; if building the overlay fails we navigate
 // straight to the record page instead; and a watchdog auto-dismisses the
@@ -95,7 +95,7 @@
       back.appendChild(el("h2", null, meta.title));
       back.appendChild(el("p", "pb-meta",
         meta.artist + (meta.year ? " · " + meta.year : "")));
-      var openBig = el("a", "pull-open-big pull-open-link", "Open the record →");
+      var openBig = el("a", "pull-open-big pull-open-link", "Open the record");
       openBig.href = href;
       back.appendChild(openBig);
       back.appendChild(el("p", "pb-meta", "CDJ, story and credits on the record page."));
@@ -106,10 +106,10 @@
       rec.appendChild(flip);
 
       var controls = el("div", "pull-controls");
-      var flipBtn = el("button", "pull-btn pull-flip-btn", "Flip it over ↻");
+      var flipBtn = el("button", "pull-btn pull-flip-btn", "Flip it over");
       flipBtn.type = "button";
       flipBtn.setAttribute("aria-pressed", "false");
-      var openBtn = el("a", "pull-btn pull-open-btn pull-open-link", "Open record page →");
+      var openBtn = el("a", "pull-btn pull-open-btn pull-open-link", "Open record page");
       openBtn.href = href;
       controls.appendChild(flipBtn);
       controls.appendChild(openBtn);
@@ -137,7 +137,7 @@
         front.setAttribute("aria-hidden", flipped ? "true" : "false");
         back.setAttribute("aria-hidden", flipped ? "false" : "true");
         openBig.tabIndex = flipped ? 0 : -1;
-        flipBtn.textContent = flipped ? "Flip back ↻" : "Flip it over ↻";
+        flipBtn.textContent = flipped ? "Flip back" : "Flip it over";
         flipBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
         hint.textContent = flipped
           ? "That's the back cover — open the record, or flip back."
@@ -145,7 +145,7 @@
       }
       function toggleFlip() { setFlip(!state.flipped); }
 
-      // Exits: ✕, backdrop tap, Esc. Taps on the sleeve/controls never
+      // Exits: X, backdrop tap, Esc. Taps on the sleeve/controls never
       // fall through to the backdrop.
       close.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation(); cleanup(state);
@@ -254,10 +254,10 @@
   var held = document.querySelector(".held");
   if (held) {
     // Work page escape hatch (Dell 2026-12-23): Esc goes back to The
-    // Catalog, same as the ✕ in the Jazz Ting Radio menu bar.
+    // Catalog, same as the X in the Jazz Ting Radio menu bar.
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !active) {
-        try { window.location.href = "https://radio.dellharris.com/ip/"; } catch (err) { /* menu bar ✕ still there */ }
+        try { window.location.href = "https://radio.dellharris.com/ip/"; } catch (err) { /* menu bar X still there */ }
       }
     });
     var toggle = function () {
