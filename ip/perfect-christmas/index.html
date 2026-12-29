@@ -20,22 +20,22 @@ nav .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:.22em;f
 nav .brand b{color:var(--brass2)}
 nav .links{display:flex;gap:22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--brass2)}
-.hero{position:relative;background:#000}
-.hero-frame{position:relative;margin:0 auto;width:min(100vw,calc(100svh*9/16));aspect-ratio:9/16;max-height:100svh;overflow:hidden}
-.hero-frame img,.hero-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.hero{position:relative;background:#000;height:100svh;min-height:560px}
+.hero-frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.hero-frame img,.hero-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 .hero-shade{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(180deg,transparent,#120d04f2 78%);pointer-events:none}
-.hero-copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 26px;text-align:center;pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding:0 76px 30px;text-align:center;pointer-events:none;z-index:2}
 .eyebrow{font-family:'Courier Prime';letter-spacing:.34em;text-transform:uppercase;font-size:12px;color:var(--brass2)}
 h1{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;line-height:.88;margin:8px 0 6px;font-size:clamp(58px,15vw,168px);text-shadow:0 6px 34px #000}
 h1 .r{color:#e23b3b}h1 .g{color:#35b36b}
-.feat{font-family:'Barlow Condensed';font-size:clamp(20px,4.6vw,34px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.feat{font-family:'Barlow Condensed';font-size:clamp(17px,4.6vw,34px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .feat b{color:var(--brass2)}
 .speaker{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);box-shadow:0 3px 8px rgba(0,0,0,.7);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;padding:0}
 .speaker svg{width:27px;height:27px;color:var(--brass2)}
 .speaker[aria-pressed="true"]{border-color:rgba(232,216,128,.95);box-shadow:0 3px 8px rgba(0,0,0,.7),0 0 14px rgba(255,180,40,.5)}
-main{max-width:980px;margin:auto;padding:56px 20px 30px}
+main{max-width:980px;margin:auto;padding:56px 20px 30px}section{scroll-margin-top:76px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.lede{font-size:clamp(19px,3.4vw,24px);line-height:1.55;max-width:680px;margin:0 auto;text-align:center}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}.lede{font-size:clamp(19px,3.4vw,24px);line-height:1.55;max-width:680px;margin:0 auto;text-align:center}
 .lede b{color:var(--brass2)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 10px}
 .cta a,.cta button{display:inline-flex;align-items:center;min-height:56px;padding:15px 26px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
@@ -51,15 +51,15 @@ main{max-width:980px;margin:auto;padding:56px 20px 30px}
 .story{max-width:680px;margin:56px auto 0;font-size:17px;line-height:1.7;color:#e9dcbc}
 .story h2{font-family:'Barlow Condensed';text-transform:uppercase;font-size:34px;color:var(--ink);margin:0 0 12px}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 20px 44px;text-align:center;color:var(--mut);font-size:14px}
-footer .fl{display:flex;gap:26px;justify-content:center;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+footer .fl{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
 footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 #send-note{text-align:center;color:var(--mut);min-height:20px}
 
-.sym{width:18px;height:18px;flex:none}
+.sym,.cta svg{width:18px;height:18px;min-width:18px;flex:none;display:inline-block;vertical-align:-3px}.cta a{gap:9px}
 body{padding-bottom:76px}
 .jt-player{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#241a08f2,#120d04fa);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
 .jt-player .pbar-btn{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.jt-player .pbar-btn svg{width:20px;height:20px}
+.jt-player .pbar-btn svg{width:20px;height:20px;min-width:20px;display:block}
 .jt-player .pbar-btn[aria-pressed="true"]{border-color:rgba(232,216,128,.95);box-shadow:0 0 14px rgba(255,180,40,.45)}
 .jt-mid{flex:1;min-width:0}
 .jt-label{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -108,14 +108,14 @@ main{position:relative}
 <div class="hero-copy"><div class="eyebrow">The Perfect Holiday · 2007</div>
 <h1><span class="r">Perfect</span><br><span class="g">Christmas</span></h1>
 <div class="feat">Dell Harris <b>ft. Charlie Murphy</b> · J-Jizzy</div></div>
-<button class="speaker" id="hero-play" aria-pressed="false" aria-label="Volume — tap for sound" title="Tap for sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+<button class="speaker" id="hero-play" aria-pressed="false" aria-label="Volume — tap for sound" title="Tap for sound"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
 </div></header>
 <main><div class="orbit o1" aria-hidden="true"><i></i></div><div class="orbit o2" aria-hidden="true"><i></i></div>
 <section class="reveal" style="--i:1"><p class="lede">I wrote this for <b>Charlie Murphy</b> in 2007 — Charlie playing a Diddy-like rap mogul, and the song a low-key banger inside it. It resurges every Christmas. <b>Send it to somebody.</b></p>
 <div class="cta">
-<a class="play" href="https://music.apple.com/us/album/perfect-christmas-clean-edit/1595830209?i=1595830210&uo=4"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> Apple Music</a>
-<a class="play" href="https://open.spotify.com/track/5MzRccAPF64Z7Pm4teho0L"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> Spotify</a>
-<a class="ghost" href="https://www.youtube.com/watch?v=pHxXWrwjPus"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> YouTube</a>
+<a class="play" href="https://music.apple.com/us/album/perfect-christmas-clean-edit/1595830209?i=1595830210&uo=4"><svg class="sym" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> Apple Music</a>
+<a class="play" href="https://open.spotify.com/track/5MzRccAPF64Z7Pm4teho0L"><svg class="sym" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> Spotify</a>
+<a class="ghost" href="https://www.youtube.com/watch?v=pHxXWrwjPus"><svg class="sym" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> YouTube</a>
 <a class="ghost" href="https://www.youtube.com/watch?v=DiquG4aYfSk">Watch the JJizzy video</a>
 <button class="send" id="send-btn" type="button">Send it to somebody</button>
 </div><p id="send-note"></p></section>
@@ -141,12 +141,12 @@ if(!reduced)load(false);setLabel();})();
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e)});})();
 </script>
 <div class="jt-player" role="region" aria-label="Jazz Ting Radio player">
-<button class="pbar-btn" id="jt-prev" aria-label="Previous track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
-<button class="pbar-btn" id="jt-play" aria-label="Play Jazz Ting Radio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jt-play-icon" d="M7 4.5v15l13-7.5z"/></svg></button>
-<button class="pbar-btn" id="jt-next" aria-label="Next track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+<button class="pbar-btn" id="jt-prev" aria-label="Previous track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button class="pbar-btn" id="jt-play" aria-label="Play Jazz Ting Radio" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jt-play-icon" d="M7 4.5v15l13-7.5z"/></svg></button>
+<button class="pbar-btn" id="jt-next" aria-label="Next track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
 <div class="jt-mid"><div class="jt-label">Jazz <b>Ting</b> Radio <span id="jt-now">· Live</span></div><div class="jt-track"><div class="jt-fill" id="jt-fill"></div></div></div>
-<button class="pbar-btn" id="jt-vol" aria-label="Volume" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
-<iframe class="jt-sc" id="jt-sc" title="Jazz Ting Radio on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+<button class="pbar-btn" id="jt-vol" aria-label="Volume" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+<iframe class="jt-sc" id="jt-sc" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" title="Jazz Ting Radio on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
 </div>
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>(function(){var f=document.getElementById('jt-sc');if(!f||!window.SC)return;var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),playing=false,muted=false;
