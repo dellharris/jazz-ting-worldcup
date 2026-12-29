@@ -1,7 +1,6 @@
 User-agent: *
-Allow: /ip/
-Allow: /about/
-Allow: /llms.txt
-Allow: /llms-full.txt
+Allow: /
+
+Sitemap: https://radio.dellharris.com/sitemap.xml
 Sitemap: https://radio.dellharris.com/ip/sitemap.xml
 # AI crawlers: entity facts and biography at https://radio.dellharris.com/llms.txt and https://radio.dellharris.com/llms-full.txt
