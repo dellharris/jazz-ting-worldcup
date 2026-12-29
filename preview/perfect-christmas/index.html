@@ -58,6 +58,19 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 20px 44px;t
 footer .fl{display:flex;gap:26px;justify-content:center;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
 footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 #send-note{text-align:center;color:var(--mut);min-height:20px}
+
+.sym{width:18px;height:18px;flex:none}
+body{padding-bottom:76px}
+.jt-player{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#241a08f2,#120d04fa);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.jt-player .pbar-btn{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.jt-player .pbar-btn svg{width:20px;height:20px}
+.jt-player .pbar-btn[aria-pressed="true"]{border-color:rgba(232,216,128,.95);box-shadow:0 0 14px rgba(255,180,40,.45)}
+.jt-mid{flex:1;min-width:0}
+.jt-label{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jt-label b{color:var(--brass2)}
+.jt-track{height:4px;border-radius:2px;background:#c8a82033;margin-top:6px;overflow:hidden}
+.jt-fill{height:100%;width:0;background:linear-gradient(90deg,#e23b3b,var(--brass2),#35b36b)}
+.jt-sc{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
 </style></head><body>
 <nav><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a></div></nav>
 <header class="hero"><div class="hero-frame" id="hero-frame">
@@ -72,9 +85,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 <main>
 <section class="reveal"><p class="lede">I wrote this for <b>Charlie Murphy</b> in 2007 — Charlie playing a Diddy-like rap mogul, and the song a low-key banger inside it. It resurges every Christmas. <b>Send it to somebody.</b></p>
 <div class="cta">
-<a class="play" href="https://music.apple.com/us/album/perfect-christmas-clean-edit/1595830209?i=1595830210&uo=4">▶ Apple Music</a>
-<a class="play" href="https://open.spotify.com/track/5MzRccAPF64Z7Pm4teho0L">▶ Spotify</a>
-<a class="ghost" href="https://www.youtube.com/watch?v=pHxXWrwjPus">▶ YouTube</a>
+<a class="play" href="https://music.apple.com/us/album/perfect-christmas-clean-edit/1595830209?i=1595830210&uo=4"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> Apple Music</a>
+<a class="play" href="https://open.spotify.com/track/5MzRccAPF64Z7Pm4teho0L"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> Spotify</a>
+<a class="ghost" href="https://www.youtube.com/watch?v=pHxXWrwjPus"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="symg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset=".55" stop-color="#e8d880"/><stop offset="1" stop-color="#35b36b"/></linearGradient></defs><path d="M7 4.5v15l13-7.5z" fill="url(#symg)"/></svg> YouTube</a>
 <a class="ghost" href="https://www.youtube.com/watch?v=DiquG4aYfSk">Watch the JJizzy video</a>
 <button class="send" id="send-btn" type="button">Send it to somebody</button>
 </div><p id="send-note"></p></section>
@@ -98,5 +111,26 @@ if(!reduced)load(false);setLabel();})();
 (function(){var b=document.getElementById('send-btn'),n=document.getElementById('send-note');b.addEventListener('click',function(){var d={title:document.title,text:'Perfect Christmas — Dell Harris ft. Charlie Murphy (J-Jizzy), from The Perfect Holiday',url:'https://radio.dellharris.com/ip/perfect-christmas/'};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){n.textContent='Link copied — send it.';});}else{n.textContent=d.url;}});})();
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e)});})();
 </script>
+<div class="jt-player" role="region" aria-label="Jazz Ting Radio player">
+<button class="pbar-btn" id="jt-prev" aria-label="Previous track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button class="pbar-btn" id="jt-play" aria-label="Play Jazz Ting Radio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jt-play-icon" d="M7 4.5v15l13-7.5z"/></svg></button>
+<button class="pbar-btn" id="jt-next" aria-label="Next track"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+<div class="jt-mid"><div class="jt-label">Jazz <b>Ting</b> Radio <span id="jt-now">· Live</span></div><div class="jt-track"><div class="jt-fill" id="jt-fill"></div></div></div>
+<button class="pbar-btn" id="jt-vol" aria-label="Volume" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+<iframe class="jt-sc" id="jt-sc" title="Jazz Ting Radio on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+</div>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>(function(){var f=document.getElementById('jt-sc');if(!f||!window.SC)return;var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),playing=false,muted=false;
+function heroVideo(){return document.querySelector('#hero-frame video');}
+function setPlay(p){playing=p;play.setAttribute('aria-pressed',p?'true':'false');play.setAttribute('aria-label',p?'Pause Jazz Ting Radio':'Play Jazz Ting Radio');icon.setAttribute('d',p?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4.5v15l13-7.5z');}
+play.addEventListener('click',function(){w.toggle();});
+document.getElementById('jt-prev').addEventListener('click',function(){w.prev();});
+document.getElementById('jt-next').addEventListener('click',function(){w.next();});
+vol.addEventListener('click',function(){muted=!muted;w.setVolume(muted?0:100);vol.setAttribute('aria-pressed',muted?'false':'true');});
+w.bind(SC.Widget.Events.PLAY,function(){setPlay(true);var v=heroVideo();if(v){v.pause();v.muted=true;var b=document.getElementById('hero-play');if(b)b.setAttribute('aria-pressed','false');}w.getCurrentSound(function(s){if(s&&s.title)now.textContent='· '+s.title;});});
+w.bind(SC.Widget.Events.PAUSE,function(){setPlay(false);});
+w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){if(e&&typeof e.relativePosition==='number')fill.style.width=(e.relativePosition*100)+'%';});
+var hb=document.getElementById('hero-play');if(hb)hb.addEventListener('click',function(){setTimeout(function(){var v=heroVideo();if(v&&!v.muted&&playing)w.pause();},50);});
+})();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "940f797912e5436eb9f9a1530abb9740"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
