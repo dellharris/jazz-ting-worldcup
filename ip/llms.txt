@@ -88,3 +88,4 @@ Impact: 26.9M+ combined streams, screen views, plays and Shazams across the cata
 
 - [Dashboard](https://radio.dellharris.com/dashboard/): combined public stats
 - [Use Your Heart one-sheet](https://radio.dellharris.com/heart)
+- [Heavy Bass](https://radio.dellharris.com/heavy-bass/): Dell Harris, AC & Dell and the blog era that built Night Bass
