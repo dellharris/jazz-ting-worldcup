@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolution of Dell — Storyboard &amp; LLM Processing Brief</title>
+<meta name="description" content="Complete storyboard and processing brief for the Evolution of Dell vertical video: script, voiceover lines, song cues and transitions, global animation settings, negative prompt, keyframes in order, and paste-ready per-scene prompts for any AI video tool.">
+<style>
+body{background:#120d04;color:#f4ecd8;font-family:Georgia,serif;margin:0;padding:24px 18px 64px;line-height:1.55}
+main{max-width:820px;margin:0 auto}
+h1,h2,h3{font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#e8d880}
+h1{font-size:2rem} h2{margin-top:2.2em;border-bottom:2px solid #c8a820;padding-bottom:.3em}
+strong{color:#e8d880} code{background:#2a2110;padding:1px 5px;border-radius:4px;color:#e8d880}
+blockquote{border-left:4px solid #c8a820;margin:1em 0;padding:.4em 1em;background:#1d1608}
+figure{margin:1.4em 0;text-align:center} figure img{width:min(420px,90vw);height:auto;border:3px solid #c8a820;border-radius:10px;background:#f4ecd8}
+figcaption{color:#c8a820;font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-top:.4em}
+a{color:#e8d880}
+</style></head><body><main>
+<h1>Evolution of Dell — Storyboard &amp; LLM Processing Brief</h1>
+<p><strong>Purpose of this page:</strong> Everything an AI/LLM video tool needs to process the &quot;Evolution of Dell&quot; vertical video, scene by scene. Give your tool this page&#x27;s URL. Upload each scene&#x27;s keyframe image as the start frame, paste that scene&#x27;s prompt exactly, and keep the global settings identical for every scene.</p>
+<p><strong>The project:</strong> A 9:16 vertical video (1080×1920), ~57–85 seconds. Nine manga-style versions of the same man — Dell Harris, one per era of his music career — walk in a Darwin &quot;March of Progress&quot; line, morphing era to era, while a quick voiceover story plays per era and a song FROM that era switches seamlessly underneath, DJ-style. Reference style: SWAGDEM &quot;Who is Baby Osamaa&quot; — quick story per era, avatar animates the story.</p>
+<p><strong>Hard rules for any tool processing this:</strong></p>
+<ul>
+<li>Use each keyframe as the FIRST / START frame. Do not redesign the character.</li>
+<li>Keep the style sentence (below) identical in every prompt — consistency makes the morph cuts work.</li>
+<li>NO generated text, captions, logos or watermarks in any scene. Titles and captions are added later in the video editor.</li>
+<li>Every walking scene ends MID-STRIDE walking right; the next scene starts mid-stride, so the cuts read as one continuous morph.</li>
+<li>No Kling, no paid generation assumptions — this brief is tool-agnostic.</li>
+</ul>
+<h2>Global settings (all 12 scenes)</h2>
+<ul>
+<li>Aspect ratio: <strong>9:16 vertical (1080×1920)</strong></li>
+<li>Duration: <strong>5 seconds</strong> per scene (10s for Scene 01 if the tool allows)</li>
+<li>Mode: image-to-video, start frame = keyframe, end frame = none / free</li>
+<li>Motion strength: <strong>medium</strong> (about 0.5–0.6 if numeric)</li>
+<li>Camera: <strong>static / locked-off</strong> unless the scene prompt says pan or push-in</li>
+<li>Style/creativity: lowest &quot;deviation from image&quot; setting (faithfulness high, creativity low)</li>
+<li>FPS: 24 or tool default; loop: off</li>
+</ul>
+<h2>The style sentence (identical in every prompt — do not reword)</h2>
+<blockquote>Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors.</blockquote>
+<h2>Global negative prompt (all scenes)</h2>
+<blockquote>photorealistic, 3D render, CGI, changing face, different person, face morphing into someone else, changing outfit, changing hairstyle, extra limbs, extra fingers, distorted hands, text, captions, subtitles, watermark, logo, new objects, background scenery, camera shake, zoom (unless the prompt says push-in), flicker, warping</blockquote>
+<p>If the tool has no negative-prompt field, append the negative prompt to the scene prompt after &quot;Avoid:&quot;.</p>
+<h2>Voiceover script (full, in order)</h2>
+<ul>
+<li>HOOK (0–2s on screen; VO line runs 0.0–5.6s): &quot;Dell Harris. Nine eras. One Dell. Which era did you meet me in?&quot;</li>
+<li>ThunderKatz (VO 5.6–9.3s): &quot;Signed to Irv Gotti at Universal Motown as T!Katz.&quot;</li>
+<li>White Light (VO 9.7–12.6s): &quot;Dance music embraced me. White Light Records.&quot;</li>
+<li>AC &amp; Dell (VO 13.0–16.8s): &quot;Blog rap with AC Slater — the foundation for Night Bass.&quot;</li>
+<li>Dell in Asia (VO 17.2–22.3s): &quot;Blond era. The bridge from Atlanta to China. Samo.&quot;</li>
+<li>DellGod (VO 22.6–28.7s): &quot;DellGod. Skully-mask avatar. Song with Lil B.&quot;</li>
+<li>Club DJ (VO 28.7–31.3s): &quot;Locks. Atlanta clubs.&quot;</li>
+<li>Dad Rap (VO 31.3–35.4s): &quot;Dad Rap. Atlanta part two, with my kids.&quot;</li>
+<li>The Chop (VO 35.8–41.2s): &quot;The Chop. Buzzcut back to o8o. Rough times — the jazz era begins.&quot;</li>
+<li>Modern Dell (VO 41.6–47.6s): &quot;Modern Dell. Evolved. Both sides of the glass.&quot;</li>
+<li>END CARD (VO 48.1–51.6s): &quot;Make your own Evolution: radio.dellharris.com/evolution-template. Send this to somebody who only knows one version of me.&quot;</li>
+</ul>
+<p>Narration sits on top of the music; music ducks about −12 dB under each line and swells in the gaps so each song switch lands while he isn&#x27;t talking.</p>
+<h2>Music plan — one continuous mix, seamless song-to-song</h2>
+<p>Each era plays a song FROM that era. The music never stops — it switches track-to-track like a DJ set under the narration. A low continuous percussion/room-tone bed (100 BPM) runs under the whole piece so no cut drops to silence, except The Chop (deliberate, see below).</p>
+<ul>
+<li>Every switch is an equal-power crossfade (0.5–1s) on a downbeat, timed to the avatar morph/walk cut — picture and track change in the same instant.</li>
+<li>DJ FX transitions where they fit: fast echo-out of the outgoing song, then a hard start of the next song right on the one beat.</li>
+<li>Tempo clashes are bridged half-time: outgoing track rings out on its last bar while the next track&#x27;s drum fill enters underneath.</li>
+<li>The Chop is the one deliberate break: music thins to percussion bed, then near-silence for the &quot;rough times&quot; beat, then the jazz track enters clean. That contrast is the story turn.</li>
+<li>Final assembled mix is ~57s; Gold&#x27;s big drop lands at 48.2s in the mix, exactly on the end-card reveal.</li>
+</ul>
+<h3>Song cues (start times are in the assembled 57s mix)</h3>
+<ul>
+<li>1. <strong>&quot;Anything&quot;</strong> — ThunderKatz — starts 0.0s. Cold open: first bar full volume, then duck under the hook. Switch out: ring-out + drum fill into White Light.</li>
+<li>2. <strong>&quot;Atlanta Trick&quot;</strong> (White Light Syndrome / DJ Smiles, 128 BPM) — White Light — starts 9.2s. Switch out: straight beat-matched crossfade (blog-house tempos sit together).</li>
+<li>3. <strong>&quot;Right Now&quot;</strong> (AC &amp; Dell) — starts 13.5s. Switch out: crossfade on the downbeat as letterman Dell morphs blond.</li>
+<li>4. <strong>&quot;Salute&quot;</strong> (Dell in Asia) — starts 18.2s. Switch out: crossfade; the DellGod skully reveal masks the join.</li>
+<li>5. <strong>&quot;Bigman&quot; ft. Lil B</strong> (DellGod) — starts 23.6s. Switch out: crossfade; tempo eases down toward club groove.</li>
+<li>6. <strong>&quot;Night Bass Thing&quot;</strong> (Club DJ) — starts 29.2s. Switch out: longest crossfade in the piece (~1s, club blend) into Dad Rap.</li>
+<li>7. <strong>&quot;No Naps&quot;</strong> (Dad Rap) — starts 32.7s. Switch out: music thins to percussion bed only, heading into The Chop.</li>
+<li>8. <strong>&quot;Jazz Night Ting&quot;</strong> (The Chop) — starts 37.8s. Enters clean after the near-silence drop. Switch out: echo-out, then hard-start Gold on the one.</li>
+<li>9. <strong>&quot;Gold&quot;</strong> (Modern Dell / closer) — drop cut starts 40.4s in the mix. Use only the drop section of the track: source cut is Gold 2:08.0–2:24.0; the breakdown runs under &quot;Evolved. Both sides of the glass&quot; and <strong>the big drop (2:15.8 in the full track; 7.8s into the cut) hits exactly on the end-card / all-nine lineup reveal</strong>. Post-drop groove rides the end card out. No fade-out mid-phrase.</li>
+</ul>
+<p>All songs are Dell Harris&#x27;s own recordings; the finished video is posted as original audio.</p>
+<h2>Keyframes — order and descriptions</h2>
+<p>All keyframes are 1080×1920 manga illustrations on a plain cream background, one per scene, in timeline order. The images are embedded in this folder as SVG files (each SVG contains the full-resolution JPEG) and are shown in order in the storyboard table below and on the HTML version of this page.</p>
+<ul>
+<li>1. <strong>kf-01-hook-strip</strong> — Nine versions of Dell in a March-of-Progress lineup on cream. Slow pan left to right; figures step forward in sequence.</li>
+<li>2. <strong>kf-02-thunderkatz</strong> — Close haircut, tank top, skinny jeans. Walks left to right, ends mid-stride.</li>
+<li>3. <strong>kf-03-white-light</strong> — Curly hair, tank top with the White Light Syndrome logo (logo must not change). Walks left to right, ends mid-stride.</li>
+<li>4. <strong>kf-04-ac-dell</strong> — Letterman jacket, snapback, streetwear. Walks left to right, ends mid-stride.</li>
+<li>5. <strong>kf-05-dell-in-asia</strong> — Blond hair (keep blond), dark jacket. Walks left to right, ends mid-stride.</li>
+<li>6. <strong>kf-06-dellgod</strong> — Purple skully-mask avatar (never remove the mask). Walks left to right, ends mid-stride.</li>
+<li>7. <strong>kf-07-club-dj</strong> — Locks, cap, graphic tee. Walks left to right with a slight bounce, ends mid-stride.</li>
+<li>8. <strong>kf-08-dad-rap</strong> — Cap, dad energy. Walks left to right, ends mid-stride.</li>
+<li>9. <strong>kf-09-the-chop</strong> — Lean build, buzzcut, patchy goatee, plain black tee. SLOW, heavy walk, head down; head lifts slightly at the very end.</li>
+<li>10. <strong>kf-10-modern-dell</strong> — Curly hair, glasses (keep on), box tee, big pants, dad sneakers. Upright confident walk; ends standing tall.</li>
+<li>11. <strong>kf-11-end-card-lineup</strong> — All nine in the final lineup, settling into place; slow camera push-in. Nobody walks off.</li>
+<li>12. <strong>kf-12-cover-two-row</strong> — Nine figures in a two-row poster arrangement; subtle breathing, very slow zoom-in.</li>
+</ul>
+<h2>Scene prompts (paste-ready, one per scene)</h2>
+<h3>Scene 01 — Hook strip · keyframe kf-01-hook-strip</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. A lineup of nine versions of the same man stands in a row in March-of-Progress order. Slow smooth camera pan from left to right across the lineup; each figure subtly shifts its weight and takes one small step forward in sequence as the camera passes. Calm, confident energy. End with the full lineup in frame.</p>
+<p>Negative: global negative prompt.</p>
+<h3>Scene 02 — ThunderKatz · keyframe kf-02-thunderkatz · song &quot;Anything&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — close haircut, tank top, skinny jeans — walks confidently from left to right across the frame with a natural walking cycle, arms swinging, like one step in a March of Progress. Static camera, full body always in frame. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt.</p>
+<h3>Scene 03 — White Light · keyframe kf-03-white-light · song &quot;Atlanta Trick&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — curly hair, tank top with the White Light Syndrome logo — walks confidently from left to right across the frame with a natural walking cycle, arms swinging, like one step in a March of Progress. Static camera, full body always in frame. Do not change or remove the logo on the tank top. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt + logo change, logo removal.</p>
+<h3>Scene 04 — AC &amp; Dell · keyframe kf-04-ac-dell · song &quot;Right Now&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — letterman jacket, snapback, streetwear — walks confidently from left to right across the frame with a natural walking cycle, arms swinging, like one step in a March of Progress. Static camera, full body always in frame. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt.</p>
+<h3>Scene 05 — Dell in Asia · keyframe kf-05-dell-in-asia · song &quot;Salute&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — blond hair, dark jacket — walks confidently from left to right across the frame with a natural walking cycle, arms swinging, like one step in a March of Progress. Static camera, full body always in frame. Keep the hair blond. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt + hair color change, dark hair.</p>
+<h3>Scene 06 — DellGod · keyframe kf-06-dellgod · song &quot;Bigman&quot; ft. Lil B</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — purple skully-mask avatar look — walks confidently from left to right across the frame with a natural walking cycle, arms swinging, like one step in a March of Progress. Static camera, full body always in frame. Do not remove or change the mask. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt + mask removal, face reveal.</p>
+<h3>Scene 07 — Club DJ · keyframe kf-07-club-dj · song &quot;Night Bass Thing&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — locks, cap, graphic tee — walks confidently from left to right across the frame with a natural walking cycle and a slight bounce, like one step in a March of Progress. Static camera, full body always in frame. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt.</p>
+<h3>Scene 08 — Dad Rap · keyframe kf-08-dad-rap · song &quot;No Naps&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure walks confidently from left to right across the frame with a natural walking cycle, arms swinging, like one step in a March of Progress. Static camera, full body always in frame. End mid-stride, still walking right.</p>
+<p>Negative: global negative prompt.</p>
+<h3>Scene 09 — The Chop · keyframe kf-09-the-chop · song &quot;Jazz Night Ting&quot;</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — lean build, buzzcut, patchy goatee, plain black tee — walks SLOWLY from left to right with a heavy, tired walking cycle, head slightly down, the quiet rough-times chapter. Static camera, full body always in frame. End mid-stride, still walking right, head lifting slightly at the very end.</p>
+<p>Negative: global negative prompt + smiling, energetic, fast walking.</p>
+<h3>Scene 10 — Modern Dell · keyframe kf-10-modern-dell · song &quot;Gold&quot; (drop cut)</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The standing figure — curly hair, glasses, box tee, big pants, dad sneakers — walks confidently from left to right with a natural walking cycle, posture upright, the evolved final form. Static camera, full body always in frame. Do not remove the glasses. End standing tall, facing slightly toward camera.</p>
+<p>Negative: global negative prompt + glasses removal.</p>
+<h3>Scene 11 — End card lineup · keyframe kf-11-end-card-lineup</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. All nine versions of the same man stand in the final lineup and subtly settle into place — small weight shifts, heads lifting — while the camera makes one slow confident push-in. Nobody walks off. End on the full lineup, still.</p>
+<p>Negative: global negative prompt + walking away, figures exiting frame.</p>
+<h3>Scene 12 — Cover, two rows · keyframe kf-12-cover-two-row</h3>
+<p>Animate the start image. Manga anime illustration in the exact style of the start image, same character likeness, same outfit, plain cream background, clean line art, flat colors. The nine figures hold their two-row poster arrangement, subtly breathing and shifting in place, while the camera makes a very slow gentle zoom-in on the whole composition. Nothing changes position between rows.</p>
+<p>Negative: global negative prompt + rearranged figures, row change.</p>
+<h2>Storyboard (keyframes in order)</h2>
+<figure><img src="keyframes/kf-01-hook-strip.svg" alt="Scene 01 — Hook strip" loading="lazy"><figcaption>Scene 01 — Hook strip</figcaption></figure>
+<figure><img src="keyframes/kf-02-thunderkatz.svg" alt="Scene 02 — ThunderKatz" loading="lazy"><figcaption>Scene 02 — ThunderKatz</figcaption></figure>
+<figure><img src="keyframes/kf-03-white-light.svg" alt="Scene 03 — White Light" loading="lazy"><figcaption>Scene 03 — White Light</figcaption></figure>
+<figure><img src="keyframes/kf-04-ac-dell.svg" alt="Scene 04 — AC &amp; Dell" loading="lazy"><figcaption>Scene 04 — AC &amp; Dell</figcaption></figure>
+<figure><img src="keyframes/kf-05-dell-in-asia.svg" alt="Scene 05 — Dell in Asia" loading="lazy"><figcaption>Scene 05 — Dell in Asia</figcaption></figure>
+<figure><img src="keyframes/kf-06-dellgod.svg" alt="Scene 06 — DellGod" loading="lazy"><figcaption>Scene 06 — DellGod</figcaption></figure>
+<figure><img src="keyframes/kf-07-club-dj.svg" alt="Scene 07 — Club DJ" loading="lazy"><figcaption>Scene 07 — Club DJ</figcaption></figure>
+<figure><img src="keyframes/kf-08-dad-rap.svg" alt="Scene 08 — Dad Rap" loading="lazy"><figcaption>Scene 08 — Dad Rap</figcaption></figure>
+<figure><img src="keyframes/kf-09-the-chop.svg" alt="Scene 09 — The Chop" loading="lazy"><figcaption>Scene 09 — The Chop</figcaption></figure>
+<figure><img src="keyframes/kf-10-modern-dell.svg" alt="Scene 10 — Modern Dell" loading="lazy"><figcaption>Scene 10 — Modern Dell</figcaption></figure>
+<figure><img src="keyframes/kf-11-end-card-lineup.svg" alt="Scene 11 — End card lineup" loading="lazy"><figcaption>Scene 11 — End card lineup</figcaption></figure>
+<figure><img src="keyframes/kf-12-cover-two-row.svg" alt="Scene 12 — Cover, two rows" loading="lazy"><figcaption>Scene 12 — Cover, two rows</figcaption></figure>
+<h2>Assembly / morph-cut tip</h2>
+<p>Each walking scene (02–10) ends mid-stride walking right and the next begins mid-stride — cut on the stride, add a 2–3 frame white/cream flash or a quick cross-dissolve (0.1s) at each era change, and it reads as one figure morphing era to era. Music switches land on the same frame as the picture cut. Era titles and captions are added in the editor (Videoleap), never generated: THUNDERKATZ · WHITE LIGHT · AC &amp; DELL · DELL IN ASIA · DELLGOD · CLUB DJ · DAD RAP · THE CHOP · MODERN DELL, plus the end card &quot;Make your own Evolution — radio.dellharris.com/evolution-template&quot;.</p>
+<h2>Output Dell expects back from the tool</h2>
+<p>One clip per scene (01–12), 9:16, named in scene order, likeness and outfit unchanged from each keyframe, no text or watermarks. Dell assembles, fixes and posts himself.</p>
+</main></body></html>
