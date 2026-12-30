@@ -44,8 +44,8 @@ open('$f'.replace('.svg','.jpg'),'wb').write(base64.b64decode(re.search(r'base64
 | kf-04-ac-dell.svg | 203,077 | 152,117 |
 | kf-05-dell-in-asia.svg | 227,656 | 170,552 |
 | kf-06-dellgod.svg | 210,843 | 157,945 |
-| kf-07-club-dj.svg | 199,779 | 149,649 |
-| kf-08-dad-rap.svg | 227,491 | 170,433 |
+| kf-07-dad-rap.svg | 227,491 | 170,433 |
+| kf-08-club-dj.svg | 199,779 | 149,649 |
 | kf-09-the-chop.svg | 179,728 | 134,609 |
 | kf-10-modern-dell.svg | 214,375 | 160,593 |
 | kf-11-end-card-lineup.svg | 261,779 | 196,142 |
