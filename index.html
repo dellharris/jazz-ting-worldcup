@@ -306,6 +306,16 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
           <div class="po-knob-indicator"></div>
         </div>
       </div>
+      <!-- End-stop click target (tvOS remotes can't twist the knob):
+           sits at the powered-on end of the sweep, wired to the same
+           power-on sequence as a full clockwise rotation. -->
+      <button type="button" class="po-endstop" id="poPowerClick" aria-label="Power on — click to enter Jazz Ting Radio">
+        <svg class="po-endstop-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M12 3.5v6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M6.6 6.8a8 8 0 1 0 10.8 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        <span class="po-endstop-label">Click</span>
+      </button>
     </div>
     <div class="po-instruction" id="poInstruction">ROTATE CLOCKWISE TO POWER ON</div>
     <div class="po-status-row">

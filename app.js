@@ -171,6 +171,14 @@ function initPowerOn() {
   window.addEventListener('mouseup',  () => { isDrag = false; lastAng = null; });
   window.addEventListener('touchend', () => { isDrag = false; lastAng = null; });
 
+  /* End-stop click (tvOS remotes can't twist the knob): clicking the
+     brass end-stop drives the knob to full rotation, so the interval
+     check below fires the exact same powerOn() sequence. */
+  const clickBtn = document.getElementById('poPowerClick');
+  if (clickBtn) {
+    clickBtn.addEventListener('click', () => { setRotation(MAX_DEG); });
+  }
+
   const check = setInterval(() => {
     if (rotDeg >= MAX_DEG - 2) {
       clearInterval(check);
