@@ -22,7 +22,7 @@
       "@id": "https://radio.dellharris.com/thunderkatz-irv-gotti/#video",
       "name": "ThunderKatz & Irv Gotti — The Signing (Eras of Dell: ThunderKatz intro)",
       "description": "The ThunderKatz intro video from Eras of Dell: Dell Harris (o8o) and the band ThunderKatz, who won the BMI Atlanta Unsigned Urban Showcase on April 27, 2006 at Vision Nightclub and were signed by Irv Gotti to The Inc (Murder Inc) at Universal Motown, becoming T!Katz. Features the ThunderKatz lightning logo over the band: Dell Harris (o8o), Melvin Hough (XO), Ginger, jUnO, Benjive and Just Jon.",
-      "thumbnailUrl": "https://radio.dellharris.com/thunderkatz-irv-gotti/assets/poster.svg",
+      "thumbnailUrl": "https://radio.dellharris.com/thunderkatz-irv-gotti/assets/thumbnail.svg",
       "uploadDate": "2026-12-30",
       "duration": "PT17S",
       "contentUrl": "https://radio.dellharris.com/thunderkatz-irv-gotti/",
@@ -115,13 +115,23 @@ main{position:relative;max-width:1080px;margin:auto;padding:20px 18px}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.orbit,h1,.eyebrow{animation:none}}
 .vwrap{max-width:430px;margin:26px auto 8px;position:relative}
 .vframe{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 24px 60px #000a}
-.vframe img.poster{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.vframe img.poster{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}
 .vframe video{width:100%;display:block;aspect-ratio:720/1280;background:#000}
 .playbtn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#120d0433;border:0;cursor:pointer;width:100%}
 .playbtn span{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:2px solid var(--brass2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,180,40,.4)}
 .playbtn svg{width:34px;height:34px}
-.heroposter{margin:34px calc(50% - 50vw) 0;width:100vw;border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);background:#fff;line-height:0}
+.heroposter{position:relative;margin:34px calc(50% - 50vw) 0;width:100vw;border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);background:#fff;line-height:0}
 .heroposter img{width:100%;height:auto;display:block}
+.heroposter video{width:100%;height:auto;display:block}
+.hero-play{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.55);box-shadow:0 3px 6px rgba(0,0,0,.7),inset 0 1px 2px rgba(255,200,80,.04);cursor:pointer;opacity:.92;transition:opacity .2s,box-shadow .2s,transform .1s;display:flex;align-items:center;justify-content:center;z-index:2;padding:0}
+.hero-play:hover{opacity:1;box-shadow:0 3px 6px rgba(0,0,0,.7),0 0 8px rgba(255,140,0,.3)}
+.hero-play:active{transform:scale(.95)}
+.hero-play .icon{width:26px;height:26px;color:#e8d880}
+.hero-play[aria-pressed="true"]{opacity:1;border-color:rgba(232,216,128,.9);box-shadow:0 3px 6px rgba(0,0,0,.7),0 0 12px rgba(255,180,40,.45)}
+.gettyfig{max-width:594px;margin:48px auto 0;text-align:center}
+.gettyfig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.gettyfig figcaption{font-size:13px;line-height:1.55;color:var(--mut);margin-top:10px}
+.gettyfig figcaption a{color:var(--brass2);text-decoration:none;border-bottom:1px dotted var(--brass)}
 .herocap{font-family:'Courier Prime';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-align:center;margin-top:12px;line-height:1.5}
 .vcap{font-family:'Courier Prime';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center;margin-top:12px}
 .watchrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px auto 6px}
@@ -164,24 +174,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 <div class="feat">The <b>signing</b> — as told by <b>Dell Harris</b>, o8o</div>
 <p class="lede">In April 2006, a live band from Hampton and South Jersey won BMI's Atlanta showcase. <b>Irv Gotti</b> signed them to <b>The Inc at Universal Motown</b> — and ThunderKatz became T!Katz. This is that story, and the video that opens Dell's eras.</p>
 <div class="rings" aria-hidden="true"><div class="ring"><span><b>2006</b>BMI Showcase</span></div><div class="ring"><span><b>The Inc</b>The Signing</span></div><div class="ring"><span><b>T!Katz</b>Universal Motown</span></div></div>
-<figure class="heroposter reveal">
-  <img src="/thunderkatz-irv-gotti/assets/poster.svg" alt="ThunderKatz promo poster — the full band under the THUNDERKATZ lightning logo: THUNDER in electric blue lightning, KATZ in glossy red, cat eyes in the letters, Ginger front and center" width="1080" height="1440">
+<figure class="heroposter reveal" id="hero-figure">
+  <img id="hero-img" src="/thunderkatz-irv-gotti/assets/hero-poster.svg" alt="ThunderKatz — the full band under the THUNDERKATZ lightning logo: THUNDER in electric blue lightning, KATZ in glossy red, cat eyes in the letters, Ginger front and center" width="720" height="960">
+  <button class="hero-play" id="hero-play" type="button" aria-label="Volume — tap for sound" aria-pressed="false" title="Tap for sound"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 17.5 a7.5 7.5 0 0 1 0-11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 </figure>
 <div class="herocap">The band, 2006 — Ginger front and center, Dell (o8o) with his hand to his face</div>
 </header>
 <main>
-<section class="vwrap reveal" aria-label="ThunderKatz video">
-  <div class="vframe" id="vframe">
-    <img class="poster" id="vposter" src="/thunderkatz-irv-gotti/assets/poster.svg" alt="ThunderKatz promo poster — the band under the THUNDERKATZ lightning logo: THUNDER in electric blue lightning, KATZ in glossy red, cat eyes in the letters" width="1080" height="1440">
-    <button class="playbtn" id="playbtn" aria-label="Play the ThunderKatz video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#e8d880"/></svg></span></button>
-  </div>
-  <div class="vcap">Eras of Dell — ThunderKatz intro · tap to play with sound</div>
-  <div class="watchrow">
-    <a class="wbtn solid" href="https://www.instagram.com/share/ENZoEW7Bp" target="_blank" rel="noopener">Watch on Instagram</a>
-    <a class="wbtn" href="https://www.instagram.com/reel/Dhl0i_XvE6v/" target="_blank" rel="noopener">The poster reel</a>
-  </div>
-</section>
-
 <div class="wall">
 <article class="card c6 reveal">
   <span class="tag">Receipt</span>
@@ -196,7 +195,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
   <p>Dell recounts that <b>Irv Gotti</b> heard <b>"Cupid Baby,"</b> called the band himself, and signed ThunderKatz to <b>The Inc at Universal Motown</b> in 2007. The band became <b>T!Katz</b>. Wall Street Entertainment was the band's production company; <b>The Inc (Murder Inc)</b> was the label. The album, re-titled <em>Radio</em>, never got its commercial release — but the deal put a real band, fronted by Dell as <b>o8o</b>, inside one of the era's defining hip-hop machines.</p>
   <p class="src">The signing story is Dell's account, as published in his <a href="/about/">biography</a>. Label structure: Wall Street = production company, The Inc = label.</p>
 </article>
+</div>
 
+<section class="vwrap reveal" aria-label="ThunderKatz video">
+  <div class="vframe" id="vframe">
+    <img class="poster" id="vposter" src="/thunderkatz-irv-gotti/assets/thumbnail.svg" alt="Eras of Dell — ThunderKatz video thumbnail: the nine eras of Dell with ThunderKatz Dell lit up under the THUNDERKATZ lightning logo" width="1080" height="1920">
+    <button class="playbtn" id="playbtn" aria-label="Play the ThunderKatz video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#e8d880"/></svg></span></button>
+  </div>
+  <div class="vcap">Eras of Dell — ThunderKatz intro · tap to play with sound</div>
+  <div class="watchrow">
+    <a class="wbtn solid" href="https://www.instagram.com/share/ENZoEW7Bp" target="_blank" rel="noopener">Watch on Instagram</a>
+    <a class="wbtn" href="https://www.instagram.com/reel/Dhl0i_XvE6v/" target="_blank" rel="noopener">The poster reel</a>
+  </div>
+</section>
+
+<div class="wall">
 <article class="card c12 reveal">
   <span class="tag">The Band</span>
   <h3>Six Musicians, <span class="b">No Stereotypical Black Music</span></h3>
@@ -209,6 +222,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
   <p class="src">Lineup source: <a href="https://www.bmi.com/advice/thunderkatz" target="_blank" rel="noopener">BMI ThunderKatz bio, May 9, 2006</a>. XO is Melvin Hough — Dell's ThunderKatz partner and "Perfect Christmas" co-writer.</p>
 </article>
 </div>
+
+<figure class="gettyfig reveal">
+  <img src="/about/assets/thunderkatz-bmi-2006-lil-jon.svg" alt="BMI's Catherine Brewton with showcase winners ThunderKatz and Lil Jon at the BMI Atlanta Unsigned Urban Showcase, Vision, Atlanta, April 27, 2006" loading="lazy">
+  <figcaption>BMI's Catherine Brewton with showcase winners ThunderKatz and Lil Jon — BMI Atlanta Unsigned Urban Showcase, Vision, Atlanta, April 27, 2006. Photo via Getty Images (editorial #115295425), as published by <a href="https://www.bmi.com/news/20060515_thunderkatz_storm_bmi_atlanta_showcase" target="_blank" rel="noopener">BMI</a>.</figcaption>
+</figure>
 
 <p class="pull">Nine eras. One Dell. <span class="b">It started with a band.</span><small>Send this to somebody who only knows one version of me</small></p>
 
@@ -241,12 +259,46 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
       var v=document.createElement('video');
       v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
       v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
-      v.poster=base+'poster.svg';
+      v.poster=base+'thumbnail.svg';
       v.setAttribute('aria-label','ThunderKatz — Eras of Dell intro video');
       frame.replaceChild(v,poster); btn.style.display='none';
       v.play().catch(function(){});
     }).catch(function(){loading=false;});
   });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('hero-play'), f=document.getElementById('hero-figure'), img=document.getElementById('hero-img');
+  if(!b||!f) return;
+  var v=null, loading=false;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setLabel(){var on=v&&!v.muted;b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Mute':(reduced&&!v?'Play with sound':'Tap for sound');b.setAttribute('aria-label',on?'Volume — mute':(reduced&&!v?'Play the motion poster with sound':'Volume — tap for sound'));}
+  function load(sound){
+    if(v||loading) return; loading=true;
+    var base='/thunderkatz-irv-gotti/assets/';
+    Promise.all(['hero-video-1.b64','hero-video-2.b64'].map(function(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}))
+    .then(function(ps){
+      var bin=atob(ps.join('').replace(/\s/g,''));
+      var bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      v=document.createElement('video');
+      v.muted=!sound; v.defaultMuted=!sound;
+      v.loop=!reduced; v.autoplay=!reduced; v.playsInline=true; v.preload='auto';
+      v.setAttribute('muted',''); v.setAttribute('playsinline','');
+      v.setAttribute('aria-label','ThunderKatz motion poster — the band under the animated THUNDERKATZ lightning logo');
+      v.poster=base+'hero-poster.svg';
+      v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+      f.insertBefore(v,b);
+      if(img)img.style.display='none';
+      v.addEventListener('click',function(){if(v.paused){v.play().catch(function(){});}else{v.pause();}});
+      v.play().catch(function(){v.muted=true;v.play().catch(function(){});setLabel();});
+      setLabel();
+    }).catch(function(){loading=false;b.title='Tap to try again';});
+  }
+  b.addEventListener('click',function(){if(!v){load(true);return;}v.muted=!v.muted;if(v.paused)v.play().catch(function(){});setLabel();});
+  setLabel();
+  if(!reduced)load(false);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "940f797912e5436eb9f9a1530abb9740"}'></script><!-- End Cloudflare Web Analytics -->
