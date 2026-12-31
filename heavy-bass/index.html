@@ -92,7 +92,52 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 .jt-track{height:4px;border-radius:2px;background:#c8a82033;margin-top:6px;overflow:hidden}
 .jt-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass2),var(--ink))}
 .jt-sc{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
-.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px}.strip a{flex:0 0 118px;text-decoration:none;text-align:center}.strip img{width:118px;height:148px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}.strip span{display:block;font-family:'Courier Prime';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}</style></head><body>
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px}.strip a{flex:0 0 118px;text-decoration:none;text-align:center}.strip img{width:118px;height:148px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}.strip span{display:block;font-family:'Courier Prime';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+/* ── THE THREAD (ported from the Flower Society build, freeish-juneteenth) ── */
+.thread{--th-accent:#c8a820;--th-accent2:#e8d880;--th-ink:#f4ecd8;--th-dim:#cbbd97;--th-card:#1d1507;--th-line:#c8a82044;--th-send-ink:#120d04;max-width:620px;margin:0 auto;padding:72px 18px 24px}
+.thread__heading{font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(38px,7vw,58px);line-height:.9;color:var(--th-ink);margin:0 0 8px;text-align:center}
+.thread__sub{font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--th-accent2);margin:0 0 38px;text-align:center}
+.thread__join-note{font-size:14px;color:var(--th-dim);margin:0 0 14px;letter-spacing:.03em}
+.thread__join-row{display:flex;gap:10px;flex-wrap:wrap}
+.thread__join-input{flex:1;min-width:200px;background:rgba(255,255,255,.04);border:1px solid var(--th-line);border-radius:4px;color:var(--th-ink);font-family:Archivo,system-ui,sans-serif;font-size:15px;padding:13px 16px;outline:none}
+.thread__join-input::placeholder{color:var(--th-dim);opacity:.6}
+.thread__join-input:focus{border-color:var(--th-accent)}
+.thread__join-btn{background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:var(--th-send-ink);font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:13px 26px;border:none;border-radius:100px;cursor:pointer}
+.thread__compose{background:var(--th-card);border:1px solid var(--th-line);border-radius:4px;padding:20px;margin-bottom:36px;display:none}
+.thread__compose.visible{display:block}
+.thread__compose-name{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--th-accent2);margin-bottom:12px}
+.thread__textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--th-line);color:var(--th-ink);font-family:Archivo,system-ui,sans-serif;font-size:16px;padding:8px 0 12px;resize:none;outline:none;min-height:60px}
+.thread__textarea::placeholder{color:var(--th-dim);opacity:.55}
+.thread__media-preview{margin:12px 0;display:none}
+.thread__media-preview img{max-width:100%;max-height:200px;border-radius:4px;object-fit:cover}
+.thread__compose-bar{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:12px}
+.thread__gif-btn{background:none;border:1px solid var(--th-line);color:var(--th-accent2);font-family:Archivo,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:8px 16px;border-radius:100px;cursor:pointer;transition:background .2s}
+.thread__gif-btn:hover{background:rgba(200,168,32,.12)}
+.giphy-picker{display:none;background:#0b0801;border:1px solid var(--th-line);border-radius:4px;padding:14px;margin-top:10px}
+.giphy-picker.open{display:block}
+.giphy-search{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--th-line);border-radius:4px;color:var(--th-ink);font-family:Archivo,system-ui,sans-serif;font-size:14px;padding:10px 14px;outline:none;margin-bottom:12px}
+.giphy-search::placeholder{color:var(--th-dim);opacity:.55}
+.giphy-search:focus{border-color:var(--th-accent)}
+.giphy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-height:250px;overflow-y:auto}
+.giphy-item{aspect-ratio:1;overflow:hidden;cursor:pointer;border-radius:2px;border:2px solid transparent;transition:border-color .15s}
+.giphy-item:hover,.giphy-item.selected{border-color:var(--th-accent)}
+.giphy-item img{width:100%;height:100%;object-fit:cover;display:block}
+.giphy-footer{text-align:right;margin-top:8px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,236,216,.35)}
+.thread__media-remove{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(10,7,0,.85);border:none;color:var(--th-ink);font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.thread__send{padding:10px 28px;background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:var(--th-send-ink);font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;border:none;border-radius:100px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.thread__send:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(200,168,32,.35)}
+.thread__send:disabled{opacity:.5;transform:none;cursor:not-allowed}
+.thread__feed{display:flex;flex-direction:column;gap:16px}
+.thread__empty{text-align:center;padding:44px 0;font-size:13px;color:var(--th-dim);letter-spacing:.15em;text-transform:uppercase}
+.comment{display:flex;gap:14px;align-items:flex-start}
+.comment__avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',Archivo,sans-serif;font-size:16px;font-weight:800;color:#120d04}
+.comment__body{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--th-line);border-radius:4px;padding:14px 16px;min-width:0}
+.comment__name{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--th-accent2);margin-bottom:6px}
+.comment__text{font-size:15px;font-weight:400;color:var(--th-ink);line-height:1.6;word-break:break-word}
+.comment__media{margin-top:10px;max-width:100%}
+.comment__media img{max-width:100%;max-height:220px;border-radius:4px;object-fit:cover;display:block}
+.comment__time{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--th-dim);opacity:.65;margin-top:8px}
+</style></head><body>
 <nav><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a></div></nav>
 
 <header class="hero">
@@ -252,6 +297,43 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 <a class="name" href="/about/"><strong>About Dell</strong><span>The full story</span></a>
 <a class="name" href="/ip/"><strong>The Catalog</strong><span>Every record</span></a>
 </section>
+
+<!-- THE THREAD · comments + GIFs (ported from the Flower Society build) -->
+<section class="thread" id="thread" aria-label="The Thread">
+  <h2 class="thread__heading">The Thread</h2>
+  <p class="thread__sub">One thread across the story pages · Keep the vibe going</p>
+
+  <div id="threadJoin" style="display:none;margin-bottom:32px;">
+    <p class="thread__join-note">Enter your name to join the thread.</p>
+    <div class="thread__join-row">
+      <input id="threadJoinInput" class="thread__join-input" type="text" placeholder="Your name">
+      <button id="threadJoinBtn" class="thread__join-btn">Join Thread</button>
+    </div>
+  </div>
+
+  <div class="thread__compose" id="threadCompose">
+    <div class="thread__compose-name" id="threadComposeName"></div>
+    <textarea class="thread__textarea" id="threadText" placeholder="Drop your energy…" rows="2"></textarea>
+    <div class="thread__media-preview" id="threadMediaPreview" style="display:none;position:relative;margin:10px 0;">
+      <img id="threadMediaImg" src="" alt="" style="max-width:100%;max-height:180px;border-radius:4px;display:block;">
+      <button class="thread__media-remove" id="threadMediaRemove">×</button>
+    </div>
+    <!-- Giphy picker -->
+    <div class="giphy-picker" id="giphyPicker">
+      <input class="giphy-search" id="giphySearch" type="text" placeholder="Search GIFs and memes…">
+      <div class="giphy-grid" id="giphyGrid"></div>
+      <div class="giphy-footer">Powered by GIPHY</div>
+    </div>
+    <div class="thread__compose-bar">
+      <button class="thread__gif-btn" id="threadGifToggle">GIF / Meme</button>
+      <button class="thread__send" id="threadSend">Post</button>
+    </div>
+  </div>
+
+  <div class="thread__feed" id="threadFeed">
+    <div class="thread__empty" id="threadEmpty">Be the first to start the thread</div>
+  </div>
+</section>
 </main>
 
 <footer><div class="fl"><a href="/ip/">The Catalog</a><a href="/about/">About Dell</a><a href="/">Jazz Ting Radio</a></div>
@@ -279,5 +361,166 @@ w.bind(SC.Widget.Events.PLAY,function(){setPlay(true);w.getCurrentSound(function
 w.bind(SC.Widget.Events.PAUSE,function(){setPlay(false);});
 w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){if(e&&typeof e.relativePosition==='number')fill.style.width=(e.relativePosition*100)+'%';});
 })();</script>
+<script>
+// ── THE THREAD · comments + GIFs — ported from the Flower Society build (freeish-juneteenth)
+// Same backend (Google Apps Script) and same GIPHY key as the original: one shared public thread.
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQN97cMBM1MDOg3uXOfpQq39MKw7En7AJCjcvwOblWGmuge7J7uEBPAPiOcRmdWQbndg/exec';
+
+// ── THE THREAD ─────────────────────────────────────
+    const GIPHY_KEY    = 'm2FIn37nVdGnxQadTpAGma6PrOfX1wZv';
+    const AVATAR_COLORS = ['#E8008A','#BF5FFF','#C6FF00','#00D4FF','#FF6B35','#7C3AED'];
+    let selectedGifUrl = '';
+    let giphyLoaded    = false;
+
+    function avatarColor(name) { let h=0; for(let c of name) h=(h+c.charCodeAt(0))%AVATAR_COLORS.length; return AVATAR_COLORS[h]; }
+    function initials(name)    { return name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase(); }
+    function timeAgo(ts) {
+      const s = Math.floor((Date.now() - new Date(Number(ts)||ts).getTime()) / 1000);
+      if (s < 60) return 'just now';
+      if (s < 3600) return Math.floor(s/60) + 'm ago';
+      if (s < 86400) return Math.floor(s/3600) + 'h ago';
+      return Math.floor(s/86400) + 'd ago';
+    }
+
+    function renderComment(c) {
+      const col  = avatarColor(c.name);
+      const init = initials(c.name);
+      const media = c.media ? `<div class="comment__media"><img src="${c.media}" alt="" onerror="this.parentElement.style.display='none'"></div>` : '';
+      return `<div class="comment">
+        <div class="comment__avatar" style="background:${col}">${init}</div>
+        <div class="comment__body">
+          <div class="comment__name">${c.name}</div>
+          ${c.text ? `<div class="comment__text">${c.text.replace(/</g,'&lt;')}</div>` : ''}
+          ${media}
+          <div class="comment__time">${timeAgo(c.time)}</div>
+        </div>
+      </div>`;
+    }
+
+    async function loadComments() {
+      try {
+        const res  = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        const feed  = document.getElementById('threadFeed');
+        const empty = document.getElementById('threadEmpty');
+        if (!data.length) { if(empty) empty.style.display='block'; return; }
+        if(empty) empty.style.display='none';
+        const html = data.map(renderComment).join('');
+        if (feed.innerHTML !== html) feed.innerHTML = html;
+      } catch(err) {}
+    }
+
+    async function postComment(name, text, media) {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ type:'comment', name, text, media, timestamp: new Date().toISOString() })
+      });
+    }
+
+    const savedName = localStorage.getItem('threadName');
+    if (savedName) {
+      document.getElementById('threadComposeName').textContent = `Posting as ${savedName}`;
+      document.getElementById('threadCompose').classList.add('visible');
+    } else {
+      document.getElementById('threadJoin').style.display = 'block';
+    }
+
+    // Returning guest join
+    document.getElementById('threadJoinBtn').addEventListener('click', () => {
+      const name = document.getElementById('threadJoinInput').value.trim();
+      if (!name) return;
+      localStorage.setItem('threadName', name);
+      document.getElementById('threadJoin').style.display = 'none';
+      document.getElementById('threadComposeName').textContent = `Posting as ${name}`;
+      document.getElementById('threadCompose').classList.add('visible');
+    });
+    document.getElementById('threadJoinInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('threadJoinBtn').click();
+    });
+
+    // ── GIPHY PICKER ──────────────────────────────────
+    async function fetchGifs(query) {
+      const url = query
+        ? `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(query)}&limit=18&rating=pg-13`
+        : `https://api.giphy.com/v1/gifs/trending?api_key=${GIPHY_KEY}&limit=18&rating=pg-13`;
+      const res  = await fetch(url);
+      const data = await res.json();
+      return data.data || [];
+    }
+
+    function renderGifs(gifs) {
+      const grid = document.getElementById('giphyGrid');
+      if (!gifs.length) { grid.innerHTML = '<div style="color:rgba(255,255,255,0.3);text-align:center;padding:20px;grid-column:1/-1;font-size:13px">No results</div>'; return; }
+      grid.innerHTML = gifs.map(g => {
+        const still = g.images.fixed_height_still.url;
+        const anim  = g.images.fixed_height.url;
+        return `<div class="giphy-item" data-url="${anim}" onclick="selectGif('${anim}',this)">
+          <img src="${still}" data-anim="${anim}" loading="lazy">
+        </div>`;
+      }).join('');
+      // Animate on hover
+      grid.querySelectorAll('.giphy-item img').forEach(img => {
+        img.addEventListener('mouseenter', () => { img.src = img.dataset.anim; });
+        img.addEventListener('mouseleave', () => { if (!img.closest('.giphy-item').classList.contains('selected')) img.src = img.getAttribute('src').includes('still') ? img.getAttribute('src') : img.dataset.anim; });
+      });
+    }
+
+    function selectGif(url, el) {
+      selectedGifUrl = url;
+      document.getElementById('threadMediaImg').src = url;
+      document.getElementById('threadMediaPreview').style.display = 'block';
+      document.getElementById('giphyPicker').classList.remove('open');
+      document.querySelectorAll('.giphy-item').forEach(i => i.classList.remove('selected'));
+      if (el) el.classList.add('selected');
+    }
+
+    document.getElementById('threadGifToggle').addEventListener('click', async () => {
+      const picker = document.getElementById('giphyPicker');
+      if (picker.classList.contains('open')) { picker.classList.remove('open'); return; }
+      picker.classList.add('open');
+      if (!giphyLoaded) {
+        document.getElementById('giphyGrid').innerHTML = '<div style="color:rgba(255,255,255,0.3);text-align:center;padding:20px;grid-column:1/-1;font-size:13px">Loading trending…</div>';
+        renderGifs(await fetchGifs(''));
+        giphyLoaded = true;
+      }
+    });
+
+    let giphyTimer;
+    document.getElementById('giphySearch').addEventListener('input', function() {
+      clearTimeout(giphyTimer);
+      const q = this.value.trim();
+      giphyTimer = setTimeout(async () => {
+        document.getElementById('giphyGrid').innerHTML = '<div style="color:rgba(255,255,255,0.3);text-align:center;padding:20px;grid-column:1/-1;font-size:13px">Searching…</div>';
+        renderGifs(await fetchGifs(q));
+      }, 400);
+    });
+
+    document.getElementById('threadMediaRemove').addEventListener('click', () => {
+      selectedGifUrl = '';
+      document.getElementById('threadMediaPreview').style.display = 'none';
+      document.getElementById('threadMediaImg').src = '';
+      document.querySelectorAll('.giphy-item').forEach(i => i.classList.remove('selected'));
+    });
+
+    document.getElementById('threadSend').addEventListener('click', async () => {
+      const name  = localStorage.getItem('threadName');
+      const text  = document.getElementById('threadText').value.trim();
+      const media = selectedGifUrl;
+      if (!name || (!text && !media)) return;
+      const btn = document.getElementById('threadSend');
+      btn.disabled = true; btn.textContent = 'Posting…';
+      await postComment(name, text, media);
+      document.getElementById('threadText').value = '';
+      selectedGifUrl = '';
+      document.getElementById('threadMediaPreview').style.display = 'none';
+      document.getElementById('threadMediaImg').src = '';
+      btn.disabled = false; btn.textContent = 'Post';
+      setTimeout(loadComments, 1500);
+    });
+
+    loadComments();
+    setInterval(loadComments, 30000);
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "940f797912e5436eb9f9a1530abb9740"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
