@@ -471,6 +471,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 
 /* ── THE THREAD (ported from the Flower Society build, freeish-juneteenth) ── */
 .thread{--th-accent:#c8a820;--th-accent2:#e8d880;--th-ink:#f4ecd8;--th-dim:#cbbd97;--th-card:#1d1507;--th-line:#c8a82044;--th-send-ink:#120d04;--th-alert:#ff9d7a;max-width:620px;margin:0 auto;padding:72px 18px 24px}
+/* ── THE THREAD · floating invitation (scrolls you to the thread) ── */
+.thread{scroll-margin-top:86px}
+.thread-cta{--cta-a:#c8a820;--cta-b:#e8d880;--cta-ink:#120d04;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:25;display:flex;align-items:center;gap:9px;padding:13px 24px;border:none;border-radius:100px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+.thread-cta.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.thread-cta .cta-arrow{font-size:14px;line-height:1;animation:ctaBob 1.8s ease-in-out infinite}
+@keyframes ctaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){.thread-cta .cta-arrow{animation:none}}
+
 .thread__heading{font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(38px,7vw,58px);line-height:.9;color:var(--th-ink);margin:0 0 8px;text-align:center}
 .thread__sub{font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--th-accent2);margin:0 0 38px;text-align:center}
 .thread__frame{max-width:540px;margin:-16px auto 36px;text-align:center;font-size:15px;line-height:1.65;color:var(--th-dim);letter-spacing:.02em}
@@ -872,6 +880,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
     <div class="thread__empty" id="threadEmpty">Be the first to start the thread</div>
   </div>
 </section>
+<button class="thread-cta" id="threadCta" type="button" aria-label="Join the conversation — jump to The Thread">Join the convo <span class="cta-arrow" aria-hidden="true">↓</span></button>
+<script>
+(function(){
+  var cta=document.getElementById('threadCta'), th=document.getElementById('thread');
+  if(!cta||!th) return;
+  var threadVisible=false;
+  function update(){ cta.classList.toggle('on', window.scrollY>300 && !threadVisible); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++){ threadVisible=es[i].isIntersecting; } update(); },{rootMargin:'-84px 0px 0px 0px'}).observe(th);
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  cta.addEventListener('click', function(){
+    var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    th.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
+  });
+})();
+</script>
+
 </main>
 <footer>
 <div class="fl"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/eras/">Eras</a><a href="/heavy-bass/">Heavy Bass</a><a href="/samo/">Samo</a></div>

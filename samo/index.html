@@ -261,6 +261,14 @@ footer a{color:var(--jt-mut)}footer a:hover{color:#ff4dd8}
 
 /* ── THE THREAD · SAMO theme override (ported from the Flower Society build) ── */
 .thread{--th-accent:#E63946;--th-accent2:#FFC300;--th-ink:#F8F7FF;--th-dim:#b9b3d4;--th-card:#14101f;--th-line:rgba(230,57,70,.45);--th-send-ink:#fff}
+/* ── THE THREAD · floating invitation (scrolls you to the thread) ── */
+.thread{scroll-margin-top:86px}
+.thread-cta{--cta-a:#E63946;--cta-b:#FFC300;--cta-ink:#fff;position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:25;display:flex;align-items:center;gap:9px;padding:13px 24px;border:none;border-radius:100px;background:linear-gradient(135deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+.thread-cta.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.thread-cta .cta-arrow{font-size:14px;line-height:1;animation:ctaBob 1.8s ease-in-out infinite}
+@keyframes ctaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){.thread-cta .cta-arrow{animation:none}}
+
 .thread__heading{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;letter-spacing:.01em}
 .thread__sub{font-family:"Courier New",monospace;color:var(--cyan)}
 .thread__join-input,.giphy-search{font-family:"Helvetica Neue",Arial,sans-serif}
@@ -630,6 +638,26 @@ footer a{color:var(--jt-mut)}footer a:hover{color:#ff4dd8}
     <div class="thread__empty" id="threadEmpty">Be the first to start the thread</div>
   </div>
 </section>
+<button class="thread-cta" id="threadCta" type="button" aria-label="Join the conversation — jump to The Thread">Join the convo <span class="cta-arrow" aria-hidden="true">↓</span></button>
+<script>
+(function(){
+  var cta=document.getElementById('threadCta'), th=document.getElementById('thread');
+  if(!cta||!th) return;
+  var threadVisible=false;
+  function update(){ cta.classList.toggle('on', window.scrollY>300 && !threadVisible); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++){ threadVisible=es[i].isIntersecting; } update(); },{rootMargin:'-84px 0px 0px 0px'}).observe(th);
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  cta.addEventListener('click', function(){
+    var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    th.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
+  });
+})();
+</script>
+
 <footer>
     <span>SAMO CONCEPTS WORLDWIDE</span>
     <span><a href="/">Jazz Ting Radio</a> · <a href="/ip/">The Catalog</a> · <a href="/about/">About</a></span>
