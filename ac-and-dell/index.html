@@ -82,15 +82,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 .jt-sc{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
 
 /* ── THE THREAD (ported from the Flower Society build, freeish-juneteenth) ── */
-.thread{--th-accent:#c8a820;--th-accent2:#e8d880;--th-ink:#f4ecd8;--th-dim:#cbbd97;--th-card:#1d1507;--th-line:#c8a82044;--th-send-ink:#120d04;max-width:620px;margin:0 auto;padding:72px 18px 24px}
+.thread{--th-accent:#c8a820;--th-accent2:#e8d880;--th-ink:#f4ecd8;--th-dim:#cbbd97;--th-card:#1d1507;--th-line:#c8a82044;--th-send-ink:#120d04;--th-alert:#ff9d7a;max-width:620px;margin:0 auto;padding:72px 18px 24px}
 .thread__heading{font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(38px,7vw,58px);line-height:.9;color:var(--th-ink);margin:0 0 8px;text-align:center}
 .thread__sub{font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--th-accent2);margin:0 0 38px;text-align:center}
 .thread__join-note{font-size:14px;color:var(--th-dim);margin:0 0 14px;letter-spacing:.03em}
-.thread__join-row{display:flex;gap:10px;flex-wrap:wrap}
-.thread__join-input{flex:1;min-width:200px;background:rgba(255,255,255,.04);border:1px solid var(--th-line);border-radius:4px;color:var(--th-ink);font-family:Archivo,system-ui,sans-serif;font-size:15px;padding:13px 16px;outline:none}
+.thread__join-grid{display:flex;flex-direction:column;gap:10px}
+.thread__join-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--th-line);border-radius:4px;color:var(--th-ink);font-family:Archivo,system-ui,sans-serif;font-size:15px;padding:13px 16px;outline:none}
 .thread__join-input::placeholder{color:var(--th-dim);opacity:.6}
 .thread__join-input:focus{border-color:var(--th-accent)}
-.thread__join-btn{background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:var(--th-send-ink);font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:13px 26px;border:none;border-radius:100px;cursor:pointer}
+.thread__join-btn{align-self:flex-start;background:linear-gradient(135deg,var(--th-accent),var(--th-accent2));color:var(--th-send-ink);font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:13px 26px;border:none;border-radius:100px;cursor:pointer}
+.thread__privacy{font-size:12px;line-height:1.55;color:var(--th-dim);opacity:.85;margin:14px 0 0}
+.thread__notice{font-size:13px;line-height:1.5;color:var(--th-alert);margin:12px 0 0}
 .thread__compose{background:var(--th-card);border:1px solid var(--th-line);border-radius:4px;padding:20px;margin-bottom:36px;display:none}
 .thread__compose.visible{display:block}
 .thread__compose-name{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--th-accent2);margin-bottom:12px}
@@ -125,6 +127,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
 .comment__media{margin-top:10px;max-width:100%}
 .comment__media img{max-width:100%;max-height:220px;border-radius:4px;object-fit:cover;display:block}
 .comment__time{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--th-dim);opacity:.65;margin-top:8px}
+.thread__change{background:none;border:none;color:var(--th-dim);font-family:'Courier Prime',monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;margin-left:10px;vertical-align:2px}
+.thread__change:hover{color:var(--th-accent2)}
 </style></head><body>
 <nav><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a></div></nav>
 
@@ -300,15 +304,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
   <p class="thread__sub">One thread across the story pages · Keep the vibe going</p>
 
   <div id="threadJoin" style="display:none;margin-bottom:32px;">
-    <p class="thread__join-note">Enter your name to join the thread.</p>
-    <div class="thread__join-row">
-      <input id="threadJoinInput" class="thread__join-input" type="text" placeholder="Your name">
+    <p class="thread__join-note">Join the thread to post — you only do this once. Your name shows with your comments.</p>
+    <div class="thread__join-grid">
+      <input id="threadJoinName" class="thread__join-input" type="text" placeholder="Your name" autocomplete="name">
+      <input id="threadJoinEmail" class="thread__join-input" type="email" placeholder="Email" autocomplete="email">
+      <input id="threadJoinPhone" class="thread__join-input" type="tel" placeholder="Phone" autocomplete="tel">
       <button id="threadJoinBtn" class="thread__join-btn">Join Thread</button>
     </div>
+    <p class="thread__privacy">Your email and phone go to Dell only — they are never shown on this page. Only your name appears with your comment.</p>
+    <p class="thread__notice" id="threadJoinError" style="display:none"></p>
   </div>
 
   <div class="thread__compose" id="threadCompose">
-    <div class="thread__compose-name" id="threadComposeName"></div>
+    <div class="thread__compose-name"><span id="threadComposeName"></span> <button class="thread__change" id="threadChange" type="button">Change details</button></div>
     <textarea class="thread__textarea" id="threadText" placeholder="Drop your energy…" rows="2"></textarea>
     <div class="thread__media-preview" id="threadMediaPreview" style="display:none;position:relative;margin:10px 0;">
       <img id="threadMediaImg" src="" alt="" style="max-width:100%;max-height:180px;border-radius:4px;display:block;">
@@ -324,6 +332,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass2)}
       <button class="thread__gif-btn" id="threadGifToggle">GIF / Meme</button>
       <button class="thread__send" id="threadSend">Post</button>
     </div>
+    <p class="thread__notice" id="threadNotice" style="display:none"></p>
   </div>
 
   <div class="thread__feed" id="threadFeed">
@@ -410,30 +419,80 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQN97cMBM1MDOg
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ type:'comment', name, text, media, timestamp: new Date().toISOString() })
+        body: JSON.stringify({ type:'comment', name, text, media, email: localStorage.getItem('threadEmail') || '', phone: localStorage.getItem('threadPhone') || '', timestamp: new Date().toISOString() })
       });
     }
 
-    const savedName = localStorage.getItem('threadName');
-    if (savedName) {
-      document.getElementById('threadComposeName').textContent = `Posting as ${savedName}`;
+
+    // ── IDENTITY + CAPTURE ─────────────────────────────
+    // First visit: name + email + phone, saved in this browser (localStorage)
+    // so repeat comments only need the comment box. Email + phone are captured
+    // through the same structure the FREE-ISH page already uses — an RSVP-shaped
+    // POST to the same Apps Script backend (Dell's existing list). They are never
+    // rendered on the page; only the name shows publicly. Email + phone also ride
+    // along on each comment POST, as the existing comment payload allows.
+    async function captureContact(name, email, phone) {
+      const parts = name.split(/\s+/);
+      const firstName = parts.shift() || name;
+      const lastName  = parts.join(' ');
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ firstName, lastName, email, phone, partySize: '', guests: '', timestamp: new Date().toISOString() })
+        });
+      } catch(err) {}
+    }
+
+    function showCompose() {
+      const name = localStorage.getItem('threadName');
+      document.getElementById('threadJoin').style.display = 'none';
+      document.getElementById('threadComposeName').textContent = `Commenting as ${name}`;
       document.getElementById('threadCompose').classList.add('visible');
-    } else {
+    }
+    function showJoin() {
+      document.getElementById('threadCompose').classList.remove('visible');
+      document.getElementById('threadJoinName').value  = localStorage.getItem('threadName')  || '';
+      document.getElementById('threadJoinEmail').value = localStorage.getItem('threadEmail') || '';
+      document.getElementById('threadJoinPhone').value = localStorage.getItem('threadPhone') || '';
       document.getElementById('threadJoin').style.display = 'block';
     }
 
-    // Returning guest join
-    document.getElementById('threadJoinBtn').addEventListener('click', () => {
-      const name = document.getElementById('threadJoinInput').value.trim();
-      if (!name) return;
+    if (localStorage.getItem('threadName') && localStorage.getItem('threadEmail')) showCompose(); else showJoin();
+
+    document.getElementById('threadJoinBtn').addEventListener('click', async () => {
+      const errEl = document.getElementById('threadJoinError');
+      const name  = document.getElementById('threadJoinName').value.trim();
+      const email = document.getElementById('threadJoinEmail').value.trim();
+      const phone = document.getElementById('threadJoinPhone').value.trim();
+      errEl.style.display = 'none';
+      if (!name || !email || !phone) { errEl.textContent = 'Please add your name, email and phone — you only do this once.'; errEl.style.display = 'block'; return; }
+      if (!/\S+@\S+\.\S+/.test(email)) { errEl.textContent = 'Please enter a valid email address.'; errEl.style.display = 'block'; return; }
+      if (phone.replace(/\D/g,'').length < 7) { errEl.textContent = 'Please enter a valid phone number.'; errEl.style.display = 'block'; return; }
+      if (!threadClean(name)) { errEl.textContent = 'That name can\'t be used here — the thread stays hate-free. Everything else is welcome.'; errEl.style.display = 'block'; return; }
       localStorage.setItem('threadName', name);
-      document.getElementById('threadJoin').style.display = 'none';
-      document.getElementById('threadComposeName').textContent = `Posting as ${name}`;
-      document.getElementById('threadCompose').classList.add('visible');
+      localStorage.setItem('threadEmail', email);
+      localStorage.setItem('threadPhone', phone);
+      await captureContact(name, email, phone);
+      showCompose();
     });
-    document.getElementById('threadJoinInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') document.getElementById('threadJoinBtn').click();
-    });
+    document.getElementById('threadChange').addEventListener('click', showJoin);
+
+    // ── MODERATION ─────────────────────────────────────
+    // Client-side blocklist: slurs / hate terms + common profanity.
+    // Blocked posts get a polite notice and never leave the browser.
+    const THREAD_BLOCKED = ['nigger','nigga','niggaz','niggas','faggot','faggots','fag','fags','dyke','dykes','tranny','spic','spics','wetback','wetbacks','chink','chinks','gook','gooks','kike','kikes','beaner','beaners','coon','coons','porchmonkey','towelhead','raghead','retard','retards','cunt','cunts','fuck','fucks','fucking','fucked','motherfucker','shit','shits','shitty','bitch','bitches','bitchy','asshole','assholes','dickhead','pussy','whore','whores','slut','sluts','bastard','bastards','nazi','nazis','kkk','whitepower','heilhitler'];
+    function threadNorm(s) {
+      return (s || '').toLowerCase()
+        .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a')
+        .replace(/5/g,'s').replace(/7/g,'t').replace(/@/g,'a').replace(/\$/g,'s')
+        .replace(/(.)\1{2,}/g,'$1$1');
+    }
+    function threadClean(s) {
+      const tokens = threadNorm(s).replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);
+      const joined = tokens.join('');
+      return !tokens.some(t => THREAD_BLOCKED.includes(t)) && !THREAD_BLOCKED.some(w => w.length > 4 && joined.includes(w));
+    }
 
     // ── GIPHY PICKER ──────────────────────────────────
     async function fetchGifs(query) {
@@ -503,7 +562,14 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQN97cMBM1MDOg
       const name  = localStorage.getItem('threadName');
       const text  = document.getElementById('threadText').value.trim();
       const media = selectedGifUrl;
+      const notice = document.getElementById('threadNotice');
+      notice.style.display = 'none';
       if (!name || (!text && !media)) return;
+      if (!threadClean(text) || !threadClean(name)) {
+        notice.textContent = 'That one can\'t go up — no hate speech on this thread. Everything else is welcome.';
+        notice.style.display = 'block';
+        return;
+      }
       const btn = document.getElementById('threadSend');
       btn.disabled = true; btn.textContent = 'Posting…';
       await postComment(name, text, media);
