@@ -20,6 +20,8 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:82px}
 a{color:inherit}
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(180deg,#120d04e8,#120d0400)}
+/* top scrim (Dell 2027-01-01): taller, darker fade behind the fixed header so its text stays readable over bright artwork; decoration only — pointer-events:none, header controls keep their taps. */
+nav::before{content:"";position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(180deg,rgba(18,13,4,.97),rgba(18,13,4,.85) 36%,rgba(18,13,4,.45) 68%,rgba(18,13,4,0));pointer-events:none;z-index:-1}
 nav .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:.22em;font-size:19px;text-decoration:none}nav .brand b{color:var(--brass2)}
 nav .links{display:flex;gap:22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--brass2)}
 .hero{position:relative;padding:128px 20px 40px;text-align:center;overflow:hidden}

@@ -138,6 +138,12 @@ a{color:var(--brass2)}
 .sym{width:18px;height:18px;min-width:18px;flex:none;display:inline-block;vertical-align:-3px}
 /* clean fixed nav (splash) */
 .jtr-bar{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(180deg,#120d04ec,#120d0400);border-bottom:0;box-shadow:none}
+/* top scrim (Dell 2027-01-01: "the text at the top need more gradient
+   under them") — the bar's own fade only spans the bar, so bright art
+   washes the wordmark out while scrolling. A taller, darker fade sits
+   behind the header, above page content; decoration only, so
+   pointer-events:none and the header controls keep their taps. */
+.jtr-bar::before{content:"";position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(180deg,rgba(18,13,4,.97),rgba(18,13,4,.85) 36%,rgba(18,13,4,.45) 68%,rgba(18,13,4,0));pointer-events:none;z-index:-1}
 .jtr-inner{max-width:1400px;padding:14px 20px}
 .jtr-logo{font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;letter-spacing:.22em;font-size:19px;color:var(--ink);filter:none;text-transform:uppercase}
 .jtr-logo b{color:var(--brass2)}
