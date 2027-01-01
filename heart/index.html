@@ -312,6 +312,13 @@ footer a,.footer a{color:var(--mut)} footer a:hover{color:var(--brass2)}
  .jt-ring-grow{animation:jtRing linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
  @keyframes jtRing{from{transform:scale(.7);opacity:.2}to{transform:scale(1);opacity:1}}
 }
+/* social feed (Dell 2027-01-01): official Instagram iframe embeds,
+   always separated by a text line — never back to back */
+.jt-feed .feed-note{max-width:520px;margin:30px auto 0;text-align:center}
+.jt-feed .feed-date{display:block;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.jt-feed .feed-embed{max-width:400px;margin:16px auto 4px}
+.jt-feed .feed-embed iframe{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;display:block}
+.jt-feed .feed-follow{text-align:center;color:var(--mut)}
 /* fixed bottom Jazz Ting player */
 .jt-player{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#241a08f2,#120d04fa);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
 .jt-player .pbar-btn{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -434,6 +441,17 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
       <p style="font-family:Georgia,serif;font-style:italic;font-size:22px">“We’re really close to breaking this record all the way open.”</p>
     </section>
   </div>
+
+  <section class="section reveal jt-feed">
+    <div class="eyebrow">From the Feed</div>
+    <h2>The song, out in the world</h2>
+    <p>The running Instagram feed for “Use Your Heart” — newest first.</p>
+    <p class="feed-note"><span class="feed-date">January 1, 2027</span>New Year’s Day — the kiss under the fireworks with the cover spinning over it, and the song itself riding as the soundtrack. Posted by @dellharris.</p>
+    <div class="feed-embed"><iframe src="https://www.instagram.com/reel/DhqIfA6o3oQ/embed" title="Use Your Heart — New Year post on Instagram" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen="true" style="height:580px"></iframe></div>
+    <p class="feed-note"><span class="feed-date">September 20, 2024</span>Desirée announces the Everyday People Radio 011 mix on Apple Music — with the “Use Your Heart” edit she and Dell have riding on it.</p>
+    <div class="feed-embed"><iframe src="https://www.instagram.com/p/DAJ1LGyvSrt/embed" title="Use Your Heart — Everyday People Radio 011 announcement on Instagram" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen="true" style="height:500px"></iframe></div>
+    <p class="feed-follow">Follow along — <a href="https://www.instagram.com/dellharris/">@dellharris</a> · <a href="https://www.instagram.com/desiree_decoteau/">@desiree_decoteau</a></p>
+  </section>
 
   <section class="links reveal" aria-label="Listen and proof links">
     <a href="https://github.com/dellharris/useyourheart/releases/download/v1.0.0/use-your-heart-rukus-pack.zip">Download DJ Pack <svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="#e8d880" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
