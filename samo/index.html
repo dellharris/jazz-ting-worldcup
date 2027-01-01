@@ -154,6 +154,50 @@ h1{animation:jtTitleLift 1.1s cubic-bezier(.2,.8,.2,1) both}
 .jt-track{height:4px;border-radius:2px;background:#c8a82033;margin-top:6px;overflow:hidden}
 .jt-fill{height:100%;width:0;background:var(--jt-fill)}
 .jt-sc{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+/* player loading state + broadcast queue sheet (2027-01-01) */
+#jt-play{position:relative}
+#jt-play.is-loading svg{visibility:hidden}
+#jt-play.is-loading::after{content:'';position:absolute;inset:9px;border-radius:50%;border:2.5px solid rgba(232,216,128,.25);border-top-color:#e8d880;animation:jtspin .7s linear infinite}
+@keyframes jtspin{to{transform:rotate(360deg)}}
+.jtq{position:fixed;inset:0;z-index:900;visibility:hidden}
+.jtq.open{visibility:visible}
+.jtq-backdrop{position:absolute;inset:0;background:rgba(5,3,0,.66);opacity:0;transition:opacity .25s}
+.jtq.open .jtq-backdrop{opacity:1}
+.jtq-sheet{position:absolute;left:0;right:0;bottom:0;max-height:80vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#241a08,#171106);border-top:1px solid rgba(200,168,32,.45);border-radius:20px 20px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.6);transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);color:var(--ink,#f4ecd8)}
+.jtq.open .jtq-sheet{transform:none}
+@media(min-width:720px){
+ .jtq-sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(580px,92vw);max-height:78vh;border:1px solid rgba(200,168,32,.45);border-radius:20px;transform:translate(-50%,-46%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+ .jtq.open .jtq-sheet{transform:translate(-50%,-50%);opacity:1}
+}
+.jtq-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px 10px}
+.jtq-title{font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:24px;color:var(--ink,#f4ecd8)}
+.jtq-title span{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:10px;letter-spacing:.26em;color:var(--brass2,#e8d880);margin-top:3px}
+.jtq-close{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass2,#e8d880);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.jtq-close svg{width:17px;height:17px;display:block}
+.jtq-now{padding:0 18px 12px;font-size:13px;color:var(--mut,#cbbd97);border-bottom:1px solid var(--line,#c8a82044)}
+.jtq-now b{color:var(--brass2,#e8d880);font-weight:700}
+.jtq-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px calc(12px + env(safe-area-inset-bottom))}
+.jtq-loading{padding:22px 12px;color:var(--mut,#cbbd97);font-size:14px;text-align:center}
+.jt-qrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px;cursor:pointer;color:var(--ink,#f4ecd8);font-family:Archivo,system-ui,sans-serif}
+.jt-qrow:hover{background:#c8a82012}
+.jt-qrow .q-idx{width:26px;flex:none;text-align:center;font-family:'Courier Prime',monospace;font-size:12px;color:var(--mut,#cbbd97)}
+.jt-qrow .q-main{flex:1;min-width:0}
+.jt-qrow .q-title{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jt-qrow .q-artist{display:block;font-size:12px;color:var(--mut,#cbbd97);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.jt-qrow .q-dur{flex:none;font-family:'Courier Prime',monospace;font-size:12px;color:var(--mut,#cbbd97)}
+.jt-qrow .q-tag{flex:none;font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:.18em;color:var(--brass2,#e8d880);border:1px solid rgba(200,168,32,.45);border-radius:999px;padding:3px 8px;text-transform:uppercase}
+.jt-qrow.is-now{background:#c8a8201c;border-color:rgba(200,168,32,.45)}
+.jt-qrow.is-now .q-title{color:var(--brass2,#e8d880)}
+.jt-qrow .q-eq{display:none;align-items:flex-end;gap:2px;height:14px}
+.jt-qrow.is-now .q-eq{display:inline-flex}
+.jt-qrow.is-now .q-idx-num{display:none}
+.jt-qrow .q-eq i{width:3px;background:var(--brass2,#e8d880);border-radius:1px;animation:jtqEq .9s ease-in-out infinite}
+.jt-qrow .q-eq i:nth-child(1){height:60%}
+.jt-qrow .q-eq i:nth-child(2){height:100%;animation-delay:.22s}
+.jt-qrow .q-eq i:nth-child(3){height:45%;animation-delay:.44s}
+@keyframes jtqEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.jtq.paused .q-eq i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#jt-play.is-loading::after{animation-duration:1.6s}.jt-qrow .q-eq i{animation:none}}
 @media(prefers-reduced-motion:reduce){h1,.jt-orbit,.jt-ring{animation:none}[data-jt-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 :root{--jt-fill:linear-gradient(90deg,#ff4dd8,#ffc300,#4de8ff)}
@@ -349,6 +393,14 @@ footer a{color:var(--jt-mut)}footer a:hover{color:#ff4dd8}
     </ol>
     <p style="font-family:'Courier New',monospace;font-size:12px;color:#8f89ad;margin-top:10px">Tap any track to jump. Plays through automatically. SoundCloud embeds — artists get their plays.</p>
   </section>
+<div class=jtq id=jtq aria-hidden=true>
+<div class=jtq-backdrop id=jtq-backdrop></div>
+<div class=jtq-sheet role=dialog aria-modal=true aria-label='Broadcast queue'>
+<div class=jtq-head><div class=jtq-title>The Broadcast <span>SoundCloud playlist · in order</span></div>
+<button class=jtq-close id=jtq-close aria-label='Close queue'><svg viewBox='0 0 24 24' aria-hidden=true><path d='M5 5l14 14M19 5L5 19' stroke=currentColor stroke-width=2.2 stroke-linecap=round fill=none/></svg></button></div>
+<div class=jtq-now id=jtq-now>Nothing playing yet — tap a track or press play.</div>
+<div class=jtq-list id=jtq-list><div class=jtq-loading>Loading the broadcast…</div></div>
+</div></div>
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 (function(){
@@ -668,21 +720,34 @@ footer a{color:var(--jt-mut)}footer a:hover{color:#ff4dd8}
 <button class="pbar-btn" id="jt-play" aria-label="Play Jazz Ting Radio" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jt-play-icon" d="M7 4.5v15l13-7.5z"/></svg></button>
 <button class="pbar-btn" id="jt-next" aria-label="Next track"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
 <div class="jt-mid"><div class="jt-label">Jazz <b>Ting</b> Radio <span id="jt-now">· Live</span></div><div class="jt-track"><div class="jt-fill" id="jt-fill"></div></div></div>
+<button class=pbar-btn id=jt-queue aria-label='Queue' aria-haspopup=dialog><svg viewBox='0 0 24 24' fill=none aria-hidden=true><line x1=10 y1=6.5 x2=21 y2=6.5 stroke=currentColor stroke-width=1.8 stroke-linecap=round/><line x1=10 y1=12 x2=21 y2=12 stroke=currentColor stroke-width=1.8 stroke-linecap=round/><line x1=10 y1=17.5 x2=21 y2=17.5 stroke=currentColor stroke-width=1.8 stroke-linecap=round/><path d='M3.5 5 L7 6.5 L3.5 8 Z' fill=currentColor/><circle cx=5.2 cy=12 r=1.5 fill=currentColor/><circle cx=5.2 cy=17.5 r=1.5 fill=currentColor/></svg></button>
 <button class="pbar-btn" id="jt-vol" aria-label="Volume" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
 <iframe class="jt-sc" id="jt-sc" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" title="Jazz Ting Radio on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-</div><script>(function(){var f=document.getElementById('jt-sc');if(!f)return;var tries=0;
-function init(){if(!window.SC||!SC.Widget){if(++tries<40)setTimeout(init,300);return;}
-var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),playing=false,muted=false;
+</div><script>(function(){var f=document.getElementById('jt-sc');if(!f)return;var tries=0;function init(){if(!window.SC||!SC.Widget){if(++tries<40)setTimeout(init,300);return;}var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),qbtn=document.getElementById('jt-queue'),sheet=document.getElementById('jtq'),qlist=document.getElementById('jtq-list'),qnow=document.getElementById('jtq-now'),playing=false,ready=false,loading=false,pendingPlay=false,muted=false,sounds=[],curIdx=-1,loadTimer=null,P=String.fromCharCode(37);
+function fmtDur(ms){if(ms==null)return '';var s=Math.round(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function artistOf(s){return (s&&s.user&&s.user.username)?s.user.username:'Jazz Ting Radio';}
+function setLoading(on){loading=on;play.classList.toggle('is-loading',on);clearTimeout(loadTimer);if(on){now.textContent='\u00b7 Loading\u2026';loadTimer=setTimeout(function(){if(!playing)setLoading(false);},9000);}}
 function setPlay(p){playing=p;play.setAttribute('aria-pressed',p?'true':'false');play.setAttribute('aria-label',p?'Pause Jazz Ting Radio':'Play Jazz Ting Radio');icon.setAttribute('d',p?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4.5v15l13-7.5z');}
-play.addEventListener('click',function(){w.toggle();});
-document.getElementById('jt-prev').addEventListener('click',function(){w.prev();});
-document.getElementById('jt-next').addEventListener('click',function(){w.next();});
+function refreshNow(){if(!ready)return;w.getCurrentSoundIndex(function(idx){if(typeof idx==='number')curIdx=idx;w.getCurrentSound(function(s){if(s&&s.title){now.textContent='\u00b7 '+s.title+' \u00b7 '+artistOf(s);now.title=s.title+' \u2014 '+artistOf(s);}if(qnow){if(s&&s.title){qnow.innerHTML='Now playing: <b></b>';qnow.querySelector('b').textContent=s.title+' \u2014 '+artistOf(s);}else{qnow.textContent='Nothing playing yet \u2014 tap a track or press play.';}}markQueue();});});}
+function renderQueue(){if(!qlist)return;if(!sounds.length){qlist.innerHTML='<div class=jtq-loading>Loading the broadcast\u2026</div>';return;}qlist.innerHTML='';sounds.forEach(function(s,i){var row=document.createElement('button');row.className='jt-qrow';row.type='button';row.setAttribute('data-idx',i);row.innerHTML='<span class=q-idx><span class=q-idx-num>'+(i+1)+'</span><span class=q-eq aria-hidden=true><i></i><i></i><i></i></span></span><span class=q-main><span class=q-title></span><span class=q-artist></span></span><span class=q-tag hidden>Up next</span><span class=q-dur>'+fmtDur(s.duration)+'</span>';row.querySelector('.q-title').textContent=s.title||'Untitled';row.querySelector('.q-artist').textContent=artistOf(s);row.addEventListener('click',function(){if(!ready)return;setLoading(true);w.skip(i);w.play();closeQueue();});qlist.appendChild(row);});markQueue();}
+function markQueue(){if(sheet)sheet.classList.toggle('paused',!playing);if(!qlist)return;var rows=qlist.querySelectorAll('.jt-qrow');for(var r=0;r<rows.length;r++){var row=rows[r],i=Number(row.getAttribute('data-idx')),isNow=i===curIdx,isNext=curIdx>=0&&i===curIdx+1;row.classList.toggle('is-now',isNow);var tag=row.querySelector('.q-tag');if(tag){if(isNow){tag.hidden=false;tag.textContent='Playing';}else if(isNext){tag.hidden=false;tag.textContent='Up next';}else{tag.hidden=true;}}}}
+function openQueue(){if(!sheet)return;if(ready&&!sounds.length){w.getSounds(function(s){sounds=s||[];renderQueue();refreshNow();});}sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';markQueue();var cur=sheet.querySelector('.jt-qrow.is-now');if(cur)cur.scrollIntoView({block:'center'});}
+function closeQueue(){if(!sheet||!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+play.addEventListener('click',function(){if(playing){w.pause();return;}if(loading){pendingPlay=false;setLoading(false);if(ready)w.pause();return;}setLoading(true);if(ready){w.play();}else{pendingPlay=true;}});
+document.getElementById('jt-prev').addEventListener('click',function(){if(!ready)return;setLoading(true);w.prev();});
+document.getElementById('jt-next').addEventListener('click',function(){if(!ready)return;setLoading(true);w.next();});
 vol.addEventListener('click',function(){muted=!muted;w.setVolume(muted?0:100);vol.setAttribute('aria-pressed',muted?'false':'true');});
-w.bind(SC.Widget.Events.PLAY,function(){setPlay(true);var pl=document.getElementById('plWidget');if(pl){try{SC.Widget(pl).pause();}catch(e){}}w.getCurrentSound(function(s){if(s&&s.title)now.textContent='· '+s.title;});});
-w.bind(SC.Widget.Events.PAUSE,function(){setPlay(false);});
-w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){if(e&&typeof e.relativePosition==='number')fill.style.width=(e.relativePosition*100)+'%';});
-}
-init();})();</script><script>(function(){var oc=document.querySelector('.wrap');if(oc){['o1','o2'].forEach(function(c){var d=document.createElement('div');d.className='jt-orbit '+c;d.setAttribute('aria-hidden','true');d.innerHTML='<i></i>';oc.appendChild(d);});}var els=[].slice.call(document.querySelectorAll('.wrap > section, .wrap > figure, .jt-rings'));els=els.filter(function(e){return !e.classList.contains('reveal');});els.forEach(function(e){e.setAttribute('data-jt-reveal','');});if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('jt-in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jt-in');io.unobserve(e.target);}});},{threshold:.08});els.forEach(function(e){io.observe(e)});})();</script><script>
+if(qbtn)qbtn.addEventListener('click',openQueue);
+var qclose=document.getElementById('jtq-close');if(qclose)qclose.addEventListener('click',closeQueue);
+var qbg=document.getElementById('jtq-backdrop');if(qbg)qbg.addEventListener('click',closeQueue);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQueue();});
+w.bind(SC.Widget.Events.READY,function(){ready=true;w.getSounds(function(s){sounds=s||[];renderQueue();refreshNow();if(pendingPlay){pendingPlay=false;w.play();}});});
+w.bind(SC.Widget.Events.PLAY,function(){setLoading(false);setPlay(true);var u=document.getElementById('cdj');if(u&&u.classList.contains('playing')&&window.cdjToggle)window.cdjToggle();refreshNow();setTimeout(refreshNow,700);});
+w.bind(SC.Widget.Events.PAUSE,function(){setPlay(false);setLoading(false);markQueue();});
+w.bind(SC.Widget.Events.FINISH,function(){refreshNow();});
+w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){if(e&&typeof e.relativePosition==='number')fill.style.width=(e.relativePosition*100)+P;});
+document.addEventListener('DOMContentLoaded',function(){if(window.cdjToggle&&!window.cdjToggle.jtWrapped){var orig=window.cdjToggle;var wrapped=function(){if(playing)w.pause();orig();};wrapped.jtWrapped=true;window.cdjToggle=wrapped;}});
+}init();})();<script>(function(){var oc=document.querySelector('.wrap');if(oc){['o1','o2'].forEach(function(c){var d=document.createElement('div');d.className='jt-orbit '+c;d.setAttribute('aria-hidden','true');d.innerHTML='<i></i>';oc.appendChild(d);});}var els=[].slice.call(document.querySelectorAll('.wrap > section, .wrap > figure, .jt-rings'));els=els.filter(function(e){return !e.classList.contains('reveal');});els.forEach(function(e){e.setAttribute('data-jt-reveal','');});if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('jt-in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jt-in');io.unobserve(e.target);}});},{threshold:.08});els.forEach(function(e){io.observe(e)});})();</script><script>
 // ── THE THREAD · comments + GIFs — ported from the Flower Society build (freeish-juneteenth)
 // Same backend (Google Apps Script) and same GIPHY key as the original: one shared public thread.
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQN97cMBM1MDOg3uXOfpQq39MKw7En7AJCjcvwOblWGmuge7J7uEBPAPiOcRmdWQbndg/exec';
