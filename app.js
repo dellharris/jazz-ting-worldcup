@@ -98,6 +98,37 @@ let scPendingPlay = false;
 let scSounds = [];
 let scCurrentIndex = -1;
 let scLastPlayAt = 0;
+/* Shuffle (Dell, 2027-01-01): the radio starts on shuffle — every
+   page load deals a fresh random order for the playlist, play
+   starts at the top of it, FINISH advances within it, prev/next
+   move within it, and the queue sheet lists it as dealt. The SC
+   widget has no shuffle toggle, so the order lives here. */
+let scOrder = [];
+let scPos = -1;
+let scStarted = false;
+let scLastFix = 0;
+
+function scBuildOrder() {
+  scOrder = scSounds.map((_, i) => i);
+  for (let j = scOrder.length - 1; j > 0; j--) {
+    const k = Math.floor(Math.random() * (j + 1));
+    const t = scOrder[j]; scOrder[j] = scOrder[k]; scOrder[k] = t;
+  }
+}
+
+function scPlayAt(p) {
+  if (!scWidget || !scReady || !scOrder.length) return;
+  scPos = Math.max(0, Math.min(p, scOrder.length - 1));
+  scStarted = true;
+  scCurrentIndex = scOrder[scPos];
+  scWidget.skip(scCurrentIndex);
+  scWidget.play();
+  markQueueCurrent();
+}
+
+function scNextIdx() {
+  return (scPos >= 0 && scPos < scOrder.length - 1) ? scOrder[scPos + 1] : -1;
+}
 
 /* Vanity-video keep-alive: the hero YouTube loop is muted set
    dressing and must never stop when the radio starts (Dell,
@@ -138,6 +169,7 @@ function triggerSCPlay() {
   if (!scWidget) return;
   if (!scReady) { scPendingPlay = !scPendingPlay; return; }
   if (scPlaying) scWidget.pause();
+  else if (!scStarted && scOrder.length) scPlayAt(0);
   else scWidget.play();
 }
 
@@ -168,21 +200,20 @@ function initBroadcast() {
 
   document.querySelectorAll('.player-bar .pbar-btn').forEach(btn => {
     const label = btn.getAttribute('aria-label');
-    if (label === 'Next') btn.addEventListener('click', () => { if (scReady) scWidget.next(); });
-    if (label === 'Previous') btn.addEventListener('click', () => { if (scReady) scWidget.prev(); });
+    if (label === 'Next') btn.addEventListener('click', () => { if (scReady && scOrder.length) scPlayAt(scPos < 0 ? 0 : (scPos + 1) % scOrder.length); });
+    if (label === 'Previous') btn.addEventListener('click', () => { if (scReady && scOrder.length) scPlayAt(scPos < 0 ? scOrder.length - 1 : (scPos - 1 + scOrder.length) % scOrder.length); });
   });
 
   scWidget.bind(SC.Widget.Events.READY, () => {
     scReady = true;
     scWidget.getSounds(sounds => {
       scSounds = sounds || [];
+      // Shuffle: deal this visit's order; a queued first tap starts
+      // at the top of it (replaces the old random-track cue).
+      scBuildOrder();
       renderQueue();
-      // Existing behavior kept: cue a random track as the start point.
-      if (scSounds.length > 1) {
-        scWidget.skip(Math.floor(Math.random() * scSounds.length));
-      }
       refreshNowPlaying();
-      if (scPendingPlay) { scPendingPlay = false; scWidget.play(); }
+      if (scPendingPlay) { scPendingPlay = false; scPlayAt(0); }
     });
   });
 
@@ -205,9 +236,23 @@ function initBroadcast() {
   });
 
   scWidget.bind(SC.Widget.Events.FINISH, () => {
-    // Playlist auto-advances; the following PLAY re-marks the row,
-    // but refresh now too in case of a gap between tracks.
-    refreshNowPlaying();
+    // Advance within this visit's shuffle, not the widget's
+    // sequential order. At the end of the order, deal a fresh
+    // shuffle (never repeating the just-finished track first)
+    // and keep the radio rolling.
+    if (scStarted && scPos >= 0 && scPos < scOrder.length - 1) {
+      scPlayAt(scPos + 1);
+    } else if (scStarted && scOrder.length) {
+      const doneIdx = scCurrentIndex;
+      scBuildOrder();
+      if (scOrder.length > 1 && scOrder[0] === doneIdx) {
+        const t = scOrder[0]; scOrder[0] = scOrder[1]; scOrder[1] = t;
+      }
+      renderQueue();
+      scPlayAt(0);
+    } else {
+      refreshNowPlaying();
+    }
   });
 
   scWidget.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
@@ -221,7 +266,17 @@ function initBroadcast() {
 function refreshNowPlaying() {
   if (!scWidget || !scReady) return;
   scWidget.getCurrentSoundIndex(idx => {
-    if (typeof idx === 'number') scCurrentIndex = idx;
+    if (typeof idx === 'number') {
+      // The widget auto-advances sequentially on FINISH; if it
+      // reports a track that isn't the shuffle's current pick,
+      // steer it back (throttled) instead of mislabeling the row.
+      if (scStarted && scOrder.length && scPos >= 0 && idx !== scOrder[scPos]) {
+        const nowMs = Date.now();
+        if (nowMs - scLastFix > 1500) { scLastFix = nowMs; scWidget.skip(scOrder[scPos]); }
+        return;
+      }
+      scCurrentIndex = idx;
+    }
     scWidget.getCurrentSound(sound => {
       const label = document.getElementById('pbarNowPlaying');
       if (sound && label) {
@@ -259,15 +314,17 @@ function renderQueue() {
     list.innerHTML = '<div class="jtr-queue-loading">Loading the broadcast…</div>';
     return;
   }
+  if (!scOrder.length) scBuildOrder();
   list.innerHTML = '';
-  scSounds.forEach((sound, i) => {
+  scOrder.forEach((i, p) => {
+    const sound = scSounds[i];
     const row = document.createElement('button');
     row.className = 'jtr-qrow';
     row.type = 'button';
     row.dataset.idx = i;
     const artist = (sound.user && sound.user.username) || 'Jazz Ting Radio';
     row.innerHTML =
-      '<span class="q-idx"><span class="q-idx-num">' + (i + 1) + '</span>' +
+      '<span class="q-idx"><span class="q-idx-num">' + (p + 1) + '</span>' +
       '<span class="q-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
       '<span class="q-main"><span class="q-title"></span>' +
       '<span class="q-artist"></span></span>' +
@@ -276,9 +333,8 @@ function renderQueue() {
     row.querySelector('.q-title').textContent = sound.title || 'Untitled';
     row.querySelector('.q-artist').textContent = artist;
     row.addEventListener('click', () => {
-      if (!scWidget || !scReady) return;
-      scWidget.skip(i);
-      scWidget.play();
+      // Play this track; the shuffle continues from here.
+      scPlayAt(p);
       closeQueue();
     });
     list.appendChild(row);
@@ -291,8 +347,8 @@ function markQueueCurrent() {
   if (sheet) sheet.classList.toggle('paused', !scPlaying);
   document.querySelectorAll('.jtr-qrow').forEach(row => {
     const i = Number(row.dataset.idx);
-    const isNow = i === scCurrentIndex;
-    const isNext = scCurrentIndex >= 0 && i === scCurrentIndex + 1;
+    const isNow = scPos >= 0 ? i === scOrder[scPos] : i === scCurrentIndex;
+    const isNext = i === scNextIdx();
     row.classList.toggle('is-now', isNow);
     const tag = row.querySelector('.q-tag');
     if (tag) {
