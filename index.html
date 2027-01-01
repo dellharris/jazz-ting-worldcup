@@ -176,6 +176,52 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
  html{scroll-behavior:auto}
 }
 @media print{.jt-nav,.jt-player,.print-btn{display:none!important}body{padding-top:0;padding-bottom:0;background:#fff!important;color:#000!important}}
+</style>
+<style id="jt-queue-css">
+/* ===== Bottom player bar: now-playing must never push controls off ===== */
+body.jt-home .player-bar .pbar-btn{flex:none}
+body.jt-home .player-bar .player-scrubber{flex:1;min-width:0}
+body.jt-home .player-bar .pbar-time{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ===== Broadcast queue sheet ===== */
+.jtr-queue{position:fixed;inset:0;z-index:900;visibility:hidden}
+.jtr-queue.open{visibility:visible}
+.jtr-queue-backdrop{position:absolute;inset:0;background:rgba(5,3,0,.66);opacity:0;transition:opacity .25s}
+.jtr-queue.open .jtr-queue-backdrop{opacity:1}
+.jtr-queue-sheet{position:absolute;left:0;right:0;bottom:0;max-height:80vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#241a08,#171106);border-top:1px solid var(--border-brass);border-radius:20px 20px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.6);transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);color:var(--cream)}
+.jtr-queue.open .jtr-queue-sheet{transform:none}
+@media(min-width:720px){
+ .jtr-queue-sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(580px,92vw);max-height:78vh;border:1px solid var(--border-brass);border-radius:20px;transform:translate(-50%,-46%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+ .jtr-queue.open .jtr-queue-sheet{transform:translate(-50%,-50%);opacity:1}
+}
+.jtr-queue-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px 10px}
+.jtr-queue-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:24px;color:var(--cream)}
+.jtr-queue-title span{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:10px;letter-spacing:.26em;color:var(--brass2);margin-top:3px}
+.jtr-queue-close{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.jtr-queue-close svg{width:17px;height:17px;display:block}
+.jtr-queue-now{padding:0 18px 12px;font-size:13px;color:var(--cream-dim);border-bottom:1px solid var(--line)}
+.jtr-queue-now b{color:var(--brass2);font-weight:700}
+.jtr-queue-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px calc(12px + env(safe-area-inset-bottom))}
+.jtr-queue-loading{padding:22px 12px;color:var(--cream-dim);font-size:14px;text-align:center}
+.jtr-qrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 10px;cursor:pointer;color:var(--cream);font-family:Archivo,system-ui,sans-serif}
+.jtr-qrow:hover{background:#c8a82012}
+.jtr-qrow .q-idx{width:26px;flex:none;text-align:center;font-family:'Courier Prime',monospace;font-size:12px;color:var(--cream-dim)}
+.jtr-qrow .q-main{flex:1;min-width:0}
+.jtr-qrow .q-title{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jtr-qrow .q-artist{display:block;font-size:12px;color:var(--cream-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.jtr-qrow .q-dur{flex:none;font-family:'Courier Prime',monospace;font-size:12px;color:var(--cream-dim)}
+.jtr-qrow .q-tag{flex:none;font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:.18em;color:var(--brass2);border:1px solid var(--border-brass);border-radius:999px;padding:3px 8px;text-transform:uppercase}
+.jtr-qrow.is-now{background:#c8a8201c;border-color:var(--border-brass)}
+.jtr-qrow.is-now .q-title{color:var(--brass2)}
+.jtr-qrow .q-eq{display:none;align-items:flex-end;gap:2px;height:14px}
+.jtr-qrow.is-now .q-eq{display:inline-flex}
+.jtr-qrow.is-now .q-idx-num{display:none}
+.jtr-qrow .q-eq i{width:3px;background:var(--brass2);border-radius:1px;animation:qEq 0.9s ease-in-out infinite}
+.jtr-qrow .q-eq i:nth-child(1){height:60%}
+.jtr-qrow .q-eq i:nth-child(2){height:100%;animation-delay:.22s}
+.jtr-qrow .q-eq i:nth-child(3){height:45%;animation-delay:.44s}
+@keyframes qEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.jtr-queue.paused .q-eq i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.jtr-qrow .q-eq i{animation:none}}
 </style></head>
 <body class="jt-home"><nav class="jt-nav"><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a><a href="/heart/">Heart</a></div></nav>
 
@@ -259,6 +305,14 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
       <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
       <path d="M7.5 17.5 a7.5 7.5 0 0 1 0-11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
       <line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-queue" viewBox="0 0 24 24" fill="none">
+      <line x1="10" y1="6.5" x2="21" y2="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="10" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="10" y1="17.5" x2="21" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M3.5 5 L7 6.5 L3.5 8 Z" fill="currentColor"/>
+      <circle cx="5.2" cy="12" r="1.5" fill="currentColor"/>
+      <circle cx="5.2" cy="17.5" r="1.5" fill="currentColor"/>
     </symbol>
     <symbol id="ic-fullscreen" viewBox="0 0 24 24" fill="none">
       <polyline points="3,9 3,3 9,3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -454,15 +508,17 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
         </div>
         <div class="player-bar">
           <div class="player-bar-left">
+            <button class="pbar-btn" id="pbarPlay" aria-label="Play" aria-pressed="false"><svg class="icon" id="pbarPlayIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
             <button class="pbar-btn" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="#ic-prev"/></svg></button>
             <button class="pbar-btn" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="#ic-next"/></svg></button>
             <button class="pbar-btn" aria-label="Volume"><svg class="icon" aria-hidden="true"><use href="#ic-volume"/></svg></button>
           </div>
           <div class="player-scrubber">
             <div class="scrubber-track"><div class="scrubber-fill" id="scrubFill"></div></div>
-            <span class="pbar-time">Jazz Ting Radio · Live</span>
+            <span class="pbar-time" id="pbarNowPlaying">Jazz Ting Radio · Live</span>
           </div>
           <div class="player-bar-right">
+            <button class="pbar-btn" id="pbarQueue" aria-label="Queue" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ic-queue"/></svg></button>
             <button class="pbar-btn" aria-label="Fullscreen"><svg class="icon" aria-hidden="true"><use href="#ic-fullscreen"/></svg></button>
           </div>
         </div>
@@ -580,7 +636,7 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
       <div class="radio-display">
         <div class="radio-display-bezel">
           <div class="radio-display-inner">
-            <iframe width="100%" height="600" scrolling="no" frameborder="no" allow="autoplay"
+            <iframe id="scRadioPlayer" width="100%" height="600" scrolling="no" frameborder="no" allow="autoplay"
               src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23917070&auto_play=false&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=true">
             </iframe>
           </div>
@@ -758,6 +814,23 @@ body.jt-amador .sticky-cta{bottom:76px!important;background:#241a08f2!important;
     <p class="footer-copy">&copy; 2026 Jazz Ting Radio · Dell Harris · Atlanta, GA</p>
   </div>
 </footer>
+
+<!-- ── Broadcast Queue Sheet ─────────────────────────────── -->
+<div class="jtr-queue" id="jtrQueue" aria-hidden="true">
+  <div class="jtr-queue-backdrop" id="jtrQueueBackdrop"></div>
+  <div class="jtr-queue-sheet" role="dialog" aria-modal="true" aria-label="Broadcast queue">
+    <div class="jtr-queue-head">
+      <div class="jtr-queue-title">The Broadcast <span>SoundCloud playlist · in order</span></div>
+      <button class="jtr-queue-close" id="jtrQueueClose" aria-label="Close queue">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="jtr-queue-now" id="jtrQueueNow">Nothing playing yet — tap a track or press play.</div>
+    <div class="jtr-queue-list" id="jtrQueueList">
+      <div class="jtr-queue-loading">Loading the broadcast…</div>
+    </div>
+  </div>
+</div>
 
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script src="app.js"></script>

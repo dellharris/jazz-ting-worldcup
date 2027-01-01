@@ -43,17 +43,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlayer();
   initEpisodeTabs();
   renderEpisodes();
-  initRadioShuffle();
+  initBroadcast();
   initUniverseNav();
   initSFTransition();
 });
 
-/* ── Hero Play Button — unmute/mute YouTube at 70% volume ──── */
+/* ── YouTube hero helpers ──────────────────────────────────── */
 let ytMuted = true;
 
 function _ytCmd(func, args) {
   const iframe = document.getElementById('ytHeroPlayer');
-  if (!iframe) return;
+  if (!iframe || !iframe.contentWindow) return;
   iframe.contentWindow.postMessage(
     JSON.stringify({ event: 'command', func, args: args || [] }),
     '*'
@@ -67,36 +67,262 @@ function _updatePlayBtn(playing) {
   if (btn) {
     btn.querySelector('.hero-sc-icon').innerHTML = playing ? pauseIcon : playIcon;
     btn.classList.toggle('playing', playing);
+    btn.setAttribute('aria-label', playing ? 'Pause Jazz Ting Radio' : 'Play Jazz Ting Radio');
   }
+  const pBtn = document.getElementById('pbarPlay');
+  if (pBtn) {
+    const icon = document.getElementById('pbarPlayIcon');
+    if (icon) icon.innerHTML = playing ? pauseIcon : playIcon;
+    pBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    pBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+}
+
+/* ── Broadcast Player — SoundCloud playlist ────────────────────
+   The broadcast IS the SoundCloud playlist (widget in the vintage
+   radio). The hero LISTEN LIVE button and the fixed bottom player
+   bar both drive this one widget.
+
+   First-tap fix: play state is tracked from the widget's own
+   PLAY/PAUSE events (never guessed), and play()/pause() is called
+   directly inside the tap handler once READY. A tap that lands
+   before READY is queued and fired the moment READY arrives, so
+   one tap is always enough. (Previously the hero button only
+   unmuted the YouTube background video — postMessage commands sent
+   before the YT player was ready were dropped, so the first taps
+   appeared dead and the SoundCloud broadcast never started.) */
+let scWidget = null;
+let scReady = false;
+let scPlaying = false;
+let scPendingPlay = false;
+let scSounds = [];
+let scCurrentIndex = -1;
+let scLastPlayAt = 0;
+
+/* Vanity-video keep-alive: the hero YouTube loop is muted set
+   dressing and must never stop when the radio starts (Dell,
+   2027-01-01 — the stop was the glitch, not the design). Nothing
+   in this file pauses it; the stop comes from the browser/OS
+   media arbitration when the SoundCloud iframe starts audio
+   (most visible on iOS Safari). So: subscribe to the YT player's
+   state changes, and if it reports "paused" while the broadcast
+   is playing, immediately resume it (still muted). */
+function initVideoKeepAlive() {
+  const iframe = document.getElementById('ytHeroPlayer');
+  if (!iframe) return;
+  const subscribe = () => {
+    if (!iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ event: 'listening', id: 'ytHeroPlayer', channel: 'widget' }), '*'
+    );
+  };
+  // The YT player loads async; subscribe a few times until it sticks.
+  [800, 2000, 4000, 7000].forEach(t => setTimeout(subscribe, t));
+
+  let resumeTimer = null;
+  window.addEventListener('message', e => {
+    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin || 'https://x.invalid').hostname)) return;
+    let data = e.data;
+    try { if (typeof data === 'string') data = JSON.parse(data); } catch (err) { return; }
+    if (!data || data.event !== 'infoDelivery' || !data.info) return;
+    if (data.info.playerState === 2 && scPlaying) {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        if (scPlaying) { _ytCmd('mute'); _ytCmd('playVideo'); ytMuted = true; }
+      }, 250);
+    }
+  });
 }
 
 function triggerSCPlay() {
-  if (ytMuted) {
-    _ytCmd('unMute');
-    _ytCmd('setVolume', [70]);
-    ytMuted = false;
-    _updatePlayBtn(true);
-  } else {
-    _ytCmd('mute');
-    ytMuted = true;
-    _updatePlayBtn(false);
-  }
+  if (!scWidget) return;
+  if (!scReady) { scPendingPlay = !scPendingPlay; return; }
+  if (scPlaying) scWidget.pause();
+  else scWidget.play();
 }
 
-/* ── Radio Player: start on a random track ─────────────────── */
-function initRadioShuffle() {
-  const iframe = document.querySelector('.radio-display-inner iframe');
-  if (!iframe || typeof SC === 'undefined') return;
+function fmtDur(ms) {
+  if (!ms && ms !== 0) return '';
+  const s = Math.round(ms / 1000);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
 
-  const radioWidget = SC.Widget(iframe);
-  radioWidget.bind(SC.Widget.Events.READY, () => {
-    radioWidget.getSounds(sounds => {
-      if (sounds && sounds.length > 1) {
-        const randomIndex = Math.floor(Math.random() * sounds.length);
-        radioWidget.skip(randomIndex);
+function initBroadcast() {
+  initVideoKeepAlive();
+  const iframe = document.getElementById('scRadioPlayer');
+  const pPlay = document.getElementById('pbarPlay');
+  if (pPlay) pPlay.addEventListener('click', triggerSCPlay);
+
+  const qBtn = document.getElementById('pbarQueue');
+  if (qBtn) qBtn.addEventListener('click', openQueue);
+  const qClose = document.getElementById('jtrQueueClose');
+  if (qClose) qClose.addEventListener('click', closeQueue);
+  const qBg = document.getElementById('jtrQueueBackdrop');
+  if (qBg) qBg.addEventListener('click', closeQueue);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeQueue();
+  });
+
+  if (!iframe || typeof SC === 'undefined') return;
+  scWidget = SC.Widget(iframe);
+
+  document.querySelectorAll('.player-bar .pbar-btn').forEach(btn => {
+    const label = btn.getAttribute('aria-label');
+    if (label === 'Next') btn.addEventListener('click', () => { if (scReady) scWidget.next(); });
+    if (label === 'Previous') btn.addEventListener('click', () => { if (scReady) scWidget.prev(); });
+  });
+
+  scWidget.bind(SC.Widget.Events.READY, () => {
+    scReady = true;
+    scWidget.getSounds(sounds => {
+      scSounds = sounds || [];
+      renderQueue();
+      // Existing behavior kept: cue a random track as the start point.
+      if (scSounds.length > 1) {
+        scWidget.skip(Math.floor(Math.random() * scSounds.length));
       }
+      refreshNowPlaying();
+      if (scPendingPlay) { scPendingPlay = false; scWidget.play(); }
     });
   });
+
+  scWidget.bind(SC.Widget.Events.PLAY, () => {
+    scPlaying = true;
+    scLastPlayAt = Date.now();
+    // Dell (2027-01-01): the vanity video must NOT stop when the
+    // radio plays — it loops muted alongside the broadcast by
+    // design. Nudge it (muted) in case anything paused it.
+    setTimeout(() => { _ytCmd('mute'); _ytCmd('playVideo'); ytMuted = true; }, 350);
+    _updatePlayBtn(true);
+    refreshNowPlaying();
+    setTimeout(refreshNowPlaying, 700);
+  });
+
+  scWidget.bind(SC.Widget.Events.PAUSE, () => {
+    scPlaying = false;
+    _updatePlayBtn(false);
+    markQueueCurrent();
+  });
+
+  scWidget.bind(SC.Widget.Events.FINISH, () => {
+    // Playlist auto-advances; the following PLAY re-marks the row,
+    // but refresh now too in case of a gap between tracks.
+    refreshNowPlaying();
+  });
+
+  scWidget.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
+    const fill = document.getElementById('scrubFill');
+    if (fill && e && typeof e.relativePosition === 'number') {
+      fill.style.width = (e.relativePosition * 100) + '%';
+    }
+  });
+}
+
+function refreshNowPlaying() {
+  if (!scWidget || !scReady) return;
+  scWidget.getCurrentSoundIndex(idx => {
+    if (typeof idx === 'number') scCurrentIndex = idx;
+    scWidget.getCurrentSound(sound => {
+      const label = document.getElementById('pbarNowPlaying');
+      if (sound && label) {
+        const artist = (sound.user && sound.user.username) || 'Jazz Ting Radio';
+        label.innerHTML = '';
+        const b = document.createElement('b');
+        b.textContent = sound.title || 'Jazz Ting Radio';
+        label.appendChild(b);
+        label.appendChild(document.createTextNode(' · ' + artist));
+        label.title = (sound.title || '') + ' — ' + artist;
+      }
+      const now = document.getElementById('jtrQueueNow');
+      if (now) {
+        if (sound) {
+          const artist = (sound.user && sound.user.username) || 'Jazz Ting Radio';
+          now.innerHTML = 'Now playing: ';
+          const b = document.createElement('b');
+          b.textContent = sound.title || '';
+          now.appendChild(b);
+          now.appendChild(document.createTextNode(' — ' + artist));
+        } else {
+          now.textContent = 'Nothing playing yet — tap a track or press play.';
+        }
+      }
+      markQueueCurrent();
+    });
+  });
+}
+
+/* ── Queue sheet ─────────────────────────────────────────────── */
+function renderQueue() {
+  const list = document.getElementById('jtrQueueList');
+  if (!list) return;
+  if (!scSounds.length) {
+    list.innerHTML = '<div class="jtr-queue-loading">Loading the broadcast…</div>';
+    return;
+  }
+  list.innerHTML = '';
+  scSounds.forEach((sound, i) => {
+    const row = document.createElement('button');
+    row.className = 'jtr-qrow';
+    row.type = 'button';
+    row.dataset.idx = i;
+    const artist = (sound.user && sound.user.username) || 'Jazz Ting Radio';
+    row.innerHTML =
+      '<span class="q-idx"><span class="q-idx-num">' + (i + 1) + '</span>' +
+      '<span class="q-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
+      '<span class="q-main"><span class="q-title"></span>' +
+      '<span class="q-artist"></span></span>' +
+      '<span class="q-tag" hidden>Up next</span>' +
+      '<span class="q-dur">' + fmtDur(sound.duration) + '</span>';
+    row.querySelector('.q-title').textContent = sound.title || 'Untitled';
+    row.querySelector('.q-artist').textContent = artist;
+    row.addEventListener('click', () => {
+      if (!scWidget || !scReady) return;
+      scWidget.skip(i);
+      scWidget.play();
+      closeQueue();
+    });
+    list.appendChild(row);
+  });
+  markQueueCurrent();
+}
+
+function markQueueCurrent() {
+  const sheet = document.getElementById('jtrQueue');
+  if (sheet) sheet.classList.toggle('paused', !scPlaying);
+  document.querySelectorAll('.jtr-qrow').forEach(row => {
+    const i = Number(row.dataset.idx);
+    const isNow = i === scCurrentIndex;
+    const isNext = scCurrentIndex >= 0 && i === scCurrentIndex + 1;
+    row.classList.toggle('is-now', isNow);
+    const tag = row.querySelector('.q-tag');
+    if (tag) {
+      if (isNow) { tag.hidden = false; tag.textContent = 'Playing'; }
+      else if (isNext) { tag.hidden = false; tag.textContent = 'Up next'; }
+      else tag.hidden = true;
+    }
+  });
+}
+
+function openQueue() {
+  const sheet = document.getElementById('jtrQueue');
+  if (!sheet) return;
+  if (scReady && !scSounds.length && scWidget) {
+    scWidget.getSounds(sounds => { scSounds = sounds || []; renderQueue(); refreshNowPlaying(); });
+  }
+  sheet.classList.add('open');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  markQueueCurrent();
+  const cur = sheet.querySelector('.jtr-qrow.is-now');
+  if (cur) cur.scrollIntoView({ block: 'center' });
+}
+
+function closeQueue() {
+  const sheet = document.getElementById('jtrQueue');
+  if (!sheet || !sheet.classList.contains('open')) return;
+  sheet.classList.remove('open');
+  sheet.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
 }
 
 /* ── Power-On Knob ─────────────────────────────────────────── */
@@ -246,6 +472,10 @@ function playEpisode(videoId, title) {
   const idx = EPISODES.findIndex(e => e.id === videoId);
   if (idx !== -1) currentEpIndex = idx;
 
+  // An episode takes the foreground — stop the broadcast so the
+  // two never play over each other.
+  if (scWidget && scReady && scPlaying) scWidget.pause();
+
   const iframe = document.getElementById('ytHeroPlayer');
   if (iframe) {
     iframe.contentWindow.postMessage(
@@ -254,7 +484,7 @@ function playEpisode(videoId, title) {
     _ytCmd('unMute');
     _ytCmd('setVolume', [90]);
     ytMuted = false;
-    _updatePlayBtn(true);
+    _updatePlayBtn(false);
   }
   const timeEl = document.querySelector('.pbar-time');
   if (timeEl) timeEl.textContent = 'Playing: ' + title.slice(0, 30) + '…';
@@ -264,32 +494,10 @@ function playEpisode(videoId, title) {
 let currentEpIndex = -1;
 
 function initPlayer() {
-  let pct = 0;
-  setInterval(() => {
-    pct = (pct + 0.05) % 100;
-    const fill = document.getElementById('scrubFill');
-    if (fill) fill.style.width = pct + '%';
-  }, 300);
-
+  // The bottom bar is the broadcast player now: its scrubber is
+  // driven by the SoundCloud widget's PLAY_PROGRESS (see
+  // initBroadcast), and Prev/Next skip broadcast tracks.
   animateVU();
-
-  document.querySelectorAll('.pbar-btn').forEach(btn => {
-    const label = btn.getAttribute('aria-label');
-    if (label === 'Next')     btn.addEventListener('click', playNext);
-    if (label === 'Previous') btn.addEventListener('click', playPrev);
-  });
-}
-
-function playNext() {
-  currentEpIndex = (currentEpIndex + 1) % EPISODES.length;
-  const ep = EPISODES[currentEpIndex];
-  playEpisode(ep.id, ep.title);
-}
-
-function playPrev() {
-  currentEpIndex = (currentEpIndex - 1 + EPISODES.length) % EPISODES.length;
-  const ep = EPISODES[currentEpIndex];
-  playEpisode(ep.id, ep.title);
 }
 
 function animateVU() {
