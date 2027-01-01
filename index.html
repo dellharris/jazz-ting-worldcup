@@ -183,8 +183,8 @@ body.jt-home .player-bar .pbar-btn{flex:none}
 body.jt-home .player-bar .player-scrubber{flex:1;min-width:0}
 body.jt-home .player-bar .pbar-time{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ===== Broadcast queue sheet ===== */
-.jtr-queue{position:fixed;inset:0;z-index:900;visibility:hidden}
-.jtr-queue.open{visibility:visible}
+.jtr-queue{position:fixed;inset:0;z-index:900;visibility:hidden;transition:visibility 0s linear .34s}
+.jtr-queue.open{visibility:visible;transition:visibility 0s}
 .jtr-queue-backdrop{position:absolute;inset:0;background:rgba(5,3,0,.66);opacity:0;transition:opacity .25s}
 .jtr-queue.open .jtr-queue-backdrop{opacity:1}
 .jtr-queue-sheet{position:absolute;left:0;right:0;bottom:0;max-height:80vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#241a08,#171106);border-top:1px solid var(--border-brass);border-radius:20px 20px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.6);transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);color:var(--cream)}
