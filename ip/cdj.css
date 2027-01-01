@@ -350,3 +350,15 @@
 .cdj-tempo-lbl,.cdj-tempo-val{color:#cbbd97}
 .cdj-footer-bar{color:#a08c5f;letter-spacing:.3em}
 @media(prefers-reduced-motion:reduce){.cdj.playing .cdj-jog,.cdj.playing .cdj-wave-bar{animation:none}}
+/* streamed hero video facade (Dell 2027-01-01): poster + brass play,
+   HD embed loads on tap; mirrors the Perfect Christmas hero language */
+.hvid{margin:26px 0 6px}
+.hvid-frame{position:relative;border-radius:6px;overflow:hidden;border:1px solid #c8a82055;box-shadow:0 24px 50px -18px #000c;background:#000;aspect-ratio:16/9;cursor:pointer}
+.hvid-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hvid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.hvid-frame:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
+.hvid-tag{position:absolute;left:14px;bottom:12px;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#e8d880;background:#120d04cc;border:1px solid #c8a82055;border-radius:999px;padding:6px 12px;pointer-events:none}
+.hvid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.65);box-shadow:0 6px 18px rgba(0,0,0,.75),inset 0 1px 2px rgba(255,200,80,.06);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:box-shadow .2s,transform .1s}
+.hvid-play:hover{box-shadow:0 6px 18px rgba(0,0,0,.75),0 0 16px rgba(255,180,40,.4)}
+.hvid-play:active{transform:translate(-50%,-50%) scale(.95)}
+.hvid-play .icon{width:38px;height:38px;color:#e8d880;margin-left:4px}
