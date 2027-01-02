@@ -37,6 +37,14 @@
     return n;
   }
 
+  // Route through the persistent-player nav (jt-nav.js) when it is
+  // live, so following a record never kills the broadcast; the nav
+  // itself falls back to a full load if a swap is impossible.
+  function go(href) {
+    if (window.jtNavigate) { window.jtNavigate(href); }
+    else { window.location.href = href; }
+  }
+
   function liftAndGo(link) {
     if (lifting) return; // one lift at a time; extra taps during it are ignored
     lifting = true;
@@ -50,10 +58,10 @@
       requestAnimationFrame(function () {
         requestAnimationFrame(function () { link.classList.add("lifting"); });
       });
-      setTimeout(function () { window.location.href = href; }, LIFT_MS);
+      setTimeout(function () { go(href); }, LIFT_MS);
     } catch (e) {
       // No animation, no trap: go straight to the record page instead.
-      try { window.location.href = href; } catch (err) { /* index still usable */ }
+      try { go(href); } catch (err) { /* index still usable */ }
     }
   }
 
@@ -72,7 +80,7 @@
     // Catalog, same as the X in the Jazz Ting Radio menu bar.
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        try { window.location.href = "https://radio.dellharris.com/ip/"; } catch (err) { /* menu bar X still there */ }
+        try { go("https://radio.dellharris.com/ip/"); } catch (err) { /* menu bar X still there */ }
       }
     });
     var toggle = function () {
