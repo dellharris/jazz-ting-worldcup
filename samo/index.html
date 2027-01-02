@@ -423,14 +423,7 @@ footer a{color:var(--jt-mut)}footer a:hover{color:#ff4dd8}
     </ol>
     <p style="font-family:'Courier New',monospace;font-size:12px;color:#8f89ad;margin-top:10px">Tap any track to jump. Plays through automatically. SoundCloud embeds — artists get their plays.</p>
   </section>
-<div class=jtq id=jtq aria-hidden=true>
-<div class=jtq-backdrop id=jtq-backdrop></div>
-<div class=jtq-sheet role=dialog aria-modal=true aria-label='Broadcast queue'>
-<div class=jtq-head><div class=jtq-title>The Broadcast <span>SoundCloud playlist · shuffled for this visit</span></div>
-<button class=jtq-close id=jtq-close aria-label='Close queue'><svg viewBox='0 0 24 24' aria-hidden=true><path d='M5 5l14 14M19 5L5 19' stroke=currentColor stroke-width=2.2 stroke-linecap=round fill=none/></svg></button></div>
-<div class=jtq-now id=jtq-now>Nothing playing yet — tap a track or press play.</div>
-<div class=jtq-list id=jtq-list><div class=jtq-loading>Loading the broadcast…</div></div>
-</div></div>
+
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 (function(){
@@ -755,7 +748,15 @@ footer a{color:var(--jt-mut)}footer a:hover{color:#ff4dd8}
 <a class='pbar-btn jt-expand' href='/player/' data-jt-nav='off' aria-label='Open the full player' title='Full player'><svg viewBox='0 0 24 24' fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round aria-hidden=true><polyline points='3,9 3,3 9,3'/><polyline points='15,3 21,3 21,9'/><polyline points='3,15 3,21 9,21'/><polyline points='21,15 21,21 15,21'/></svg></a>
 <button class="pbar-btn" id="jt-vol" aria-label="Volume" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
 <iframe class="jt-sc" id="jt-sc" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" title="Jazz Ting Radio on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-</div><script>(function(){var f=document.getElementById('jt-sc');if(!f)return;var tries=0;function init(){if(!window.SC||!SC.Widget){if(++tries<40)setTimeout(init,300);return;}var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),brand=document.getElementById('jt-brand'),qbtn=document.getElementById('jt-queue'),sheet=document.getElementById('jtq'),qlist=document.getElementById('jtq-list'),qnow=document.getElementById('jtq-now'),lv=document.getElementById('jt-live'),li=document.getElementById('jt-live-icon'),lt=document.getElementById('jt-live-txt'),playing=false,ready=false,loading=false,pendingPlay=false,muted=false,sounds=[],curIdx=-1,hasTrack=false,loadTimer=null,order=[],pos=-1,started=false,lastFix=0,P=String.fromCharCode(37);
+</div>
+<div class=jtq id=jtq aria-hidden=true>
+<div class=jtq-backdrop id=jtq-backdrop></div>
+<div class=jtq-sheet role=dialog aria-modal=true aria-label='Broadcast queue'>
+<div class=jtq-head><div class=jtq-title>The Broadcast <span>SoundCloud playlist · shuffled for this visit</span></div>
+<button class=jtq-close id=jtq-close aria-label='Close queue'><svg viewBox='0 0 24 24' aria-hidden=true><path d='M5 5l14 14M19 5L5 19' stroke=currentColor stroke-width=2.2 stroke-linecap=round fill=none/></svg></button></div>
+<div class=jtq-now id=jtq-now>Nothing playing yet — tap a track or press play.</div>
+<div class=jtq-list id=jtq-list><div class=jtq-loading>Loading the broadcast…</div></div>
+</div></div><script>(function(){var f=document.getElementById('jt-sc');if(!f)return;var tries=0;function init(){if(!window.SC||!SC.Widget){if(++tries<40)setTimeout(init,300);return;}var w=SC.Widget(f),play=document.getElementById('jt-play'),icon=document.getElementById('jt-play-icon'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),brand=document.getElementById('jt-brand'),qbtn=document.getElementById('jt-queue'),sheet=document.getElementById('jtq'),qlist=document.getElementById('jtq-list'),qnow=document.getElementById('jtq-now'),lv=document.getElementById('jt-live'),li=document.getElementById('jt-live-icon'),lt=document.getElementById('jt-live-txt'),playing=false,ready=false,loading=false,pendingPlay=false,muted=false,sounds=[],curIdx=-1,hasTrack=false,loadTimer=null,order=[],pos=-1,started=false,lastFix=0,P=String.fromCharCode(37);
 function fmtDur(ms){if(ms==null)return '';var s=Math.round(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function artistOf(s){return (s&&s.user&&s.user.username)?s.user.username:'Jazz Ting Radio';}
 function slugTitle(s){var u=s&&(s.permalink_url||s.permalink);if(!u)return '';u=String(u);var i=u.lastIndexOf('/');if(i>=0)u=u.substring(i+1);var g=u.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();return g?g.charAt(0).toUpperCase()+g.substring(1):'';}
@@ -1055,5 +1056,6 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQN97cMBM1MDOg
   },true);
 })();
 </script>
+<script src="../ip/jt-nav.js" defer></script>
 </body>
 </html>
