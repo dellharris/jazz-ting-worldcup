@@ -369,21 +369,25 @@ footer a:hover{color:var(--brass2)}
 .jt-qrow .q-eq i:nth-child(3){height:45%;animation-delay:.44s}
 @keyframes jtqEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 .jtq.paused .q-eq i{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){#jt-play.is-loading::after{animation-duration:1.6s}.jt-qrow .q-eq i{animation:none}.jtq-loading{animation:none;opacity:.8}.jt-player .jt-key{transition:none}.jt-tab{transition:none}}
-/* queue TAB opener (Dell 2027-01-01): the queue button leaves the
-   bar's button row and becomes a record-bin divider tab docked on
-   the bar's top edge, over a recessed seat left in its old slot.
-   Tap it and the tab rides up with the sheet — JS sets its transform
-   from the sheet's measured height on the same .3s easing, so the
-   tab looks like it pulls the sheet up; on close it settles back
-   onto the bar. The motion is the teaching: the tab IS the queue.
-   Desktop (centered panel): the tab just hops 8px as the panel
-   fades in — fake travel to a mid-screen panel edge would land it
-   floating in the backdrop, so the lift stays a nod there. */
-.jt-qseat{width:44px;height:44px;flex:none;border-radius:9px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 7px rgba(0,0,0,.6),inset 0 -1px 0 rgba(232,216,128,.10)}
-.jt-tab{position:fixed;right:48px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:950;width:84px;height:30px;padding:0 8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,#efe3c2,#dcc893);color:#2c1e05;border:0;border-radius:6px 6px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,90,30,.35);font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transform:rotate(-1.2deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.jt-tab svg{width:13px;height:13px;flex:none;display:block}
-.jt-tab:focus-visible{outline:2px solid rgba(255,176,58,.85);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#jt-play.is-loading::after{animation-duration:1.6s}.jt-qrow .q-eq i{animation:none}.jtq-loading{animation:none;opacity:.8}.jt-player .jt-key{transition:none}#jt-queue svg{transition:none}}
+/* queue + opener (Dell 2027-01-01): a machined disc in the bar's
+   button row (the queue control's original slot) carrying a +
+   glyph. Tap it and the sheet slides up while the + rotates 45°
+   into an × on the sheet's exact .3s easing; close it (tap the ×,
+   the sheet's own X, backdrop, Escape, or picking a track) and
+   the glyph rotates back to + as the sheet slides down — both
+   legs animated, the rotation is the state, and the button never
+   leaves the bar. Replaces the short-lived bin-divider tab.
+   While the sheet is open the bar lifts above the sheet overlay
+   (.jt-up, toggled in openQueue/closeQueue) so the × stays
+   visible and tappable and its rotation back to + can be watched
+   during the slide-down; the queue list gains matching bottom
+   padding in that state so no row hides behind the bar. */
+#jt-queue svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#jt-queue[aria-expanded="true"] svg{transform:rotate(45deg)}
+#jt-queue:focus-visible{outline:2px solid rgba(255,176,58,.85);outline-offset:2px}
+.jt-player.jt-up{z-index:960}
+.jt-player.jt-up~.jtq .jtq-list{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 /* floating Listen Live pill (Dell 2027-01-01): lower-right, above the
    bar, clear of center content; collapses to a pause disc on air */
 .jt-live{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#241a08f2,#120d04fa);border:1px solid rgba(232,216,128,.75);color:var(--brass2,#e8d880);font-family:'Barlow Condensed',Archivo,sans-serif;font-weight:700;font-size:16px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 16px rgba(255,180,40,.35);backdrop-filter:blur(10px);animation:jtLivePulse 2.6s ease-in-out infinite;transition:padding .3s}
@@ -411,7 +415,7 @@ footer a:hover{color:var(--brass2)}
 <button class='pbar-btn jt-key' id=jt-pause aria-label='Pause Jazz Ting Radio' aria-pressed=false><svg viewBox='0 0 24 24' fill=currentColor aria-hidden=true><path d='M6 5h4v14H6zM14 5h4v14h-4z'/></svg></button>
 <button class=pbar-btn id=jt-next aria-label='Next track'><svg viewBox='0 0 24 24' fill=currentColor aria-hidden=true><path d='M16 5h2v14h-2zM4 5v14l10.5-7z'/></svg></button>
 <div class=jt-mid><div class=jt-label><span id=jt-brand>Jazz <b>Ting</b> Radio</span> <span id=jt-now>· Live</span></div><div class=jt-track><div class=jt-fill id=jt-fill></div></div></div>
-<span class=jt-qseat aria-hidden=true></span>
+<button class=pbar-btn id=jt-queue aria-label='Open queue' aria-haspopup=dialog aria-expanded=false aria-controls=jtq><svg viewBox='0 0 24 24' fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round aria-hidden=true><path d='M12 5v14M5 12h14'/></svg></button>
 <button class=pbar-btn id=jt-vol aria-label=Volume aria-pressed=true><svg viewBox='0 0 24 24' fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d='M11 5 6 9H3v6h3l5 4z' fill=currentColor stroke=none/><path d='M15.5 8.5a5 5 0 0 1 0 7'/><path d='M18.4 5.6a9 9 0 0 1 0 12.8'/></svg></button>
 <iframe class=jt-sc id=jt-sc width=1 height=1 title='Jazz Ting Radio on SoundCloud' allow=autoplay src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false'></iframe>
 </div>
@@ -424,12 +428,8 @@ footer a:hover{color:var(--brass2)}
 <div class=jtq-now id=jtq-now>Nothing playing yet — tap a track or press play.</div>
 <div class=jtq-list id=jtq-list><div class=jtq-loading>Loading the broadcast…</div></div>
 </div></div>
-<button id=jt-queue class=jt-tab aria-label='Open queue' aria-haspopup=dialog aria-expanded=false aria-controls=jtq><svg viewBox='0 0 24 24' fill=none aria-hidden=true><line x1=10 y1=6.5 x2=21 y2=6.5 stroke=currentColor stroke-width=2.4 stroke-linecap=round/><line x1=10 y1=12 x2=21 y2=12 stroke=currentColor stroke-width=2.4 stroke-linecap=round/><line x1=10 y1=17.5 x2=21 y2=17.5 stroke=currentColor stroke-width=2.4 stroke-linecap=round/><circle cx=5.2 cy=6.5 r=1.7 fill=currentColor/><circle cx=5.2 cy=12 r=1.7 fill=currentColor/><circle cx=5.2 cy=17.5 r=1.7 fill=currentColor/></svg>Queue</button>
 <script src='https://w.soundcloud.com/player/api.js'></script>
 <script>(function(){var f=document.getElementById('jt-sc');if(!f||!window.SC)return;var w=SC.Widget(f),play=document.getElementById('jt-play'),pause=document.getElementById('jt-pause'),vol=document.getElementById('jt-vol'),fill=document.getElementById('jt-fill'),now=document.getElementById('jt-now'),brand=document.getElementById('jt-brand'),qbtn=document.getElementById('jt-queue'),sheet=document.getElementById('jtq'),qlist=document.getElementById('jtq-list'),qnow=document.getElementById('jtq-now'),lv=document.getElementById('jt-live'),li=document.getElementById('jt-live-icon'),lt=document.getElementById('jt-live-txt'),playing=false,ready=false,loading=false,pendingPlay=false,muted=false,sounds=[],curIdx=-1,hasTrack=false,loadTimer=null,order=[],pos=-1,started=false,lastFix=0,everDown=false,P=String.fromCharCode(37);
-var qsheet=sheet?sheet.querySelector('.jtq-sheet'):null,tabRest=null;
-function measureRest(){if(!qbtn)return;var t=qbtn.style.transform;qbtn.style.transform='';tabRest=window.innerHeight-qbtn.getBoundingClientRect().bottom;qbtn.style.transform=t;}
-function syncTab(){if(!qbtn||!sheet)return;if(!sheet.classList.contains('open')){qbtn.style.transform='';return;}if(window.matchMedia('(min-width:720px)').matches){qbtn.style.transform='translateY(-8px) rotate(-1.2deg)';return;}if(tabRest===null)measureRest();var sh=qsheet?qsheet.offsetHeight:0;var lift=(sh-5)-tabRest;qbtn.style.transform='translateY('+(-lift)+'px) rotate(-1.2deg)';}
 function fmtDur(ms){if(ms==null)return '';var s=Math.round(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 var SPINE=['#c9862f','#a03d26','#2e6b57','#6d3a5e','#31556e','#8a6a2f','#7a2e1d','#44603a','#b98f3e'];
 function artistOf(s){return (s&&s.user&&s.user.username)?s.user.username:'Jazz Ting Radio';}
@@ -443,10 +443,10 @@ function updateRows(){if(!order.length&&sounds.length)buildOrder();for(var r=0;r
 function setLoading(on){loading=on;play.classList.toggle('is-loading',on);if(lv)lv.classList.toggle('is-loading',on);if(lt&&on)lt.textContent='Loading…';clearTimeout(loadTimer);if(on){if(brand)brand.style.display='none';now.textContent='Loading…';loadTimer=setTimeout(function(){if(!playing)setLoading(false);},9000);}if(lt&&!on&&!playing)lt.textContent='Listen Live';if(!on&&!playing&&!hasTrack){if(brand)brand.style.display='';now.textContent='· Live';}}
 function setPlay(p){playing=p;if(p)everDown=true;play.classList.toggle('key-down',p);play.setAttribute('aria-pressed',p?'true':'false');if(pause){pause.classList.toggle('key-down',!p&&everDown);pause.setAttribute('aria-pressed',(!p&&everDown)?'true':'false');}if(lv)lv.classList.toggle('is-playing',p);if(li)li.setAttribute('d',p?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4.5v15l13-7.5z');if(lt)lt.textContent=p?'On Air':'Listen Live';}
 function refreshNow(){if(!ready)return;w.getCurrentSoundIndex(function(idx){if(typeof idx==='number'){if(started&&order.length&&pos>=0&&idx!==order[pos]){var nf=Date.now();if(nf-lastFix>1500){lastFix=nf;w.skip(order[pos]);}return;}curIdx=idx;}w.getCurrentSound(function(s){patchRow(order.indexOf(curIdx),s);if(s&&s.title){hasTrack=true;if(brand)brand.style.display='none';now.textContent=s.title+' · '+artistOf(s);now.title=s.title+' — '+artistOf(s);}if(qnow){if(s&&s.title){qnow.innerHTML='Now playing: <b></b>';qnow.querySelector('b').textContent=s.title+' — '+artistOf(s);}else{qnow.textContent='Nothing playing yet — tap a track or press play.';}}markQueue();});});}
-function renderQueue(){if(!qlist)return;if(!sounds.length){qlist.innerHTML='<div class=jtq-loading>Loading the broadcast…</div>';return;}qlist.innerHTML='';if(!order.length)buildOrder();order.forEach(function(i,p){var s=sounds[i];var row=document.createElement('button');row.className='jt-qrow';row.type='button';row.setAttribute('data-idx',i);row.innerHTML='<span class=q-spine style="background:'+SPINE[i%SPINE.length]+'"></span><span class=q-idx><span class=q-idx-num>'+(p+1)+'</span><span class=q-eq aria-hidden=true><i></i><i></i><i></i></span></span><span class=q-main><span class=q-title></span><span class=q-artist></span></span><span class=q-tag hidden>Up next</span><span class=q-dur>'+(s.duration?fmtDur(s.duration):'—')+'</span>';row.querySelector('.q-title').textContent=titleOf(s)||('Track '+(i+1));row.querySelector('.q-artist').textContent=artistOf(s);row.addEventListener('click',function(){if(!ready)return;playAt(p);closeQueue();});qlist.appendChild(row);});markQueue();if(sheet&&sheet.classList.contains('open'))syncTab();}
+function renderQueue(){if(!qlist)return;if(!sounds.length){qlist.innerHTML='<div class=jtq-loading>Loading the broadcast…</div>';return;}qlist.innerHTML='';if(!order.length)buildOrder();order.forEach(function(i,p){var s=sounds[i];var row=document.createElement('button');row.className='jt-qrow';row.type='button';row.setAttribute('data-idx',i);row.innerHTML='<span class=q-spine style="background:'+SPINE[i%SPINE.length]+'"></span><span class=q-idx><span class=q-idx-num>'+(p+1)+'</span><span class=q-eq aria-hidden=true><i></i><i></i><i></i></span></span><span class=q-main><span class=q-title></span><span class=q-artist></span></span><span class=q-tag hidden>Up next</span><span class=q-dur>'+(s.duration?fmtDur(s.duration):'—')+'</span>';row.querySelector('.q-title').textContent=titleOf(s)||('Track '+(i+1));row.querySelector('.q-artist').textContent=artistOf(s);row.addEventListener('click',function(){if(!ready)return;playAt(p);closeQueue();});qlist.appendChild(row);});markQueue();}
 function markQueue(){if(sheet)sheet.classList.toggle('paused',!playing);if(!qlist)return;var rows=qlist.querySelectorAll('.jt-qrow');for(var r=0;r<rows.length;r++){var row=rows[r],i=Number(row.getAttribute('data-idx')),isNow=pos>=0?i===order[pos]:i===curIdx,isNext=i===nextIdx();row.classList.toggle('is-now',isNow);row.classList.toggle('is-next',isNext);var tag=row.querySelector('.q-tag');if(tag){if(isNow){tag.hidden=false;tag.textContent='Playing';}else if(isNext){tag.hidden=false;tag.textContent='Up next';}else{tag.hidden=true;}}}}
-function openQueue(){if(!sheet)return;if(ready){w.getSounds(function(s){if(s&&s.length){sounds=s;if(qlist&&qlist.querySelector('.jt-qrow'))updateRows();else renderQueue();refreshNow();}});}sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(qbtn){qbtn.setAttribute('aria-expanded','true');qbtn.setAttribute('aria-label','Close queue');}syncTab();markQueue();var cur=sheet.querySelector('.jt-qrow.is-now');if(cur)cur.scrollIntoView({block:'center'});}
-function closeQueue(){if(!sheet||!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';if(qbtn){qbtn.setAttribute('aria-expanded','false');qbtn.setAttribute('aria-label','Open queue');}syncTab();}
+function openQueue(){if(!sheet)return;if(ready){w.getSounds(function(s){if(s&&s.length){sounds=s;if(qlist&&qlist.querySelector('.jt-qrow'))updateRows();else renderQueue();refreshNow();}});}sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var pl=document.querySelector('.jt-player');if(pl)pl.classList.add('jt-up');if(qbtn){qbtn.setAttribute('aria-expanded','true');qbtn.setAttribute('aria-label','Close queue');}markQueue();var cur=sheet.querySelector('.jt-qrow.is-now');if(cur)cur.scrollIntoView({block:'center'});}
+function closeQueue(){if(!sheet||!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';var pl=document.querySelector('.jt-player');if(pl)pl.classList.remove('jt-up');if(qbtn){qbtn.setAttribute('aria-expanded','false');qbtn.setAttribute('aria-label','Open queue');}}
 play.addEventListener('click',function(){if(playing)return;if(loading){pendingPlay=false;setLoading(false);if(ready)w.pause();return;}setLoading(true);if(ready){if(!started&&order.length)playAt(0);else w.play();}else{pendingPlay=true;}});
 if(pause)pause.addEventListener('click',function(){if(loading){pendingPlay=false;setLoading(false);if(ready)w.pause();return;}if(playing)w.pause();});
 if(lv)lv.addEventListener('click',function(){if(playing){if(pause)pause.click();}else{play.click();}});
@@ -454,8 +454,6 @@ document.getElementById('jt-prev').addEventListener('click',function(){if(!ready
 document.getElementById('jt-next').addEventListener('click',function(){if(!ready||!order.length)return;playAt(pos<0?0:(pos+1)%order.length);});
 vol.addEventListener('click',function(){muted=!muted;w.setVolume(muted?0:100);vol.setAttribute('aria-pressed',muted?'false':'true');});
 if(qbtn)qbtn.addEventListener('click',function(){if(sheet&&sheet.classList.contains('open'))closeQueue();else openQueue();});
-measureRest();
-window.addEventListener('resize',function(){if(sheet&&sheet.classList.contains('open'))syncTab();else measureRest();});
 var qclose=document.getElementById('jtq-close');if(qclose)qclose.addEventListener('click',closeQueue);
 var qbg=document.getElementById('jtq-backdrop');if(qbg)qbg.addEventListener('click',closeQueue);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQueue();});
