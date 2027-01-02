@@ -575,7 +575,7 @@ html.fx-in body{transform:rotateY(90deg)}
           </div>
           <div class="player-bar-right">
             <button class="pbar-btn" id="pbarQueue" aria-label="Open queue" aria-haspopup="dialog" aria-expanded="false" aria-controls="jtrQueue"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg></button>
-            <a class="pbar-btn" href="/player/" aria-label="Open the full player" title="Full player"><svg class="icon" aria-hidden="true"><use href="#ic-fullscreen"/></svg></a>
+            <a class="pbar-btn" href="/player/" data-jt-nav="off" aria-label="Open the full player" title="Full player"><svg class="icon" aria-hidden="true"><use href="#ic-fullscreen"/></svg></a>
           </div>
         </div>
       </div>
@@ -933,6 +933,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
     document.documentElement.style.perspective='';pinFixed(false);
   }
   window.addEventListener('pageshow',function(e){if(e.persisted){reset();clearFlag();}});
+  /* Record this page as the return origin: the console's swipe-right /
+     back disc lands you straight back here. Runs on every expand tap,
+     including reduced-motion ones (which navigate plainly). */
+  var exA=document.querySelector('.player-bar a[href="/player/"]');
+  if(exA){exA.addEventListener('click',function(){try{sessionStorage.setItem('jt-origin',JSON.stringify({url:location.href,t:Date.now()}));}catch(e){}},true);}
   function flipOut(){
     var b=document.body,html=document.documentElement;
     pinFixed(true);
