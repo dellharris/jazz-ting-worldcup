@@ -47,14 +47,20 @@ body{
   color:var(--ink);
   font-family:Archivo,system-ui,sans-serif;
   min-height:100svh;
-  padding:14px 12px calc(26px + env(safe-area-inset-bottom));
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom));
 }
 a{color:inherit}
 .wrap{max-width:600px;margin:0 auto}
+/* one-screen stage: top strip + console live inside a single
+   100svh frame on phones, so every control is reachable with
+   no scrolling. The footer flows after it. Desktop sizes
+   naturally and breathes. */
+.stage{display:flex;flex-direction:column;height:calc(100svh - 22px - env(safe-area-inset-bottom))}
+@media (min-width:720px){.stage{height:auto}}
 
 /* ── Top strip ─────────────────────────────────────────── */
-.topstrip{display:flex;align-items:center;gap:12px;padding:2px 2px 14px}
-.back-disc{width:42px;height:42px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+.topstrip{display:flex;align-items:center;gap:12px;padding:0 2px 10px}
+.back-disc{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 38% 32%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass-light);
   text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,160,.25)}
 .back-disc svg{width:19px;height:19px;display:block}
@@ -68,14 +74,16 @@ a{color:inherit}
 
 /* ── Cabinet ───────────────────────────────────────────── */
 .cabinet{
-  border-radius:22px;padding:13px;
+  flex:1;min-height:0;display:flex;
+  border-radius:22px;padding:10px;
   background:
     repeating-linear-gradient(93deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 7px),
     linear-gradient(160deg,#513812 0%,#3d2a09 30%,#2a1c05 62%,#1d1304 100%);
   box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,220,150,.28), inset 0 -3px 8px rgba(0,0,0,.55);
 }
 .face{
-  position:relative;border-radius:14px;padding:20px 18px 18px;overflow:hidden;
+  flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;border-radius:14px;padding:14px 15px 12px;overflow:hidden;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
     linear-gradient(168deg,#26200c 0%,#1a1606 46%,#121003 100%);
@@ -96,7 +104,7 @@ a{color:inherit}
 .screw.br{bottom:12px;right:12px}.screw.br::before{transform:rotate(-18deg)}
 
 /* brand row */
-.brandrow{display:flex;align-items:flex-start;gap:12px;padding:2px 6px 14px}
+.brandrow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 10px}
 .plate{
   background:linear-gradient(180deg,#2e2408,#1d1705);border:1px solid rgba(200,168,32,.4);border-radius:6px;
   padding:8px 14px 7px;box-shadow:inset 0 1px 0 rgba(240,222,140,.22), inset 0 -6px 12px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.45)}
@@ -112,22 +120,22 @@ a{color:inherit}
 .onair .etched{color:#9a7c2c}
 
 /* ── Meters ────────────────────────────────────────────── */
-.meters{display:flex;gap:12px;padding:0 2px}
-.vu{flex:1;min-width:0;border-radius:10px;padding:7px 7px 4px;position:relative;
+.meters{display:flex;gap:10px;padding:0 2px}
+.vu{flex:1;min-width:0;border-radius:10px;padding:6px 6px 3px;position:relative;
   background:linear-gradient(180deg,#0a0803,#141003);
   border:1px solid rgba(200,168,32,.35);
   box-shadow:inset 0 2px 10px rgba(0,0,0,.9), inset 0 -1px 0 rgba(240,222,140,.14), 0 2px 8px rgba(0,0,0,.5)}
-.vu svg{display:block;width:100%;height:auto}
+.vu svg{display:block;height:11.2svh;width:auto;max-width:100%;margin:0 auto}
 .vu .face-glow{position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:.25;transition:opacity .5s;
   background:radial-gradient(90% 90% at 50% 30%, rgba(255,190,80,.20), rgba(255,190,80,0) 70%)}
 .vu.lit .face-glow{opacity:.85}
 
 /* ── Display window ────────────────────────────────────── */
-.display{margin-top:14px;position:relative;border-radius:10px;overflow:hidden;
+.display{margin-top:10px;position:relative;border-radius:10px;overflow:hidden;
   background:linear-gradient(180deg,#070502,#0d0a04 55%,#080604);
   border:1px solid rgba(200,168,32,.4);
   box-shadow:inset 0 3px 16px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,207,110,.14), 0 2px 8px rgba(0,0,0,.5);
-  padding:17px 19px 15px}
+  padding:13px 16px 12px}
 .display::before{content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 34%)}
 .display::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
@@ -136,17 +144,17 @@ a{color:inherit}
   font-size:11px;letter-spacing:.2em;color:#c89a3e;text-transform:uppercase}
 .d-status>span{white-space:nowrap}
 .d-status .st-live{color:var(--amber)}
-.d-title{margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-  font-size:36px;line-height:1.04;color:var(--amber);
+.d-title{margin-top:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  font-size:clamp(27px,4.1svh,36px);line-height:1.04;color:var(--amber);
   text-shadow:0 0 16px rgba(255,176,58,.45), 0 0 3px rgba(255,207,110,.7);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.08em}
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.02em}
 .d-artist{margin-top:4px;font-family:'Courier Prime',monospace;font-weight:700;font-size:12.5px;letter-spacing:.3em;
   color:#d8ab4e;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d-times{display:flex;align-items:flex-end;gap:14px;margin-top:11px}
-.d-elapsed{font-family:'Courier Prime',monospace;font-weight:700;font-size:30px;color:var(--amber);line-height:1;
+.d-times{display:flex;align-items:flex-end;gap:14px;margin-top:8px}
+.d-elapsed{font-family:'Courier Prime',monospace;font-weight:700;font-size:clamp(23px,3.3svh,30px);color:var(--amber);line-height:1;
   text-shadow:0 0 12px rgba(255,176,58,.4);font-variant-numeric:tabular-nums}
 .d-remain{margin-left:auto;font-family:'Courier Prime',monospace;font-weight:700;font-size:14px;color:#b98f3e;font-variant-numeric:tabular-nums}
-.d-prog{margin-top:9px;height:3px;border-radius:2px;background:rgba(200,150,30,.18);overflow:hidden}
+.d-prog{margin-top:7px;height:3px;border-radius:2px;background:rgba(200,150,30,.18);overflow:hidden}
 .d-prog i{display:block;height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#c8862a,var(--amber));
   box-shadow:0 0 8px rgba(255,176,58,.7);transition:width .3s linear}
 .display.swap .d-title{animation:dWipe .5s ease}
@@ -154,7 +162,7 @@ a{color:inherit}
 @keyframes dWipe{0%{opacity:.1;transform:translateX(10px)}100%{opacity:1;transform:none}}
 
 /* ── Detail strip: etched text · copper pipe · gauge ───── */
-.strip{display:flex;align-items:center;gap:14px;margin-top:16px;padding:0 6px}
+.strip{display:flex;align-items:center;gap:14px;margin-top:10px;padding:0 6px}
 .strip .etched{line-height:1.7}
 .pipe{flex:1;display:flex;align-items:center;min-width:52px}
 .pipe .tube{flex:1;height:11px;border-radius:5px;position:relative;
@@ -167,25 +175,25 @@ a{color:inherit}
 .playing .valve svg{animation:valveSpin 7s linear infinite}
 @keyframes valveSpin{to{transform:rotate(360deg)}}
 .gauge{flex:none;text-align:center}
-.gauge .g-shell{width:62px;height:62px;border-radius:50%;padding:4px;
+.gauge .g-shell{width:54px;height:54px;border-radius:50%;padding:4px;
   background:radial-gradient(circle at 36% 30%,#f0d878,#9a8010 58%,#57450a);
   box-shadow:inset 0 -2px 4px rgba(0,0,0,.5), inset 0 1px 2px rgba(255,246,200,.85), 0 3px 8px rgba(0,0,0,.55)}
 .gauge svg{display:block;width:100%;height:100%;border-radius:50%}
 .gauge .g-lab{font-family:'Courier Prime',monospace;font-weight:700;font-size:8px;letter-spacing:.26em;color:#9a7c2c;margin-top:5px;text-transform:uppercase}
 
 /* ── Transport keys ────────────────────────────────────── */
-.keybed{margin-top:16px;border-radius:12px;padding:10px;
+.keybed{margin-top:10px;border-radius:12px;padding:8px;
   background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.28));
   border:1px solid rgba(0,0,0,.65);box-shadow:inset 0 3px 12px rgba(0,0,0,.85), inset 0 -1px 0 rgba(240,222,140,.1)}
 .keys{display:flex;gap:9px}
 .key{flex:1;appearance:none;border:1px solid rgba(220,180,80,.5);border-radius:9px;cursor:pointer;
-  padding:15px 4px 13px;color:var(--cream);
+  padding:11px 4px 10px;color:var(--cream);
   background:linear-gradient(180deg,#40320f 0%,#2a2008 52%,#1c1405 100%);
   box-shadow:0 5px 0 #0a0702, 0 9px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,236,170,.4), inset 0 -3px 6px rgba(0,0,0,.5);
   font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15.5px;letter-spacing:.22em;text-transform:uppercase;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
   transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease}
-.key svg{width:19px;height:19px;display:block}
+.key svg{width:18px;height:18px;display:block}
 /* merged play/pause key: glyph + label swap with the pressed state —
    key-down IS playing, so the pause face shows exactly while it sits sunk */
 .key-toggle .g-pause,.key-toggle .k-label-pause{display:none}
@@ -202,7 +210,7 @@ a{color:inherit}
 .key:focus-visible{outline:2px solid rgba(255,176,58,.8);outline-offset:2px}
 
 /* ── Lower row: pilot + volume ─────────────────────────── */
-.lower{display:flex;align-items:center;gap:16px;margin-top:18px;padding:0 6px}
+.lower{display:flex;align-items:center;gap:16px;margin-top:12px;padding:0 6px}
 .pilot{display:flex;align-items:center;gap:9px}
 .vol{margin-left:auto;display:flex;align-items:center;gap:12px}
 .vol-step{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(200,150,30,.55);cursor:pointer;
@@ -210,12 +218,12 @@ a{color:inherit}
   font-family:'Courier Prime',monospace;font-weight:700;font-size:17px;line-height:1;
   display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,160,.3)}
 .vol-step:active{transform:translateY(1px)}
-.knob-wrap{position:relative;width:92px;height:92px;flex:none}
+.knob-wrap{position:relative;width:78px;height:78px;flex:none}
 .knob-lamps{position:absolute;inset:0;pointer-events:none}
 .knob-lamps i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;
   background:#33270a;box-shadow:inset 0 1px 2px rgba(0,0,0,.85);transition:all .2s}
 .knob-lamps i.on{background:radial-gradient(circle at 40% 34%,#ffe9a8,var(--amber-hot) 62%,#b35c14);box-shadow:0 0 7px rgba(255,176,58,.75)}
-.knob{position:absolute;inset:11px;border-radius:50%;cursor:grab;touch-action:none;
+.knob{position:absolute;inset:9px;border-radius:50%;cursor:grab;touch-action:none;
   background:
     repeating-conic-gradient(from 0deg, rgba(255,240,190,.10) 0deg 2deg, rgba(0,0,0,.12) 2deg 4deg),
     radial-gradient(circle at 36% 30%,#e8cc62,#9a8010 52%,#5c490a 88%);
@@ -227,29 +235,69 @@ a{color:inherit}
 .vol-read .v-num{font-family:'Courier Prime',monospace;font-weight:700;font-size:15px;color:var(--amber);font-variant-numeric:tabular-nums}
 .vol-read .etched{margin-top:3px}
 
-/* ── Queue: the track sheet ────────────────────────────── */
-.queue{margin-top:26px}
-.q-head{position:relative;padding:20px 16px 0;display:flex;justify-content:center}
-.q-divider{position:relative;z-index:2;width:min(300px,84%);text-align:center;padding:13px 12px 12px;margin-bottom:-5px;
-  background:linear-gradient(180deg,#efe3c2,#dcc893);color:#2c1e05;border-radius:4px 4px 0 0;transform:rotate(-1.2deg);
-  box-shadow:0 -4px 18px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,30,.35)}
-.q-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:23px;line-height:1.05;color:#2c1e05}
-.q-title span{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:9px;letter-spacing:.22em;color:#7a5c22;margin-top:5px}
-.q-binfront{height:10px;background:linear-gradient(180deg,#3a2a12,#241a08);box-shadow:0 3px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,150,.25);border-radius:2px}
-.q-now{margin:14px 2px 2px;padding:9px 12px;font-size:13px;color:#e9dcb8;
-  background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.28));border:1px solid rgba(0,0,0,.55);border-radius:6px;
-  box-shadow:inset 0 2px 9px rgba(0,0,0,.8), inset 0 -1px 0 rgba(232,216,128,.12)}
-.q-now b{color:var(--amber);font-weight:700}
-.q-list{padding:20px 2px 4px}
-.q-loading{margin:4px 0;padding:26px 12px;color:#d8c49a;font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;
-  letter-spacing:.24em;text-transform:uppercase;text-align:center;
-  background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2));border:1px solid rgba(217,178,100,.25);border-radius:5px;
-  box-shadow:inset 0 2px 8px rgba(0,0,0,.6);animation:qShimmer 1.7s ease-in-out infinite}
-@keyframes qShimmer{0%,100%{opacity:.5}50%{opacity:1}}
-.jt-qrow{position:relative;display:flex;align-items:center;width:100%;text-align:left;border:0;border-radius:5px;
-  padding:11px 12px 13px 0;margin:0 0 -7px;cursor:pointer;color:var(--ink);font-family:Archivo,system-ui,sans-serif;
-  background:linear-gradient(180deg,#221809,#1a1206);
-  box-shadow:0 -3px 10px rgba(0,0,0,.55), inset 0 0 0 1px rgba(217,178,100,.22), inset 0 1px 0 rgba(255,235,190,.12)}
+/* ── Queue: the + key and the slide-up bin sheet ───────── */
+/* The queue key sits in the keybed under the transport keys:
+   a machined + disc — the same opener Dell approved on the
+   catalog bars — with a QUEUE label nobody can miss. Tap it and
+   the record-bin sheet slides up OVER the console while the +
+   rotates 45° into an × on the sheet's exact .3s easing. While
+   the sheet is open the key floats above it (bottom-right, disc
+   only) so the × stays visible and tappable and its rotation
+   back to + can be watched on close — the catalog opener system.
+   The console stays mounted behind the sheet; playback never
+   interrupts. */
+.qkey{margin-top:8px;width:100%;appearance:none;cursor:pointer;border-radius:9px;
+  padding:7px 12px;display:flex;align-items:center;justify-content:center;gap:11px;
+  border:1px solid rgba(220,180,80,.5);color:var(--cream);
+  background:linear-gradient(180deg,#40320f 0%,#2a2008 52%,#1c1405 100%);
+  box-shadow:0 4px 0 #0a0702, 0 8px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,236,170,.4), inset 0 -3px 6px rgba(0,0,0,.5);
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease}
+.qkey:active{transform:translateY(2px);box-shadow:0 2px 0 #0a0702, 0 5px 9px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,236,170,.4), inset 0 -3px 6px rgba(0,0,0,.5)}
+.qkey:focus-visible{outline:2px solid rgba(255,176,58,.85);outline-offset:2px}
+.q-disc{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cream);
+  background:radial-gradient(circle at 38% 32%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);
+  box-shadow:0 2px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,160,.25)}
+.q-disc svg{width:19px;height:19px;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.qkey[aria-expanded="true"] .q-disc svg{transform:rotate(45deg)}
+.q-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.26em;text-transform:uppercase}
+.q-sub{font-family:'Courier Prime',monospace;font-weight:700;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#9a7c2c}
+body.sheet-open .qkey{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:960;
+  width:54px;height:54px;padding:0;border-radius:50%;margin:0;
+  background:linear-gradient(180deg,#241a08,#120d04);
+  box-shadow:0 10px 26px rgba(0,0,0,.6), 0 0 16px rgba(255,180,40,.3)}
+body.sheet-open .qkey .q-disc{width:52px;height:52px;border-color:transparent;background:none;box-shadow:none}
+body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
+
+/* The sheet itself — the catalog's record-bin system: a bin
+   divider-card header sticking up over the bin front, rows as
+   slightly-tilted sleeves with a colored spine sliver, durations
+   on rotated paper price tags, PLAYING / UP NEXT as divider tabs
+   poking above their sleeves. Slides up on the same .3s
+   cubic-bezier(.2,.8,.2,1) as every other page. */
+.jtq{position:fixed;inset:0;z-index:900;visibility:hidden;transition:visibility 0s linear .34s}
+.jtq.open{visibility:visible;transition:visibility 0s}
+.jtq-backdrop{position:absolute;inset:0;background:rgba(5,3,0,.66);opacity:0;transition:opacity .25s}
+.jtq.open .jtq-backdrop{opacity:1}
+.jtq-sheet{position:absolute;left:0;right:0;bottom:0;max-height:84vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);color:var(--ink);background:linear-gradient(180deg,#17100a 0%,#100a05 100%);border-top:1px solid #57431f;box-shadow:0 -18px 50px rgba(0,0,0,.85)}
+.jtq.open .jtq-sheet{transform:none}
+@media(min-width:720px){
+ .jtq-sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(580px,92vw);max-height:80vh;border-radius:18px;transform:translate(-50%,-46%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+ .jtq.open .jtq-sheet{transform:translate(-50%,-50%);opacity:1}
+}
+.jtq-head{position:relative;padding:20px 16px 0;display:flex;justify-content:center}
+.jtq-divider{position:relative;z-index:2;width:min(272px,80%);text-align:center;padding:13px 12px 12px;margin-bottom:-5px;background:linear-gradient(180deg,#efe3c2,#dcc893);color:#2c1e05;border-radius:4px 4px 0 0;transform:rotate(-1.2deg);box-shadow:0 -4px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(120,90,30,.35)}
+.jtq-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:22px;line-height:1.05;color:#2c1e05}
+.jtq-title span{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:9px;letter-spacing:.22em;color:#7a5c22;margin-top:5px}
+.jtq-binfront{height:10px;flex:none;background:linear-gradient(180deg,#3a2a12,#241a08);box-shadow:0 3px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,150,.25)}
+.jtq-close{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#5a4010,#2e2005 58%,#191003);border:1px solid rgba(200,160,60,.55);box-shadow:inset 0 1px 2px rgba(255,240,180,.5),inset 0 -2px 4px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.5);color:#f0d878;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.jtq-close svg{width:16px;height:16px;display:block}
+.jtq-now{margin:14px 16px 2px;padding:9px 12px;font-size:13px;color:#e9dcb8;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.28));border:1px solid rgba(0,0,0,.55);border-radius:6px;box-shadow:inset 0 2px 9px rgba(0,0,0,.8),inset 0 -1px 0 rgba(232,216,128,.12)}
+.jtq-now b{color:#ffcf6e;font-weight:700}
+.jtq-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 16px calc(18px + env(safe-area-inset-bottom))}
+.jtq.open .jtq-list{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.jtq-loading{margin:4px 0;padding:26px 12px;color:#d8c49a;font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2));border:1px solid rgba(217,178,100,.25);border-radius:5px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);animation:jtqShimmer 1.7s ease-in-out infinite}
+@keyframes jtqShimmer{0%,100%{opacity:.5}50%{opacity:1}}
+.jt-qrow{position:relative;display:flex;align-items:center;width:100%;text-align:left;border:0;border-radius:5px;padding:11px 12px 13px 0;margin:0 0 -7px;cursor:pointer;color:var(--ink);font-family:Archivo,system-ui,sans-serif;background:linear-gradient(180deg,#221809,#1a1206);box-shadow:0 -3px 10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(217,178,100,.22),inset 0 1px 0 rgba(255,235,190,.12)}
 .jt-qrow:nth-child(odd){transform:rotate(.35deg)}
 .jt-qrow:nth-child(even){transform:rotate(-.3deg)}
 .jt-qrow:last-child{margin-bottom:0}
@@ -261,28 +309,24 @@ a{color:inherit}
 .jt-qrow .q-main{flex:1;min-width:0}
 .jt-qrow .q-title{display:block;font-size:14.5px;font-weight:600;color:#f2e4bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jt-qrow .q-artist{display:block;font-size:11px;color:#a5854c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.jt-qrow .q-dur{position:relative;flex:none;margin-left:10px;transform:rotate(3deg);
-  background:linear-gradient(180deg,#efe3c2,#e2cf9c);color:#3a2708;border-radius:2px;padding:4px 8px 3px 15px;
-  font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.jt-qrow .q-dur{position:relative;flex:none;margin-left:10px;transform:rotate(3deg);background:linear-gradient(180deg,#efe3c2,#e2cf9c);color:#3a2708;border-radius:2px;padding:4px 8px 3px 15px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .jt-qrow .q-dur::before{content:'';position:absolute;left:4px;top:50%;margin-top:-2.5px;width:5px;height:5px;border-radius:50%;background:#17100a;box-shadow:inset 0 0 2px #000}
-.jt-qrow .q-tag{position:absolute;top:-13px;left:22px;z-index:3;font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
-  padding:3.5px 9px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#efe3c2,#d9c48f);color:#4a3208;box-shadow:0 -2px 6px rgba(0,0,0,.35)}
+.jt-qrow .q-tag{position:absolute;top:-13px;left:22px;z-index:3;font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3.5px 9px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#efe3c2,#d9c48f);color:#4a3208;box-shadow:0 -2px 6px rgba(0,0,0,.35)}
 .jt-qrow .q-tag[hidden]{display:none}
-.jt-qrow.is-now{background:linear-gradient(180deg,#33200a,#241705);
-  box-shadow:0 -3px 12px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,176,58,.55), 0 0 22px rgba(255,166,40,.14)}
+.jt-qrow.is-now{background:linear-gradient(180deg,#33200a,#241705);box-shadow:0 -3px 12px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,176,58,.55),0 0 22px rgba(255,166,40,.14)}
 .jt-qrow.is-now .q-title{color:#ffd97a}
 .jt-qrow.is-now .q-tag{background:linear-gradient(180deg,#ffb03a,#d98f26);color:#241300;box-shadow:0 -2px 8px rgba(255,176,58,.4)}
 .jt-qrow .q-eq{display:none;align-items:flex-end;gap:2px;height:14px}
 .jt-qrow.is-now .q-eq{display:inline-flex}
+.jt-qrow.is-now .q-idx-num{display:none}
 .jt-qrow.is-cued .q-eq{display:none}
 .jt-qrow.is-cued .q-idx-num{display:inline}
-.jt-qrow.is-now .q-idx-num{display:none}
-.jt-qrow .q-eq i{width:3px;background:#ffb03a;box-shadow:0 0 5px rgba(255,176,58,.8);border-radius:1px;animation:qEq .9s ease-in-out infinite}
+.jt-qrow .q-eq i{width:3px;background:#ffb03a;box-shadow:0 0 5px rgba(255,176,58,.8);border-radius:1px;animation:jtqEq .9s ease-in-out infinite}
 .jt-qrow .q-eq i:nth-child(1){height:60%}
 .jt-qrow .q-eq i:nth-child(2){height:100%;animation-delay:.22s}
 .jt-qrow .q-eq i:nth-child(3){height:45%;animation-delay:.44s}
-@keyframes qEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-.queue.paused .q-eq i{animation-play-state:paused}
+@keyframes jtqEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.jtq.paused .q-eq i{animation-play-state:paused}
 
 /* ── Footer ────────────────────────────────────────────── */
 .foot{margin-top:30px;text-align:center}
@@ -291,13 +335,27 @@ a{color:inherit}
 .foot a{color:var(--brass-light);text-underline-offset:3px}
 
 @media (min-width:640px){
-  .face{padding:24px 24px 20px}
+  .face{padding:20px 22px 16px}
   .d-title{font-size:36px}
+}
+@media (max-height:740px){
+  .topstrip{padding-bottom:6px}
+  .cabinet{padding:8px}
+  .face{padding:10px 12px 8px}
+  .brandrow{padding-bottom:6px}
+  .plate .p-name{font-size:19px}
+  .display{margin-top:8px;padding:10px 14px 9px}
+  .strip{margin-top:6px}
+  .gauge .g-shell{width:46px;height:46px}
+  .keybed{margin-top:6px}
+  .key{padding:9px 4px 8px}
+  .lower{margin-top:8px}
+  .knob-wrap{width:66px;height:66px}
 }
 @media (prefers-reduced-motion:reduce){
   .playing .valve svg{animation:none}
   .jt-qrow .q-eq i{animation:none}
-  .q-loading{animation:none;opacity:.8}
+  .jtq-loading{animation:none;opacity:.8}
   .key{transition:none}
   .display.swap .d-title,.display.swap .d-artist{animation:none}
   .key.is-loading .k-lamp{animation-duration:1.6s}
@@ -306,6 +364,7 @@ a{color:inherit}
 </head>
 <body>
 <div class="wrap" id="pageRoot">
+ <div class="stage">
 
   <div class="topstrip">
     <a class="back-disc" href="/" aria-label="Back to Jazz Ting Radio home">
@@ -373,6 +432,11 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.5-7z"/></svg>Next
           </button>
         </div>
+        <button class="qkey" id="qBtn" type="button" aria-label="Open queue" aria-haspopup="dialog" aria-expanded="false" aria-controls="jtq">
+          <span class="q-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="q-label">Queue</span>
+          <span class="q-sub">The Broadcast</span>
+        </button>
       </div>
 
       <div class="lower">
@@ -390,19 +454,24 @@ a{color:inherit}
 
     </div>
   </section>
-
-  <!-- ═══ THE TRACK SHEET ═══ -->
-  <section class="queue paused" id="queueSection" aria-label="Broadcast queue">
-    <div class="q-head"><div class="q-divider"><div class="q-title">The Broadcast <span>SoundCloud playlist · shuffled for this visit</span></div></div></div>
-    <div class="q-binfront" aria-hidden="true"></div>
-    <div class="q-now" id="qNow">Nothing playing yet — tap a track or press play.</div>
-    <div class="q-list" id="qList"><div class="q-loading">Loading the broadcast…</div></div>
-  </section>
+ </div><!-- /.stage -->
 
   <footer class="foot">
     <div class="f-logo"><span style="color:var(--brass-bright)">Jazz</span><span style="color:var(--cream)">Ting</span> <span style="font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:3px;color:var(--muted)">RADIO</span></div>
     <p>Vinyl-first. Broadcast-ready. Live from Atlanta.<br><a href="/">Back to the landing page</a></p>
   </footer>
+</div>
+
+<!-- ═══ THE BROADCAST SHEET (slides up over the console) ═══ -->
+<div class="jtq" id="jtq" aria-hidden="true">
+  <div class="jtq-backdrop" id="jtq-backdrop"></div>
+  <div class="jtq-sheet" role="dialog" aria-modal="true" aria-label="Broadcast queue">
+    <div class="jtq-head"><div class="jtq-divider"><div class="jtq-title">The Broadcast <span>SoundCloud playlist · shuffled for this visit</span></div></div>
+    <button class="jtq-close" id="jtq-close" aria-label="Close queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button></div>
+    <div class="jtq-binfront" aria-hidden="true"></div>
+    <div class="jtq-now" id="jtq-now">Nothing playing yet — tap a track or press play.</div>
+    <div class="jtq-list" id="jtq-list"><div class="jtq-loading">Loading the broadcast…</div></div>
+  </div>
 </div>
 
 <iframe id="scPlayer" width="1" height="1" title="Jazz Ting Radio on SoundCloud" allow="autoplay" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
@@ -515,6 +584,14 @@ function setStatus(){
   else dStatus.textContent = 'Standby · Ready';
 }
 function showTrack(title, artist, animate){
+  /* the sheet's now-line updates on every call (the catalog refreshes
+     its strip the same way); only the display wipe is guarded, so the
+     strip can't sit on the stale "First up" text once playback starts */
+  var now = qnowEl;
+  now.innerHTML = 'Now playing: ';
+  var b = document.createElement('b'); b.textContent = title || '';
+  now.appendChild(b);
+  now.appendChild(document.createTextNode(' — ' + (artist || '')));
   if (title === shownTitle && artist === shownArtist) return;
   shownTitle = title; shownArtist = artist;
   var apply = function(){ dTitle.textContent = title || 'Jazz Ting Radio'; dArtist.textContent = artist || ''; };
@@ -523,11 +600,6 @@ function showTrack(title, artist, animate){
     apply(); displayEl.classList.add('swap');
     setTimeout(function(){ displayEl.classList.remove('swap'); }, 560);
   } else apply();
-  var now = $('qNow');
-  now.innerHTML = 'Now playing: ';
-  var b = document.createElement('b'); b.textContent = title || '';
-  now.appendChild(b);
-  now.appendChild(document.createTextNode(' — ' + (artist || '')));
 }
 function setTimes(){
   dElapsed.textContent = fmtDur(curPosMs) || '0:00';
@@ -539,6 +611,7 @@ function setTimes(){
 
 /* ── transport UI ──────────────────────────────────────── */
 var keyToggle=$('keyToggle'), keyPrev=$('keyPrev'), keyNext=$('keyNext');
+var sheet=$('jtq'), qlist=$('jtq-list'), qnowEl=$('jtq-now'), qbtn=$('qBtn');
 function setPlayUI(){
   /* one key, two faces: sunk + ❚❚ while playing, raised + ▶ otherwise —
      driven only by the widget's PLAY/PAUSE events, so the key never lies */
@@ -552,8 +625,7 @@ function setPlayUI(){
   $('vuR').classList.toggle('lit', playing);
   document.body.classList.toggle('playing', playing);
   $('pageRoot').classList.toggle('playing', playing);
-  var q = $('queueSection');
-  q.classList.toggle('paused', !playing);
+  if (sheet) sheet.classList.toggle('paused', !playing);
   setStatus();
 }
 function setLoading(on){
@@ -628,12 +700,11 @@ function applyVolume(v){
 })();
 renderVolume();
 
-/* ── queue (Record Bin track sheet) ────────────────────── */
+/* ── queue (Record Bin sheet over the console) ─────────── */
 function renderQueue(){
-  var list = $('qList');
-  if (!sounds.length){ list.innerHTML = '<div class="q-loading">Loading the broadcast…</div>'; return; }
+  if (!sounds.length){ qlist.innerHTML = '<div class="jtq-loading">Loading the broadcast…</div>'; return; }
   if (!order.length) buildOrder();
-  list.innerHTML = '';
+  qlist.innerHTML = '';
   order.forEach(function(i, p){
     var s = sounds[i];
     var row = document.createElement('button');
@@ -647,10 +718,23 @@ function renderQueue(){
       '<span class="q-dur">' + (s.duration ? fmtDur(s.duration) : '—') + '</span>';
     row.querySelector('.q-title').textContent = titleOf(s) || ('Track ' + (i+1));
     row.querySelector('.q-artist').textContent = artistOf(s);
-    row.addEventListener('click', function(){ if (ready) playAt(p); });
-    list.appendChild(row);
+    row.addEventListener('click', function(){ if (ready){ playAt(p); closeQueue(); } });
+    qlist.appendChild(row);
   });
   markQueue();
+}
+function patchRow(i, s){
+  if (!s || i<0) return;
+  var row = qlist.querySelectorAll('.jt-qrow')[i];
+  if (!row) return;
+  var t = titleOf(s);
+  if (t) row.querySelector('.q-title').textContent = t;
+  if (s.user && s.user.username) row.querySelector('.q-artist').textContent = s.user.username;
+  if (s.duration) row.querySelector('.q-dur').textContent = fmtDur(s.duration);
+}
+function updateRows(){
+  if (!order.length && sounds.length) buildOrder();
+  for (var r=0; r<order.length; r++) patchRow(r, sounds[order[r]]);
 }
 function markQueue(){
   document.querySelectorAll('.jt-qrow').forEach(function(row){
@@ -668,6 +752,34 @@ function markQueue(){
     }
   });
 }
+function openQueue(){
+  if (!sheet) return;
+  if (ready){
+    widget.getSounds(function(s){
+      if (s && s.length){ sounds = s; if (qlist.querySelector('.jt-qrow')) updateRows(); else renderQueue(); refreshNow(); }
+    });
+  }
+  sheet.classList.add('open');
+  sheet.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  document.body.classList.add('sheet-open');
+  if (qbtn){ qbtn.setAttribute('aria-expanded','true'); qbtn.setAttribute('aria-label','Close queue'); }
+  markQueue();
+  var cur = sheet.querySelector('.jt-qrow.is-now');
+  if (cur) cur.scrollIntoView({block:'center'});
+}
+function closeQueue(){
+  if (!sheet || !sheet.classList.contains('open')) return;
+  sheet.classList.remove('open');
+  sheet.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+  document.body.classList.remove('sheet-open');
+  if (qbtn){ qbtn.setAttribute('aria-expanded','false'); qbtn.setAttribute('aria-label','Open queue'); }
+}
+if (qbtn) qbtn.addEventListener('click', function(){ if (sheet.classList.contains('open')) closeQueue(); else openQueue(); });
+$('jtq-close').addEventListener('click', closeQueue);
+$('jtq-backdrop').addEventListener('click', closeQueue);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeQueue(); });
 
 /* ── now playing ───────────────────────────────────────── */
 function showCued(){
@@ -675,7 +787,7 @@ function showCued(){
   var s = sounds[order[0]];
   shownTitle = ''; // force showTrack to render
   showTrack(titleOf(s), artistOf(s), false);
-  var now = $('qNow');
+  var now = qnowEl;
   now.innerHTML = 'First up: ';
   var b = document.createElement('b'); b.textContent = titleOf(s) || '';
   now.appendChild(b);
@@ -722,7 +834,7 @@ function init(){
     setLoading(false);
     refreshNow();
     setTimeout(refreshNow, 700);
-    widget.getSounds(function(s){ if (s && s.length){ sounds = s; renderQueue(); } });
+    widget.getSounds(function(s){ if (s && s.length){ sounds = s; updateRows(); } });
   });
   widget.bind(SC.Widget.Events.PAUSE, function(){
     playing = false; setLoading(false); setPlayUI(); markQueue();
