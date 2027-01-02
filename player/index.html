@@ -127,22 +127,23 @@ a{color:inherit}
   background:linear-gradient(180deg,#070502,#0d0a04 55%,#080604);
   border:1px solid rgba(200,168,32,.4);
   box-shadow:inset 0 3px 16px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,207,110,.14), 0 2px 8px rgba(0,0,0,.5);
-  padding:13px 16px 12px}
+  padding:17px 19px 15px}
 .display::before{content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 34%)}
 .display::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, rgba(0,0,0,0) 1px 3px)}
 .d-status{display:flex;justify-content:space-between;gap:10px;font-family:'Courier Prime',monospace;font-weight:700;
-  font-size:10px;letter-spacing:.26em;color:#c89a3e;text-transform:uppercase}
+  font-size:11px;letter-spacing:.2em;color:#c89a3e;text-transform:uppercase}
+.d-status>span{white-space:nowrap}
 .d-status .st-live{color:var(--amber)}
 .d-title{margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-  font-size:32px;line-height:1.04;color:var(--amber);
+  font-size:36px;line-height:1.04;color:var(--amber);
   text-shadow:0 0 16px rgba(255,176,58,.45), 0 0 3px rgba(255,207,110,.7);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.08em}
-.d-artist{margin-top:3px;font-family:'Courier Prime',monospace;font-weight:700;font-size:11.5px;letter-spacing:.3em;
+.d-artist{margin-top:4px;font-family:'Courier Prime',monospace;font-weight:700;font-size:12.5px;letter-spacing:.3em;
   color:#d8ab4e;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d-times{display:flex;align-items:flex-end;gap:14px;margin-top:11px}
-.d-elapsed{font-family:'Courier Prime',monospace;font-weight:700;font-size:27px;color:var(--amber);line-height:1;
+.d-elapsed{font-family:'Courier Prime',monospace;font-weight:700;font-size:30px;color:var(--amber);line-height:1;
   text-shadow:0 0 12px rgba(255,176,58,.4);font-variant-numeric:tabular-nums}
 .d-remain{margin-left:auto;font-family:'Courier Prime',monospace;font-weight:700;font-size:14px;color:#b98f3e;font-variant-numeric:tabular-nums}
 .d-prog{margin-top:9px;height:3px;border-radius:2px;background:rgba(200,150,30,.18);overflow:hidden}
@@ -185,6 +186,12 @@ a{color:inherit}
   display:flex;flex-direction:column;align-items:center;gap:6px;
   transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease}
 .key svg{width:19px;height:19px;display:block}
+/* merged play/pause key: glyph + label swap with the pressed state —
+   key-down IS playing, so the pause face shows exactly while it sits sunk */
+.key-toggle .g-pause,.key-toggle .k-label-pause{display:none}
+.key-toggle.key-down .g-pause{display:block}
+.key-toggle.key-down .k-label-pause{display:block}
+.key-toggle.key-down .g-play,.key-toggle.key-down .k-label-play{display:none}
 .key .k-lamp{width:7px;height:7px;border-radius:50%;background:#3a2808;box-shadow:inset 0 1px 2px rgba(0,0,0,.9);transition:all .25s}
 .key.key-down{transform:translateY(4px);color:#c2a054;
   background:linear-gradient(180deg,#1c1405,#120d04);
@@ -357,11 +364,10 @@ a{color:inherit}
           <button class="key" id="keyPrev" type="button" aria-label="Previous track">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z"/></svg>Prev
           </button>
-          <button class="key" id="keyPlay" type="button" aria-label="Play" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play<span class="k-lamp" aria-hidden="true"></span>
-          </button>
-          <button class="key" id="keyPause" type="button" aria-label="Pause" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>Pause<span class="k-lamp" aria-hidden="true"></span>
+          <button class="key key-toggle" id="keyToggle" type="button" aria-label="Play" aria-pressed="false">
+            <svg class="g-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg class="g-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            <span class="k-label-play">Play</span><span class="k-label-pause">Pause</span><span class="k-lamp" aria-hidden="true"></span>
           </button>
           <button class="key" id="keyNext" type="button" aria-label="Next track">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.5-7z"/></svg>Next
@@ -410,7 +416,7 @@ var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
 
 /* ── state ─────────────────────────────────────────────── */
 var widget=null, ready=false, playing=false, loading=false, pendingPlay=false;
-var sounds=[], order=[], pos=-1, started=false, curIdx=-1, lastFix=0, everDown=false;
+var sounds=[], order=[], pos=-1, started=false, curIdx=-1, lastFix=0;
 var loadTimer=null, volume=80;
 var curPosMs=0, durMs=0, relPos=0;
 var shownTitle='', shownArtist='';
@@ -532,13 +538,14 @@ function setTimes(){
 }
 
 /* ── transport UI ──────────────────────────────────────── */
-var keyPlay=$('keyPlay'), keyPause=$('keyPause'), keyPrev=$('keyPrev'), keyNext=$('keyNext');
+var keyToggle=$('keyToggle'), keyPrev=$('keyPrev'), keyNext=$('keyNext');
 function setPlayUI(){
-  keyPlay.classList.toggle('key-down', playing);
-  keyPlay.setAttribute('aria-pressed', playing?'true':'false');
-  keyPause.classList.toggle('key-down', !playing && everDown);
-  keyPause.setAttribute('aria-pressed', (!playing && everDown)?'true':'false');
-  keyPlay.classList.toggle('is-loading', loading);
+  /* one key, two faces: sunk + ❚❚ while playing, raised + ▶ otherwise —
+     driven only by the widget's PLAY/PAUSE events, so the key never lies */
+  keyToggle.classList.toggle('key-down', playing);
+  keyToggle.setAttribute('aria-pressed', playing?'true':'false');
+  keyToggle.setAttribute('aria-label', playing?'Pause':'Play');
+  keyToggle.classList.toggle('is-loading', loading);
   $('onAirJewel').classList.toggle('lit', playing);
   $('pilotJewel').classList.toggle('lit', playing);
   $('vuL').classList.toggle('lit', playing);
@@ -578,8 +585,7 @@ function doPause(){
   if (playing || loading) widget.pause();
   setLoading(false);
 }
-keyPlay.addEventListener('click', startPlay);
-keyPause.addEventListener('click', doPause);
+keyToggle.addEventListener('click', function(){ if (playing || loading) doPause(); else startPlay(); });
 keyNext.addEventListener('click', function(){ momentary(keyNext); if (ready && order.length) playAt(pos<0 ? 0 : (pos+1)%order.length); });
 keyPrev.addEventListener('click', function(){ momentary(keyPrev); if (ready && order.length) playAt(pos<0 ? order.length-1 : (pos-1+order.length)%order.length); });
 
@@ -712,7 +718,7 @@ function init(){
     });
   });
   widget.bind(SC.Widget.Events.PLAY, function(){
-    playing = true; everDown = true;
+    playing = true;
     setLoading(false);
     refreshNow();
     setTimeout(refreshNow, 700);
