@@ -629,6 +629,166 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
   .lower{margin-top:8px}
   .knob-wrap{width:58px;height:58px}
 }
+
+/* ══ Landscape latch — phones turned sideways ═══════════════
+   Dell: "When you turn the iPhone sideways I want it to latch
+   the wide screen version." A landscape phone (~874x402) sits
+   under the >=900px Working Console breakpoint, so the portrait
+   stack just stretched and clipped — the height ladders shrank
+   the VU meters to slivers and the transport ran off the
+   bottom. In this band the Working Console latches on at phone
+   size: walnut slab + plinth, record bin left, track sheet
+   right (the same live bays as >=900px), and the console
+   re-lays its face as a grid to fit the short height honestly —
+   brand across the top, meters beside the display (scaled,
+   never stretched — the meter SVG keeps its 200:152 face),
+   transport + queue keys and the volume row full-width under
+   them. The display keeps its full two lines (the title's
+   one-line floor only reserves the second line when a long
+   title needs it). Side bays scroll internally; the page never
+   scrolls and nothing clips. The decorative pipe strip sits
+   this band out — every control and the full display stay.
+   wideMode() in the script carries the same query, so the
+   QUEUE key points at the panel here instead of raising the
+   sheet. Placed after every other block so it wins ties
+   against the height ladders, the standalone trims, and the
+   >=900px short-wide fallbacks (which also fire at 932 wide). */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 660px){
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .wrap{max-width:1440px;width:100%}
+  .piece{display:flex;flex-direction:column;position:relative;width:100%;height:calc(100svh - 12px - env(safe-area-inset-bottom));height:calc(100dvh - 12px - env(safe-area-inset-bottom));max-height:none;border-radius:22px;padding:8px 10px 0;
+    background:
+      repeating-linear-gradient(93deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 7px),
+      linear-gradient(165deg,#573d13 0%,#402c0a 34%,#2c1e06 68%,#1e1405 100%);
+    box-shadow:0 34px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,220,150,.3), inset 0 -4px 10px rgba(0,0,0,.55)}
+  .piece>.screw{display:block;width:20px;height:20px}
+  .screw.pc-tl{top:10px;left:10px}.screw.pc-tl::before{transform:rotate(38deg)}
+  .screw.pc-tr{top:10px;right:10px}.screw.pc-tr::before{transform:rotate(-64deg)}
+  .bays{display:flex;gap:12px;align-items:stretch;flex:1;min-height:0}
+  .bays .stage{flex:none;width:392px;height:auto}
+  /* side panels share the cabinet's wood + face language */
+  .panel{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;border-radius:12px;padding:9px;position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+      linear-gradient(168deg,#26200c 0%,#1a1606 46%,#121003 100%);
+    box-shadow:inset 0 1px 0 rgba(240,222,140,.16), inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 42px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.5);
+    transition:box-shadow .35s ease}
+  .panel::after{content:'';position:absolute;inset:6px;border:1px solid rgba(200,168,32,.30);border-radius:8px;pointer-events:none;
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.28), inset 0 0 0 4px rgba(176,112,58,.26)}
+  .panel-sheet.flash{box-shadow:inset 0 1px 0 rgba(240,222,140,.16), inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 42px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.5), 0 0 0 2px rgba(255,176,58,.6), 0 0 38px rgba(255,166,40,.28)}
+  .panel .p-head{display:flex;justify-content:center;padding:5px 4px 0;position:relative;z-index:2}
+  .divider{width:min(210px,88%);text-align:center;padding:8px 10px 7px;background:linear-gradient(180deg,#efe3c2,#dcc893);color:#2c1e05;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 4px 16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,90,30,.35)}
+  .divider .d-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:17px;line-height:1.05;color:#2c1e05}
+  .divider .d-s{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:7.5px;letter-spacing:.22em;color:#7a5c22;margin-top:3px;text-transform:uppercase}
+  /* left: the record bin, filed shorter for the short slab */
+  .bin{margin-top:9px;flex:1;min-height:0;height:auto;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;position:relative;z-index:1;
+    background:linear-gradient(180deg,#0d0903,#141003);border:1px solid rgba(200,168,32,.3);
+    box-shadow:inset 0 4px 18px rgba(0,0,0,.9)}
+  .bin-back{flex:1;display:flex;align-items:flex-end;gap:2px;padding:10px 10px 0;position:relative;
+    background:linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 58%)}
+  .rec{position:absolute;width:58px;height:58px;border-radius:50%;z-index:1;
+    background:
+      radial-gradient(circle, #d8b13c 0 13%, #17130a 14% 22%, rgba(255,255,255,.05) 23% 24%, #0c0a06 25% 100%),
+      repeating-radial-gradient(circle, #141109 0 2px, #1d180d 2px 4px);
+    box-shadow:0 -4px 14px rgba(0,0,0,.65), inset 0 0 0 1px rgba(220,190,110,.25)}
+  .rec.r1{left:15%;bottom:100px}
+  .rec.r2{right:13%;bottom:112px}
+  .sleeve{flex:1;border-radius:2px 2px 0 0;min-width:0;position:relative;z-index:2;
+    box-shadow:inset -2px 0 3px rgba(0,0,0,.5), inset 2px 0 3px rgba(255,255,255,.08), 0 -2px 6px rgba(0,0,0,.4)}
+  .sleeve::before{content:'';position:absolute;top:5px;left:3px;right:3px;height:1px;background:rgba(255,240,200,.35)}
+  .sleeve.h1{height:106px}.sleeve.h2{height:120px}.sleeve.h3{height:112px}.sleeve.h4{height:126px}.sleeve.h5{height:116px}
+  .sleeve.t1{transform:rotate(.6deg)}.sleeve.t2{transform:rotate(-.7deg)}.sleeve.t3{transform:rotate(.3deg)}
+  .sleeve.is-now{filter:brightness(1.32);box-shadow:inset -2px 0 3px rgba(0,0,0,.5), inset 2px 0 3px rgba(255,255,255,.08), 0 -2px 6px rgba(0,0,0,.4), 0 0 16px rgba(255,166,40,.45)}
+  .dcard{flex:none;width:26px;height:144px;border-radius:3px 3px 0 0;position:relative;z-index:3;
+    background:linear-gradient(180deg,#efe3c2,#d9c48f);box-shadow:0 -3px 10px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,30,.35)}
+  .dcard span{position:absolute;left:50%;top:7px;transform:translateX(-50%);font-family:'Courier Prime',monospace;font-weight:700;font-size:7px;letter-spacing:.14em;color:#7a5c22;text-transform:uppercase;white-space:nowrap}
+  .dcard.tilt{transform:rotate(-1.4deg)}
+  .dcard.tilt2{transform:rotate(1.1deg)}
+  .bin-front{height:20px;flex:none;background:linear-gradient(180deg,#3a2a12,#241a08);box-shadow:0 -3px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,150,.25);position:relative;z-index:3}
+  .bin-front::after{content:'';position:absolute;left:14px;right:14px;top:6px;height:1px;background:linear-gradient(90deg, rgba(200,168,32,0), rgba(200,168,32,.45) 15%, rgba(200,168,32,.45) 85%, rgba(200,168,32,0))}
+  .panel .p-note{margin-top:8px;padding:0 4px;position:relative;z-index:2}
+  .panel .p-note .etched{line-height:1.7;color:#97762f}
+  /* right: the track sheet, built in and live (as >=900px) */
+  .panel-list{margin-top:10px;padding:8px 6px 10px;position:relative;z-index:2;flex:1;min-height:0;height:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(200,168,32,.4) transparent}
+  .panel-list::-webkit-scrollbar{width:5px}
+  .panel-list::-webkit-scrollbar-thumb{background:rgba(200,168,32,.35);border-radius:3px}
+  .panel-list .jt-qrow{padding:9px 10px 11px 0}
+  .panel-list .jt-qrow .q-title{font-size:12.5px}
+  .panel-list .jt-qrow .q-dur{font-size:10px;padding-left:11px}
+  .sheet-note{margin-top:auto;padding:8px 4px 2px;position:relative;z-index:2}
+  .sheet-note .etched{line-height:1.7;color:#97762f}
+  /* the footer strip becomes the slab's plinth */
+  .foot{margin:8px -10px 0;height:38px;padding:0 16px;border:0;border-radius:0 0 22px 22px;
+    background:
+      repeating-linear-gradient(93deg, rgba(0,0,0,.2) 0 2px, rgba(0,0,0,0) 2px 7px),
+      linear-gradient(180deg,#3a2a0c,#241806 55%,#170f04);
+    box-shadow:inset 0 1px 0 rgba(255,220,150,.22), inset 0 10px 18px rgba(0,0,0,.45)}
+  .foot::after{display:none}
+  .foot::before{content:'';position:absolute;left:18px;right:18px;top:5px;height:1px;
+    background:linear-gradient(90deg, rgba(200,168,32,0), rgba(200,168,32,.5) 12%, rgba(200,168,32,.5) 88%, rgba(200,168,32,0))}
+  .p-plate{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#a5823c;text-shadow:0 1px 0 rgba(0,0,0,.7);white-space:nowrap}
+  .back-disc{width:30px;height:30px}
+  .back-disc svg{width:15px;height:15px}
+  .mini-logo{font-size:18px;letter-spacing:2px}
+  /* the console, re-laid as a grid for the short height */
+  .cabinet{padding:6px;border-radius:18px}
+  .valance{height:calc(env(safe-area-inset-top, 0px) + 27px);margin-bottom:5px}
+  .ticker{top:calc(env(safe-area-inset-top, 0px) + 1px);height:17px}
+  .screw.mini.sl,.screw.mini.sr{top:calc(env(safe-area-inset-top, 0px) + 2px)}
+  .face{display:grid;grid-template-columns:42% 1fr;grid-template-areas:"brand brand" "meters display" "keys keys" "lower lower";grid-template-rows:auto auto auto 1fr;column-gap:12px;row-gap:5px;padding:7px 12px 8px;border-radius:12px}
+  .brandrow{grid-area:brand;padding:0 2px;align-items:center}
+  .plate{padding:3px 10px 4px 20px}
+  .plate .p-name{font-size:16.5px}
+  .plate .p-sub{display:none}
+  .onair{padding-top:0;margin-right:24px}
+  .meters{grid-area:meters;align-items:center;padding:0}
+  .vu{padding:5px 5px 2px;border-radius:8px}
+  .vu svg{height:46px}
+  .display{grid-area:display;margin-top:0;padding:6px 12px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"status status" "title title" "artist times" "prog prog";column-gap:10px;align-content:center}
+  .d-status{grid-area:status;font-size:8.5px;letter-spacing:.12em}
+  .d-title{grid-area:title;margin-top:3px;font-size:19px;min-height:1.02em}
+  .d-title.t-long{font-size:17px}
+  .d-title.t-xlong{font-size:15px;letter-spacing:.02em}
+  .d-artist{grid-area:artist;margin-top:3px;font-size:10px;letter-spacing:.1em;align-self:center}
+  .d-times{grid-area:times;margin-top:3px;align-self:center;gap:8px}
+  .d-elapsed{font-size:16px}
+  .d-remain{font-size:11px}
+  .d-prog{grid-area:prog;margin-top:5px}
+  .strip{display:none}
+  .keybed{grid-area:keys;margin-top:0;margin-bottom:0;padding:4px}
+  .keys{gap:7px}
+  .key{padding:5px 2px 4px;font-size:11.5px;gap:1px;box-shadow:0 3px 0 #0a0702, 0 6px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,236,170,.4), inset 0 -3px 6px rgba(0,0,0,.5)}
+  .key svg{width:12px;height:12px}
+  .key.key-down{transform:translateY(3px);box-shadow:0 1px 0 #0a0702, 0 3px 7px rgba(0,0,0,.5), inset 0 5px 13px rgba(0,0,0,.92), inset 0 -1px 0 rgba(255,224,150,.3)}
+  .qkey{margin-top:4px;padding:3px 10px}
+  .q-disc{width:24px;height:24px}
+  .q-disc svg{width:13px;height:13px}
+  .q-label{font-size:13.5px}
+  .lower{grid-area:lower;align-self:end;margin-top:0;padding:0 30px 0 4px}
+  .knob-wrap{width:40px;height:40px}
+  .knob{inset:6px}
+  .vol{gap:7px}
+  .vol-step{width:27px;height:27px;font-size:14px}
+  .vol-read .v-num{font-size:13px}
+}
+/* shorter landscape phones (844x390 and under): one more trim
+   tier inside the latch — same grid, tighter air */
+@media (orientation: landscape) and (max-height: 410px) and (min-width: 660px){
+  .valance{height:calc(env(safe-area-inset-top, 0px) + 25px);margin-bottom:4px}
+  .foot{height:34px}
+  .plate .p-name{font-size:15px}
+  .d-title{font-size:17px}
+  .d-title.t-long{font-size:15.5px}
+  .d-title.t-xlong{font-size:14px}
+  .d-elapsed{font-size:16px}
+  .display{padding:5px 12px}
+  .key{padding:4px 2px 3px}
+  .q-disc{width:22px;height:22px}
+  .knob-wrap{width:36px;height:36px}
+  .sleeve.h1{height:92px}.sleeve.h2{height:104px}.sleeve.h3{height:98px}.sleeve.h4{height:110px}.sleeve.h5{height:100px}
+  .dcard{height:126px}
+  .rec.r1{bottom:84px}.rec.r2{bottom:94px}
+}
 </style>
 <style>
 /* flip-in start state (arriving from the landing flip): edge-on, pre-paint */
@@ -1126,7 +1286,7 @@ function buildBin(){
     back.appendChild(sl);
   });
 }
-function wideMode(){ return window.matchMedia && window.matchMedia('(min-width: 900px)').matches; }
+function wideMode(){ return window.matchMedia && (window.matchMedia('(min-width: 900px)').matches || window.matchMedia('(orientation: landscape) and (max-height: 500px) and (min-width: 660px)').matches); }
 function highlightPanel(){
   if (ready && widget){
     widget.getSounds(function(s){ if (s && s.length){ sounds = s; updateRows(); } });
