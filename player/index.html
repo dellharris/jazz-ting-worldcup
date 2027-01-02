@@ -47,19 +47,24 @@ body{
   color:var(--ink);
   font-family:Archivo,system-ui,sans-serif;
   min-height:100svh;
-  padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+  /* viewport-fit=cover: the page runs to the very top edge, so the
+     walnut sits under the status bar / Dynamic Island. The console's
+     top valance carries the safe-area inset (see .valance) — nothing
+     on the face crowds the island. Side/bottom insets padded here. */
+  padding:0 calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
 }
+@media (min-width:720px){body{padding-top:12px}}
 a{color:inherit}
 .wrap{max-width:600px;margin:0 auto}
-/* one-screen stage: top strip + console live inside a single
-   100svh frame on phones, so every control is reachable with
-   no scrolling. The footer flows after it. Desktop sizes
+/* one-screen stage: the console lives inside a single 100svh
+   frame on phones, so every control is reachable with no
+   scrolling. The footer flows after it. Desktop sizes
    naturally and breathes. */
-.stage{display:flex;flex-direction:column;height:calc(100svh - 22px - env(safe-area-inset-bottom))}
+.stage{display:flex;flex-direction:column;height:calc(100svh - 12px - env(safe-area-inset-bottom))}
 @media (min-width:720px){.stage{height:auto}}
 
-/* ── Top strip ─────────────────────────────────────────── */
-.topstrip{display:flex;align-items:center;gap:12px;padding:0 2px 10px}
+/* ── Footer strip (back disc + wordmark, moved from the top) ── */
+.foot{display:flex;align-items:center;gap:12px;padding:0 2px}
 .back-disc{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 38% 32%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass-light);
   text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,160,.25)}
@@ -69,12 +74,12 @@ a{color:inherit}
 .mini-logo .lg-jazz{color:var(--brass-bright)}
 .mini-logo .lg-ting{background:linear-gradient(135deg,var(--brass-bright),var(--cream));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .mini-logo .lg-radio{font-family:'Courier Prime',monospace;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--muted);margin-left:5px}
-.topstrip .spacer{flex:1}
+.foot .spacer{flex:1}
 .etched{font-family:'Courier Prime',monospace;font-weight:700;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a6f2e;text-shadow:0 1px 0 rgba(240,222,140,.14)}
 
 /* ── Cabinet ───────────────────────────────────────────── */
 .cabinet{
-  flex:1;min-height:0;display:flex;
+  flex:1;min-height:0;display:flex;flex-direction:column;
   border-radius:22px;padding:10px;
   background:
     repeating-linear-gradient(93deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 7px),
@@ -103,8 +108,22 @@ a{color:inherit}
 .screw.bl{bottom:12px;left:12px}.screw.bl::before{transform:rotate(112deg)}
 .screw.br{bottom:12px;right:12px}.screw.br::before{transform:rotate(-18deg)}
 
+/* top valance: a plain dark walnut rail across the head of the
+   cabinet, composed around the phone's status bar. That zone has
+   three parts — time on the left, the Dynamic Island in the
+   center, signal/battery on the right — and the rail's height IS
+   that zone (the top safe-area inset): walnut fills the flanks
+   behind the indicators, nothing of the page's is placed in the
+   left, center, or right zone, and the faceplate, screws
+   included, starts clean below it. The whole top edge reads as
+   one intentional bar: phone info left and right, island center,
+   machine below. No content lives in the rail. */
+.valance{flex:none;height:calc(env(safe-area-inset-top, 0px) + 8px);margin-bottom:8px;border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg, rgba(18,11,2,.6), rgba(18,11,2,.16));
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,150,.10)}
+
 /* brand row */
-.brandrow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 10px}
+.brandrow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 10px;flex:none}
 .plate{
   background:linear-gradient(180deg,#2e2408,#1d1705);border:1px solid rgba(200,168,32,.4);border-radius:6px;
   padding:8px 14px 7px;box-shadow:inset 0 1px 0 rgba(240,222,140,.22), inset 0 -6px 12px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.45)}
@@ -131,7 +150,7 @@ a{color:inherit}
 .vu.lit .face-glow{opacity:.85}
 
 /* ── Display window ────────────────────────────────────── */
-.display{margin-top:10px;position:relative;border-radius:10px;overflow:hidden;
+.display{margin-top:10px;position:relative;border-radius:10px;overflow:hidden;flex:none;
   background:linear-gradient(180deg,#070502,#0d0a04 55%,#080604);
   border:1px solid rgba(200,168,32,.4);
   box-shadow:inset 0 3px 16px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,207,110,.14), 0 2px 8px rgba(0,0,0,.5);
@@ -148,6 +167,10 @@ a{color:inherit}
   font-size:clamp(27px,4.1svh,36px);line-height:1.04;color:var(--amber);
   text-shadow:0 0 16px rgba(255,176,58,.45), 0 0 3px rgba(255,207,110,.7);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.02em}
+/* long titles step down so two full lines always fit the window —
+   the class is set from the title length in showTrack() */
+.d-title.t-long{font-size:clamp(23px,3.55svh,30px)}
+.d-title.t-xlong{font-size:clamp(18.5px,2.75svh,21px);letter-spacing:.03em}
 .d-artist{margin-top:4px;font-family:'Courier Prime',monospace;font-weight:700;font-size:12.5px;letter-spacing:.3em;
   color:#d8ab4e;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d-times{display:flex;align-items:flex-end;gap:14px;margin-top:8px}
@@ -162,7 +185,7 @@ a{color:inherit}
 @keyframes dWipe{0%{opacity:.1;transform:translateX(10px)}100%{opacity:1;transform:none}}
 
 /* ── Detail strip: etched text · copper pipe · gauge ───── */
-.strip{display:flex;align-items:center;gap:14px;margin-top:10px;padding:0 6px}
+.strip{display:flex;align-items:center;gap:14px;margin-top:10px;padding:0 6px;flex:none}
 .strip .etched{line-height:1.7}
 .pipe{flex:1;display:flex;align-items:center;min-width:52px}
 .pipe .tube{flex:1;height:11px;border-radius:5px;position:relative;
@@ -182,7 +205,7 @@ a{color:inherit}
 .gauge .g-lab{font-family:'Courier Prime',monospace;font-weight:700;font-size:8px;letter-spacing:.26em;color:#9a7c2c;margin-top:5px;text-transform:uppercase}
 
 /* ── Transport keys ────────────────────────────────────── */
-.keybed{margin-top:10px;border-radius:12px;padding:8px;
+.keybed{margin-top:10px;border-radius:12px;padding:8px;flex:none;
   background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.28));
   border:1px solid rgba(0,0,0,.65);box-shadow:inset 0 3px 12px rgba(0,0,0,.85), inset 0 -1px 0 rgba(240,222,140,.1)}
 .keys{display:flex;gap:9px}
@@ -210,9 +233,9 @@ a{color:inherit}
 .key:focus-visible{outline:2px solid rgba(255,176,58,.8);outline-offset:2px}
 
 /* ── Lower row: pilot + volume ─────────────────────────── */
-.lower{display:flex;align-items:center;gap:16px;margin-top:12px;padding:0 6px}
-.pilot{display:flex;align-items:center;gap:9px}
-.vol{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lower{display:flex;align-items:center;gap:16px;margin-top:12px;padding:0 6px;flex:none}
+.pilot{display:flex;align-items:center;gap:9px;min-width:0}
+.vol{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
 .vol-step{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(200,150,30,.55);cursor:pointer;
   background:radial-gradient(circle at 38% 32%,#33270d,#120d04);color:var(--brass-light);
   font-family:'Courier Prime',monospace;font-weight:700;font-size:17px;line-height:1;
@@ -329,28 +352,61 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
 .jtq.paused .q-eq i{animation-play-state:paused}
 
 /* ── Footer ────────────────────────────────────────────── */
-.foot{margin-top:30px;text-align:center}
-.foot .f-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;letter-spacing:3px;text-transform:uppercase}
-.foot p{margin-top:7px;font-size:12px;color:#8a743f;line-height:1.7}
-.foot a{color:var(--brass-light);text-underline-offset:3px}
+.foot{margin-top:26px}
 
 @media (min-width:640px){
   .face{padding:20px 22px 16px}
   .d-title{font-size:36px}
 }
+@media (max-height:830px){
+  /* mid-height phones (Safari's svh lands here on the big iPhones):
+     the display window is flex:none and never gives height back, so
+     the meters and the spacing between sections give it back instead */
+  .vu svg{height:10.2svh}
+  .brandrow{padding-bottom:8px}
+  .display{padding:11px 16px 10px}
+  .strip{margin-top:8px}
+  .keybed{margin-top:8px}
+  .key{padding:10px 4px 9px}
+  .lower{margin-top:10px}
+}
 @media (max-height:740px){
-  .topstrip{padding-bottom:6px}
-  .cabinet{padding:8px}
+  .cabinet{padding:6px}
   .face{padding:10px 12px 8px}
   .brandrow{padding-bottom:6px}
+  .plate{padding:6px 14px}
   .plate .p-name{font-size:19px}
+  .vu svg{height:8.2svh}
   .display{margin-top:8px;padding:10px 14px 9px}
-  .strip{margin-top:6px}
+  .d-times{margin-top:5px}
+  .strip{margin-top:4px}
   .gauge .g-shell{width:46px;height:46px}
-  .keybed{margin-top:6px}
+  .keybed{margin-top:6px;padding:6px}
   .key{padding:9px 4px 8px}
-  .lower{margin-top:8px}
+  .qkey{margin-top:6px;padding:5px 12px}
+  .lower{margin-top:5px}
   .knob-wrap{width:66px;height:66px}
+}
+@media (max-width:430px){
+  /* the volume row must live inside the face at phone widths:
+     pilot label + readout + both steppers + knob, nothing clipped */
+  .lower{gap:8px;padding:0 2px}
+  .pilot{gap:7px}
+  .pilot .etched{letter-spacing:.16em}
+  .vol{gap:8px}
+  .vol-read .etched{letter-spacing:.16em}
+  .vol-step{width:31px;height:31px;font-size:15px}
+  .knob-wrap{width:70px;height:70px}
+}
+@media (max-width:375px){
+  .pilot .etched{display:none}
+  .vol-step{width:29px;height:29px}
+  .knob-wrap{width:64px;height:64px}
+}
+@media (max-height:740px){
+  /* after the width blocks so the short-screen knob wins over the
+     narrow-screen one — short screens need the height more */
+  .knob-wrap{width:60px;height:60px}
 }
 @media (prefers-reduced-motion:reduce){
   .playing .valve svg{animation:none}
@@ -384,17 +440,9 @@ html.fx-in #pageRoot{transform:rotateY(-90deg)}
 <div class="wrap" id="pageRoot">
  <div class="stage">
 
-  <div class="topstrip">
-    <a class="back-disc" href="/" aria-label="Back to Jazz Ting Radio home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7"/></svg>
-    </a>
-    <div class="mini-logo" aria-label="Jazz Ting Radio"><span class="lg-jazz">Jazz</span><span class="lg-ting">Ting</span><span class="lg-radio">Radio</span></div>
-    <div class="spacer"></div>
-    <div class="etched">Full Player</div>
-  </div>
-
   <!-- ═══ THE CONSOLE ═══ -->
   <section class="cabinet" aria-label="Jazz Ting Radio broadcast console">
+    <div class="valance" aria-hidden="true"></div>
     <div class="face">
       <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
       <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
@@ -475,8 +523,12 @@ html.fx-in #pageRoot{transform:rotateY(-90deg)}
  </div><!-- /.stage -->
 
   <footer class="foot">
-    <div class="f-logo"><span style="color:var(--brass-bright)">Jazz</span><span style="color:var(--cream)">Ting</span> <span style="font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:3px;color:var(--muted)">RADIO</span></div>
-    <p>Vinyl-first. Broadcast-ready. Live from Atlanta.<br><a href="/">Back to the landing page</a></p>
+    <a class="back-disc" href="/" aria-label="Back to Jazz Ting Radio home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7"/></svg>
+    </a>
+    <div class="mini-logo" aria-label="Jazz Ting Radio"><span class="lg-jazz">Jazz</span><span class="lg-ting">Ting</span><span class="lg-radio">Radio</span></div>
+    <div class="spacer"></div>
+    <div class="etched">Full Player</div>
   </footer>
 </div>
 
@@ -612,7 +664,15 @@ function showTrack(title, artist, animate){
   now.appendChild(document.createTextNode(' — ' + (artist || '')));
   if (title === shownTitle && artist === shownArtist) return;
   shownTitle = title; shownArtist = artist;
-  var apply = function(){ dTitle.textContent = title || 'Jazz Ting Radio'; dArtist.textContent = artist || ''; };
+  var apply = function(){
+    var t = title || 'Jazz Ting Radio';
+    dTitle.textContent = t;
+    /* step the title size down as titles grow, so a long title wraps
+       to two full lines inside the window instead of squeezing it */
+    dTitle.classList.toggle('t-long', t.length > 28 && t.length <= 42);
+    dTitle.classList.toggle('t-xlong', t.length > 42);
+    dArtist.textContent = artist || '';
+  };
   if (animate && !reduced){
     displayEl.classList.remove('swap'); void displayEl.offsetWidth;
     apply(); displayEl.classList.add('swap');
