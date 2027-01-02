@@ -460,6 +460,137 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
   .display.swap .d-title,.display.swap .d-artist{animation:none}
   .key.is-loading .k-lamp{animation-duration:1.6s}
 }
+
+/* ══ Working Console — the wide-screen bays (≥900px) ═════════
+   Dell's pick from the wide audition (option 3): on iPad and
+   desktop the console stops floating in dead space and sits in
+   a walnut slab with two working flanks — LEFT the record bin
+   (the broadcast's records, sleeves in the queue's spine
+   palette, divider cards filed at the playing / up-next
+   positions), RIGHT the track sheet built in (the same live
+   queue as the slide-up sheet: same rows, same order, tap to
+   play). The footer becomes the slab's plinth. Below 900px the
+   wrappers vanish (display:contents / none) and the phone build
+   is exactly what it was. */
+.piece{display:contents}
+.bays{display:contents}
+.panel{display:none}
+.p-plate{display:none}
+.screw.pc-tl,.screw.pc-tr{display:none}
+@media (min-width:900px){
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px}
+  .wrap{max-width:1440px;width:100%}
+  .piece{display:flex;flex-direction:column;position:relative;width:100%;height:calc(100svh - 48px);max-height:980px;border-radius:26px;padding:16px 16px 0;
+    background:
+      repeating-linear-gradient(93deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 7px),
+      linear-gradient(165deg,#573d13 0%,#402c0a 34%,#2c1e06 68%,#1e1405 100%);
+    box-shadow:0 34px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,220,150,.3), inset 0 -4px 10px rgba(0,0,0,.55)}
+  .piece>.screw{display:block;width:24px;height:24px}
+  .screw.pc-tl{top:14px;left:14px}.screw.pc-tl::before{transform:rotate(38deg)}
+  .screw.pc-tr{top:14px;right:14px}.screw.pc-tr::before{transform:rotate(-64deg)}
+  .bays{display:flex;gap:16px;align-items:stretch;flex:1;min-height:0}
+  .bays .stage{flex:none;width:592px;height:auto}
+  /* side panels share the cabinet's wood + face language */
+  .panel{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;border-radius:14px;padding:12px;position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+      linear-gradient(168deg,#26200c 0%,#1a1606 46%,#121003 100%);
+    box-shadow:inset 0 1px 0 rgba(240,222,140,.16), inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 42px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.5);
+    transition:box-shadow .35s ease}
+  .panel::after{content:'';position:absolute;inset:8px;border:1px solid rgba(200,168,32,.30);border-radius:8px;pointer-events:none;
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.28), inset 0 0 0 4px rgba(176,112,58,.26)}
+  .panel-sheet.flash{box-shadow:inset 0 1px 0 rgba(240,222,140,.16), inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 42px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.5), 0 0 0 2px rgba(255,176,58,.6), 0 0 38px rgba(255,166,40,.28)}
+  .panel .p-head{display:flex;justify-content:center;padding:8px 6px 0;position:relative;z-index:2}
+  .divider{width:min(250px,86%);text-align:center;padding:12px 12px 11px;background:linear-gradient(180deg,#efe3c2,#dcc893);color:#2c1e05;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 4px 16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,90,30,.35)}
+  .divider .d-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:21px;line-height:1.05;color:#2c1e05}
+  .divider .d-s{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:8.5px;letter-spacing:.22em;color:#7a5c22;margin-top:4px;text-transform:uppercase}
+  /* left: the record bin */
+  .bin{margin-top:14px;flex:1;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;position:relative;z-index:1;
+    background:linear-gradient(180deg,#0d0903,#141003);border:1px solid rgba(200,168,32,.3);
+    box-shadow:inset 0 4px 18px rgba(0,0,0,.9)}
+  .bin-back{flex:1;display:flex;align-items:flex-end;gap:2px;padding:16px 12px 0;position:relative;
+    background:linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 58%)}
+  .rec{position:absolute;width:96px;height:96px;border-radius:50%;z-index:1;
+    background:
+      radial-gradient(circle, #d8b13c 0 13%, #17130a 14% 22%, rgba(255,255,255,.05) 23% 24%, #0c0a06 25% 100%),
+      repeating-radial-gradient(circle, #141109 0 2px, #1d180d 2px 4px);
+    box-shadow:0 -4px 14px rgba(0,0,0,.65), inset 0 0 0 1px rgba(220,190,110,.25)}
+  .rec.r1{left:15%;bottom:332px}
+  .rec.r2{right:13%;bottom:348px}
+  .sleeve{flex:1;border-radius:2px 2px 0 0;min-width:0;position:relative;z-index:2;
+    box-shadow:inset -2px 0 3px rgba(0,0,0,.5), inset 2px 0 3px rgba(255,255,255,.08), 0 -2px 6px rgba(0,0,0,.4)}
+  .sleeve::before{content:'';position:absolute;top:5px;left:3px;right:3px;height:1px;background:rgba(255,240,200,.35)}
+  .sleeve.h1{height:344px}.sleeve.h2{height:372px}.sleeve.h3{height:356px}.sleeve.h4{height:384px}.sleeve.h5{height:364px}
+  .sleeve.t1{transform:rotate(.6deg)}.sleeve.t2{transform:rotate(-.7deg)}.sleeve.t3{transform:rotate(.3deg)}
+  .sleeve.is-now{filter:brightness(1.32);box-shadow:inset -2px 0 3px rgba(0,0,0,.5), inset 2px 0 3px rgba(255,255,255,.08), 0 -2px 6px rgba(0,0,0,.4), 0 0 16px rgba(255,166,40,.45)}
+  .dcard{flex:none;width:30px;height:412px;border-radius:3px 3px 0 0;position:relative;z-index:3;
+    background:linear-gradient(180deg,#efe3c2,#d9c48f);box-shadow:0 -3px 10px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,30,.35)}
+  .dcard span{position:absolute;left:50%;top:9px;transform:translateX(-50%);font-family:'Courier Prime',monospace;font-weight:700;font-size:7.5px;letter-spacing:.14em;color:#7a5c22;text-transform:uppercase;white-space:nowrap}
+  .dcard.tilt{transform:rotate(-1.4deg)}
+  .dcard.tilt2{transform:rotate(1.1deg)}
+  .bin-front{height:26px;flex:none;background:linear-gradient(180deg,#3a2a12,#241a08);box-shadow:0 -3px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,150,.25);position:relative;z-index:3}
+  .bin-front::after{content:'';position:absolute;left:14px;right:14px;top:8px;height:1px;background:linear-gradient(90deg, rgba(200,168,32,0), rgba(200,168,32,.45) 15%, rgba(200,168,32,.45) 85%, rgba(200,168,32,0))}
+  .panel .p-note{margin-top:12px;padding:0 6px;position:relative;z-index:2}
+  .panel .p-note .etched{line-height:1.9;color:#97762f}
+  /* right: the track sheet, built in */
+  .panel-list{margin-top:16px;padding:10px 8px 12px;position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(200,168,32,.4) transparent}
+  .panel-list::-webkit-scrollbar{width:5px}
+  .panel-list::-webkit-scrollbar-thumb{background:rgba(200,168,32,.35);border-radius:3px}
+  .sheet-note{margin-top:auto;padding:12px 6px 4px;position:relative;z-index:2}
+  .sheet-note .etched{line-height:1.9;color:#97762f}
+  /* the footer strip becomes the slab's plinth */
+  .foot{margin:16px -16px 0;height:64px;padding:0 22px;border:0;border-radius:0 0 26px 26px;
+    background:
+      repeating-linear-gradient(93deg, rgba(0,0,0,.2) 0 2px, rgba(0,0,0,0) 2px 7px),
+      linear-gradient(180deg,#3a2a0c,#241806 55%,#170f04);
+    box-shadow:inset 0 1px 0 rgba(255,220,150,.22), inset 0 10px 18px rgba(0,0,0,.45)}
+  .foot::after{display:none}
+  .foot::before{content:'';position:absolute;left:18px;right:18px;top:6px;height:1px;
+    background:linear-gradient(90deg, rgba(200,168,32,0), rgba(200,168,32,.5) 12%, rgba(200,168,32,.5) 88%, rgba(200,168,32,0))}
+  .p-plate{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#a5823c;text-shadow:0 1px 0 rgba(0,0,0,.7);white-space:nowrap}
+}
+@media (min-width:900px) and (max-width:1250px){
+  .piece{padding:12px 12px 0}
+  .bays .stage{width:556px}
+  .foot{margin:12px -12px 0;height:58px}
+  .sleeve.h1{height:252px}.sleeve.h2{height:274px}.sleeve.h3{height:262px}.sleeve.h4{height:284px}.sleeve.h5{height:268px}
+  .dcard{height:308px}
+  .dcard.vault{display:none}
+  .rec{width:80px;height:80px}
+  .rec.r1{bottom:240px}.rec.r2{bottom:254px}
+  .panel-list .jt-qrow .q-title{font-size:13px}
+  .panel-list .jt-qrow .q-dur{font-size:10.5px;padding-left:12px}
+}
+@media (min-width:900px) and (max-height:699px){
+  /* very short wide screens: let the page scroll rather than
+     clip the machine — the bays stay bounded, panels scroll
+     internally at a viewport share */
+  .piece{height:auto;max-height:none}
+  .bays{flex:none}
+  .bays .stage{height:560px}
+  .panel-list{flex:none;height:52vh}
+  .bin{flex:none;height:52vh}
+}
+@media (min-width:900px) and (max-height:880px){
+  /* short wide screens (iPad landscape is 820 tall): the console
+     gives back the audition's iPad trims so the whole piece
+     stays inside the viewport */
+  .vu svg{height:80px}
+  .brandrow{padding-bottom:6px}
+  .plate{padding:7px 14px 6px}
+  .plate .p-name{font-size:20px}
+  .valance{margin-bottom:6px}
+  .display{margin-top:8px;padding:10px 16px 11px}
+  .d-title{font-size:30px}
+  .d-elapsed{font-size:26px}
+  .strip{margin-top:6px}
+  .gauge .g-shell{width:48px;height:48px}
+  .keybed{margin-top:6px;padding:7px}
+  .key{padding:9px 4px 8px}
+  .qkey{margin-top:7px;padding:6px 12px}
+  .lower{margin-top:8px}
+  .knob-wrap{width:58px;height:58px}
+}
 </style>
 <style>
 /* flip-in start state (arriving from the landing flip): edge-on, pre-paint */
@@ -482,6 +613,17 @@ html.fx-in #pageRoot{transform:rotateY(-90deg)}
 </head>
 <body>
 <div class="wrap" id="pageRoot">
+ <div class="piece">
+  <span class="screw pc-tl" aria-hidden="true"></span><span class="screw pc-tr" aria-hidden="true"></span>
+  <div class="bays">
+   <aside class="panel panel-bin" aria-label="Record bin">
+    <div class="p-head"><div class="divider"><div class="d-t">The Record Bin</div><span class="d-s">Jazz Ting Radio · On the shelf</span></div></div>
+    <div class="bin">
+     <div class="bin-back" id="binBack"><span class="rec r1" aria-hidden="true"></span><span class="rec r2" aria-hidden="true"></span></div>
+     <div class="bin-front" aria-hidden="true"></div>
+    </div>
+    <div class="p-note"><span class="etched">Every record in the broadcast,<br>filed the way the bin holds them</span></div>
+   </aside>
  <div class="stage">
 
   <!-- ═══ THE CONSOLE ═══ -->
@@ -566,14 +708,24 @@ html.fx-in #pageRoot{transform:rotateY(-90deg)}
   </section>
  </div><!-- /.stage -->
 
+   <aside class="panel panel-sheet" id="panelSheet" aria-label="Track sheet">
+    <div class="p-head"><div class="divider"><div class="d-t">Track Sheet</div><span class="d-s" id="panelSub">The Broadcast · Shuffled for this visit</span></div></div>
+    <div class="panel-list" id="panel-list"><div class="jtq-loading">Loading the broadcast…</div></div>
+    <div class="sheet-note"><span class="etched">Always on the face at this size —<br>no sheet to raise</span></div>
+   </aside>
+  </div><!-- /.bays -->
+
   <footer class="foot">
     <a class="back-disc" href="/" aria-label="Back to Jazz Ting Radio home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7"/></svg>
     </a>
     <div class="mini-logo" aria-label="Jazz Ting Radio"><span class="lg-jazz">Jazz</span><span class="lg-ting">Ting</span><span class="lg-radio">Radio</span></div>
     <div class="spacer"></div>
+    <span class="p-plate" aria-hidden="true">Working Console · Model No. 1</span>
+    <div class="spacer"></div>
     <div class="etched">Full Player</div>
   </footer>
+ </div><!-- /.piece -->
 </div>
 
 <!-- ═══ THE BROADCAST SHEET (slides up over the console) ═══ -->
@@ -733,7 +885,7 @@ function setTimes(){
 
 /* ── transport UI ──────────────────────────────────────── */
 var keyToggle=$('keyToggle'), keyPrev=$('keyPrev'), keyNext=$('keyNext');
-var sheet=$('jtq'), qlist=$('jtq-list'), qnowEl=$('jtq-now'), qbtn=$('qBtn');
+var sheet=$('jtq'), qlist=$('jtq-list'), qnowEl=$('jtq-now'), qbtn=$('qBtn'), plist=$('panel-list');
 function setPlayUI(){
   /* one key, two faces: sunk + ❚❚ while playing, raised + ▶ otherwise —
      driven only by the widget's PLAY/PAUSE events, so the key never lies */
@@ -844,15 +996,19 @@ function renderQueue(){
     qlist.appendChild(row);
   });
   markQueue();
+  renderPanel();
 }
 function patchRow(i, s){
   if (!s || i<0) return;
-  var row = qlist.querySelectorAll('.jt-qrow')[i];
-  if (!row) return;
   var t = titleOf(s);
-  if (t) row.querySelector('.q-title').textContent = t;
-  if (s.user && s.user.username) row.querySelector('.q-artist').textContent = s.user.username;
-  if (s.duration) row.querySelector('.q-dur').textContent = fmtDur(s.duration);
+  [qlist, plist].forEach(function(list){
+    if (!list) return;
+    var row = list.querySelectorAll('.jt-qrow')[i];
+    if (!row) return;
+    if (t) row.querySelector('.q-title').textContent = t;
+    if (s.user && s.user.username) row.querySelector('.q-artist').textContent = s.user.username;
+    if (s.duration) row.querySelector('.q-dur').textContent = fmtDur(s.duration);
+  });
 }
 function updateRows(){
   if (!order.length && sounds.length) buildOrder();
@@ -873,6 +1029,77 @@ function markQueue(){
       else tag.hidden = true;
     }
   });
+  buildBin();
+}
+/* ── wide screens: the Working Console's side bays ───────
+   The right panel carries the same queue as the sheet — rows
+   cloned from the sheet's own build (same dealt order, same
+   spine colors), tap a row to play; markQueue/patchRow keep
+   both lists honest. The left bin is dressed from the same
+   order: one sleeve per record in its spine color, divider
+   cards filed at the playing and up-next positions and one
+   mid-run for the vault. Nothing here invents a record: the
+   bin and the sheet are the same 31-track broadcast. */
+function renderPanel(){
+  if (!plist) return;
+  plist.innerHTML = '';
+  qlist.querySelectorAll('.jt-qrow').forEach(function(srcRow){
+    var clone = srcRow.cloneNode(true);
+    var i = Number(srcRow.getAttribute('data-idx'));
+    clone.addEventListener('click', function(){
+      if (!ready) return;
+      var p = order.indexOf(i);
+      if (p >= 0) playAt(p);
+    });
+    plist.appendChild(clone);
+  });
+  var sub = $('panelSub');
+  if (sub && sounds.length) sub.textContent = 'The Broadcast · ' + sounds.length + ' records · Shuffled';
+}
+var binKey = '';
+function buildBin(){
+  var back = $('binBack');
+  if (!back) return;
+  var key = (started ? 1 : 0) + '|' + pos + '|' + order.join(',');
+  if (key === binKey) return;
+  binKey = key;
+  var old = back.querySelectorAll('.sleeve,.dcard');
+  for (var n = 0; n < old.length; n++) old[n].remove();
+  if (!order.length) return;
+  var effPos = pos >= 0 ? pos : 0;
+  var vaultAt = -1, remaining = order.length - (effPos + 2);
+  if (remaining >= 3) vaultAt = effPos + 2 + Math.floor(remaining / 2);
+  function card(label, cls){
+    var d = document.createElement('div');
+    d.className = 'dcard' + (cls ? ' ' + cls : '');
+    var sp = document.createElement('span'); sp.textContent = label;
+    d.appendChild(sp);
+    return d;
+  }
+  order.forEach(function(i, p){
+    if (p === effPos) back.appendChild(card(started ? 'NOW' : 'CUED', ''));
+    if (p === effPos + 1) back.appendChild(card('UP NEXT', 'tilt'));
+    if (p === vaultAt) back.appendChild(card('VAULT', 'vault tilt2'));
+    var sl = document.createElement('div');
+    sl.className = 'sleeve h' + ((p % 5) + 1) + ' t' + ((p % 3) + 1) + (p === effPos ? ' is-now' : '');
+    var c = SPINE[i % SPINE.length];
+    sl.style.background = 'linear-gradient(180deg,' + c + ',' + c + ' 55%,rgba(0,0,0,.35))';
+    sl.title = titleOf(sounds[i]) || ('Track ' + (i + 1));
+    back.appendChild(sl);
+  });
+}
+function wideMode(){ return window.matchMedia && window.matchMedia('(min-width: 900px)').matches; }
+function highlightPanel(){
+  if (ready && widget){
+    widget.getSounds(function(s){ if (s && s.length){ sounds = s; updateRows(); } });
+  }
+  markQueue();
+  var panel = $('panelSheet');
+  if (!panel || !plist) return;
+  var cur = plist.querySelector('.jt-qrow.is-now');
+  if (cur) plist.scrollTop = Math.max(0, cur.offsetTop - plist.clientHeight / 2 + 26);
+  panel.classList.add('flash');
+  setTimeout(function(){ panel.classList.remove('flash'); }, 1400);
 }
 function openQueue(){
   if (!sheet) return;
@@ -898,7 +1125,13 @@ function closeQueue(){
   document.body.classList.remove('sheet-open');
   if (qbtn){ qbtn.setAttribute('aria-expanded','false'); qbtn.setAttribute('aria-label','Open queue'); }
 }
-if (qbtn) qbtn.addEventListener('click', function(){ if (sheet.classList.contains('open')) closeQueue(); else openQueue(); });
+if (qbtn) qbtn.addEventListener('click', function(){
+  /* wide screens: the queue already lives on the face in the
+     right bay — the key points at it (flash + scroll to the
+     playing row) instead of raising the sheet */
+  if (wideMode()){ highlightPanel(); return; }
+  if (sheet.classList.contains('open')) closeQueue(); else openQueue();
+});
 $('jtq-close').addEventListener('click', closeQueue);
 $('jtq-backdrop').addEventListener('click', closeQueue);
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeQueue(); });
