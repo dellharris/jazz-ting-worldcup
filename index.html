@@ -231,6 +231,16 @@ body.jt-home .player-bar .pbar-time{display:block;white-space:nowrap;overflow:hi
 @keyframes qEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 .jtr-queue.paused .q-eq i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.jtr-qrow .q-eq i{animation:none}}
+/* queue + opener (Dell 2027-01-01 rollout): the bar's queue disc becomes
+   a + that rotates 45deg to an X while the sheet is open (sheet's .3s
+   easing); the bar lifts above the sheet overlay (.jt-up) so the X
+   stays tappable, and the queue list gains bottom padding then. */
+#pbarQueue svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#pbarQueue[aria-expanded="true"] svg{transform:rotate(45deg)}
+#pbarQueue:focus-visible{outline:2px solid rgba(255,176,58,.85);outline-offset:2px}
+.player-bar.jt-up{z-index:960}
+body.jt-sheet-up .jtr-queue-list{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){#pbarQueue svg{transition:none}}
 </style></head>
 <body class="jt-home"><nav class="jt-nav"><a class="brand" href="/">JAZZ <b>TING</b> RADIO</a><div class="links"><a href="/ip/">Catalog</a><a href="/about/">About</a><a href="/samo/">Samo</a><a href="/heart/">Heart</a></div></nav>
 
@@ -322,6 +332,9 @@ body.jt-home .player-bar .pbar-time{display:block;white-space:nowrap;overflow:hi
       <path d="M3.5 5 L7 6.5 L3.5 8 Z" fill="currentColor"/>
       <circle cx="5.2" cy="12" r="1.5" fill="currentColor"/>
       <circle cx="5.2" cy="17.5" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24" fill="none">
+      <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
     </symbol>
     <symbol id="ic-fullscreen" viewBox="0 0 24 24" fill="none">
       <polyline points="3,9 3,3 9,3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -527,7 +540,7 @@ body.jt-home .player-bar .pbar-time{display:block;white-space:nowrap;overflow:hi
             <span class="pbar-time" id="pbarNowPlaying">Jazz Ting Radio · Live</span>
           </div>
           <div class="player-bar-right">
-            <button class="pbar-btn" id="pbarQueue" aria-label="Queue" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ic-queue"/></svg></button>
+            <button class="pbar-btn" id="pbarQueue" aria-label="Open queue" aria-haspopup="dialog" aria-expanded="false" aria-controls="jtrQueue"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg></button>
             <a class="pbar-btn" href="/player/" aria-label="Open the full player" title="Full player"><svg class="icon" aria-hidden="true"><use href="#ic-fullscreen"/></svg></a>
           </div>
         </div>

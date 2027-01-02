@@ -186,7 +186,7 @@ function initBroadcast() {
   if (pPlay) pPlay.addEventListener('click', triggerSCPlay);
 
   const qBtn = document.getElementById('pbarQueue');
-  if (qBtn) qBtn.addEventListener('click', openQueue);
+  if (qBtn) qBtn.addEventListener('click', () => { const sh = document.getElementById('jtrQueue'); if (sh && sh.classList.contains('open')) closeQueue(); else openQueue(); });
   const qClose = document.getElementById('jtrQueueClose');
   if (qClose) qClose.addEventListener('click', closeQueue);
   const qBg = document.getElementById('jtrQueueBackdrop');
@@ -368,6 +368,11 @@ function openQueue() {
   sheet.classList.add('open');
   sheet.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  const bar = document.querySelector('.player-bar');
+  if (bar) bar.classList.add('jt-up');
+  document.body.classList.add('jt-sheet-up');
+  const qBtn = document.getElementById('pbarQueue');
+  if (qBtn) { qBtn.setAttribute('aria-expanded', 'true'); qBtn.setAttribute('aria-label', 'Close queue'); }
   markQueueCurrent();
   const cur = sheet.querySelector('.jtr-qrow.is-now');
   if (cur) cur.scrollIntoView({ block: 'center' });
@@ -379,6 +384,11 @@ function closeQueue() {
   sheet.classList.remove('open');
   sheet.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  const bar = document.querySelector('.player-bar');
+  if (bar) bar.classList.remove('jt-up');
+  document.body.classList.remove('jt-sheet-up');
+  const qBtn = document.getElementById('pbarQueue');
+  if (qBtn) { qBtn.setAttribute('aria-expanded', 'false'); qBtn.setAttribute('aria-label', 'Open queue'); }
 }
 
 /* ── Power-On Knob ─────────────────────────────────────────── */
