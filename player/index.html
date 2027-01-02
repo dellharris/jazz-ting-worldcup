@@ -1058,6 +1058,7 @@ function showTrack(title, artist, animate){
   now.appendChild(document.createTextNode(' — ' + (artist || '')));
   if (title === shownTitle && artist === shownArtist) return;
   shownTitle = title; shownArtist = artist;
+  msMetadata(title, artist);
   var apply = function(){
     var t = title || 'Jazz Ting Radio';
     dTitle.textContent = t;
@@ -1099,6 +1100,7 @@ function setPlayUI(){
   $('pageRoot').classList.toggle('playing', playing);
   if (sheet) sheet.classList.toggle('paused', !playing);
   setStatus();
+  msState();
 }
 function setLoading(on){
   loading = on;
@@ -1132,6 +1134,87 @@ function doPause(){
 keyToggle.addEventListener('click', function(){ if (playing || loading) doPause(); else startPlay(); });
 keyNext.addEventListener('click', function(){ momentary(keyNext); if (ready && order.length) playAt(pos<0 ? 0 : (pos+1)%order.length); });
 keyPrev.addEventListener('click', function(){ momentary(keyPrev); if (ready && order.length) playAt(pos<0 ? order.length-1 : (pos-1+order.length)%order.length); });
+
+
+/* ── Media Session — the lock-screen resume path ──────────
+   Dell (2027-01-02): the Now Playing card shows, artwork and
+   all, and PAUSE from the lock screen works — but resume does
+   nothing. The asymmetry is the tell: the broadcast's audio
+   element lives inside SoundCloud's cross-origin widget
+   iframe, and iOS can pause that element directly at the
+   system level with no help from the page. Resume is a Media
+   Session 'play' action: it is delivered to page code, and
+   only page code can call widget.play(). This page registered
+   no handlers at all, so the resume tap arrived with nobody
+   home. The handlers below are that recipient — they call the
+   same playback core the console keys call (startPlay /
+   doPause / playAt), metadata + playbackState follow the
+   widget's own events via showTrack / setPlayUI, and the
+   scrubber position rides PLAY_PROGRESS (the Widget API
+   genuinely supports seekTo, so 'seekto' is wired too).
+   No seekforward/seekbackward handlers on purpose: iOS shows
+   one transport pair, and registering seek actions would
+   replace the next/previous track keys on the lock screen.
+   Honest limit: pause the broadcast and leave the app shut
+   ~30s and iOS suspends a standalone web app entirely — after
+   that no handler anywhere can run until the app is opened
+   again (Apple Developer Forums 762582; WebKit 261858). That
+   half is Apple's, not ours; everything above it is ours. */
+var MS = ('mediaSession' in navigator) ? navigator.mediaSession : null;
+var msLastPosPush = 0;
+function msMetadata(title, artist){
+  if (!MS || typeof MediaMetadata === 'undefined') return;
+  try {
+    MS.metadata = new MediaMetadata({
+      title: title || 'Jazz Ting Radio',
+      artist: artist || 'Jazz Ting Radio',
+      album: 'Jazz Ting Radio',
+      artwork: [
+        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+      ]
+    });
+  } catch(e){}
+}
+function msState(){
+  if (!MS) return;
+  try { MS.playbackState = playing ? 'playing' : (started ? 'paused' : 'none'); } catch(e){}
+}
+function msPosition(){
+  if (!MS || !MS.setPositionState || !durMs || durMs <= 0) return;
+  var now = Date.now();
+  if (now - msLastPosPush < 1000) return;
+  msLastPosPush = now;
+  try {
+    MS.setPositionState({
+      duration: durMs / 1000,
+      position: Math.min(Math.max(curPosMs, 0), durMs) / 1000,
+      playbackRate: 1
+    });
+  } catch(e){}
+}
+if (MS){
+  try {
+    /* resume: the lock screen's play tap lands here and nowhere
+       else — startPlay() is the console key's own path, so a
+       resume behaves exactly like pressing play on the face */
+    MS.setActionHandler('play', function(){ startPlay(); });
+    MS.setActionHandler('pause', function(){ doPause(); });
+    MS.setActionHandler('previoustrack', function(){
+      if (ready && order.length) playAt(pos<0 ? order.length-1 : (pos-1+order.length)%order.length);
+    });
+    MS.setActionHandler('nexttrack', function(){
+      if (ready && order.length) playAt(pos<0 ? 0 : (pos+1)%order.length);
+    });
+    MS.setActionHandler('seekto', function(d){
+      if (!widget || !ready || !d || typeof d.seekTime !== 'number') return;
+      try { widget.seekTo(Math.max(0, d.seekTime * 1000)); } catch(e){}
+    });
+  } catch(e){}
+}
+/* keep the session in the playback category (Safari 16.4+) */
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
 
 /* ── volume knob ───────────────────────────────────────── */
 var knob=$('knob'), lampsBox=$('knobLamps'), NUM_LAMPS=9, lampEls=[];
@@ -1408,6 +1491,7 @@ function init(){
     if (typeof e.duration === 'number') durMs = e.duration;
     if (typeof e.relativePosition === 'number') relPos = e.relativePosition;
     setTimes();
+    msPosition();
   });
   setPlayUI();
 }
