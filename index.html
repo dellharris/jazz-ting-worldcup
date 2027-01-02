@@ -26,6 +26,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23000000'/><text x='50' y='67' font-family='Georgia,serif' font-weight='700' font-size='52' fill='%23e8d880' text-anchor='middle'>J</text></svg>">
+  <!-- Home Screen app treatment -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#171106">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jazz Ting Radio">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -519,7 +528,7 @@ body.jt-home .player-bar .pbar-time{display:block;white-space:nowrap;overflow:hi
           </div>
           <div class="player-bar-right">
             <button class="pbar-btn" id="pbarQueue" aria-label="Queue" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ic-queue"/></svg></button>
-            <button class="pbar-btn" aria-label="Fullscreen"><svg class="icon" aria-hidden="true"><use href="#ic-fullscreen"/></svg></button>
+            <a class="pbar-btn" href="/player/" aria-label="Open the full player" title="Full player"><svg class="icon" aria-hidden="true"><use href="#ic-fullscreen"/></svg></a>
           </div>
         </div>
       </div>

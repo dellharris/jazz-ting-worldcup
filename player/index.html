@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jazz Ting Radio — Full Player</title>
+<meta name="description" content="The Jazz Ting Radio full player — a broadcast console for the live DJ broadcast from Atlanta. Vinyl-driven sets, soulful, global, and analog.">
+<link rel="canonical" href="https://radio.dellharris.com/player/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jazz Ting Radio — Full Player">
+<meta property="og:description" content="The broadcast console. Jazz Ting Radio live from Atlanta — vinyl-driven, soulful, global, analog.">
+<meta property="og:site_name" content="Jazz Ting Radio">
+
+<!-- Home Screen app treatment -->
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#171106">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jazz Ting Radio">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;600;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#1c1404; --wood-mid:#241a06; --wood-panel:#2e2008; --wood-light:#443010;
+  --brass:#7a6408; --brass-mid:#9a8010; --brass-warm:#c8a820; --brass-light:#d4b430;
+  --brass-bright:#e0c840; --brass-sheen:#f0de70;
+  --copper:#b0703a; --copper-hi:#e0a266; --copper-lo:#6e421e;
+  --panel:#100e04; --face:#1a1606; --bakelite:#0e0c04;
+  --cream:#e8d880; --ink:#f4ecd8; --ink-dim:#a5854c; --muted:#806e30;
+  --amber:#ffcf6e; --amber-hot:#ffb03a;
+  --line:rgba(200,168,32,.22);
+  --key-hi:#3a2c10; --key-lo:#141003;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -6%, #2b1f07 0%, rgba(27,19,5,0) 55%),
+    linear-gradient(180deg,#171106,#0d0a03 60%,#090702);
+  background-color:#0d0a03;
+  color:var(--ink);
+  font-family:Archivo,system-ui,sans-serif;
+  min-height:100svh;
+  padding:14px 12px calc(26px + env(safe-area-inset-bottom));
+}
+a{color:inherit}
+.wrap{max-width:600px;margin:0 auto}
+
+/* ── Top strip ─────────────────────────────────────────── */
+.topstrip{display:flex;align-items:center;gap:12px;padding:2px 2px 14px}
+.back-disc{width:42px;height:42px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 38% 32%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass-light);
+  text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,160,.25)}
+.back-disc svg{width:19px;height:19px;display:block}
+.back-disc:active{transform:translateY(1px)}
+.mini-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:23px;letter-spacing:3px;text-transform:uppercase;line-height:1;display:flex;align-items:baseline;gap:2px;filter:drop-shadow(0 0 7px rgba(212,180,48,.3))}
+.mini-logo .lg-jazz{color:var(--brass-bright)}
+.mini-logo .lg-ting{background:linear-gradient(135deg,var(--brass-bright),var(--cream));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mini-logo .lg-radio{font-family:'Courier Prime',monospace;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--muted);margin-left:5px}
+.topstrip .spacer{flex:1}
+.etched{font-family:'Courier Prime',monospace;font-weight:700;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a6f2e;text-shadow:0 1px 0 rgba(240,222,140,.14)}
+
+/* ── Cabinet ───────────────────────────────────────────── */
+.cabinet{
+  border-radius:22px;padding:13px;
+  background:
+    repeating-linear-gradient(93deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 7px),
+    linear-gradient(160deg,#513812 0%,#3d2a09 30%,#2a1c05 62%,#1d1304 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,220,150,.28), inset 0 -3px 8px rgba(0,0,0,.55);
+}
+.face{
+  position:relative;border-radius:14px;padding:20px 18px 18px;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+    linear-gradient(168deg,#26200c 0%,#1a1606 46%,#121003 100%);
+  box-shadow:inset 0 1px 0 rgba(240,222,140,.16), inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 42px rgba(0,0,0,.5);
+}
+.face::after{ /* etched double pinstripe — brass outer, copper inner */
+  content:'';position:absolute;inset:9px;border:1px solid rgba(200,168,32,.34);border-radius:8px;pointer-events:none;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.28), inset 0 0 0 4px rgba(176,112,58,.30);
+}
+.screw{position:absolute;width:21px;height:21px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 36% 30%,#f0d878,#9a8010 55%,#57450a);
+  box-shadow:inset 0 -2px 3px rgba(0,0,0,.55), inset 0 1px 2px rgba(255,246,200,.8), 0 1px 3px rgba(0,0,0,.6)}
+.screw::before{content:'';position:absolute;left:2px;right:2px;top:50%;height:2.6px;margin-top:-1.3px;border-radius:2px;
+  background:linear-gradient(180deg,#2e2104,#4a3608);box-shadow:0 1px 0 rgba(255,240,180,.45)}
+.screw.tl{top:12px;left:12px}.screw.tl::before{transform:rotate(38deg)}
+.screw.tr{top:12px;right:12px}.screw.tr::before{transform:rotate(-64deg)}
+.screw.bl{bottom:12px;left:12px}.screw.bl::before{transform:rotate(112deg)}
+.screw.br{bottom:12px;right:12px}.screw.br::before{transform:rotate(-18deg)}
+
+/* brand row */
+.brandrow{display:flex;align-items:flex-start;gap:12px;padding:2px 6px 14px}
+.plate{
+  background:linear-gradient(180deg,#2e2408,#1d1705);border:1px solid rgba(200,168,32,.4);border-radius:6px;
+  padding:8px 14px 7px;box-shadow:inset 0 1px 0 rgba(240,222,140,.22), inset 0 -6px 12px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.45)}
+.plate .p-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;letter-spacing:.16em;color:var(--brass-sheen);
+  text-shadow:0 -1px 0 rgba(0,0,0,.8), 0 1px 0 rgba(240,222,140,.18);line-height:1;white-space:nowrap}
+.plate .p-sub{font-family:'Courier Prime',monospace;font-weight:700;font-size:8.5px;letter-spacing:.3em;color:#9a7c2c;margin-top:4px;text-transform:uppercase}
+.onair{margin-left:auto;display:flex;align-items:center;gap:8px;padding-top:6px;margin-right:26px}
+.jewel{width:13px;height:13px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 38% 32%,#5a3208,#2a1503 70%);
+  border:1px solid rgba(200,150,30,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.8);transition:all .35s}
+.jewel.lit{background:radial-gradient(circle at 40% 34%,#ffe9a8,var(--amber-hot) 58%,#b35c14);
+  box-shadow:0 0 14px rgba(255,176,58,.85), 0 0 34px rgba(255,150,40,.35), inset 0 0 3px rgba(255,255,255,.5)}
+.onair .etched{color:#9a7c2c}
+
+/* ── Meters ────────────────────────────────────────────── */
+.meters{display:flex;gap:12px;padding:0 2px}
+.vu{flex:1;min-width:0;border-radius:10px;padding:7px 7px 4px;position:relative;
+  background:linear-gradient(180deg,#0a0803,#141003);
+  border:1px solid rgba(200,168,32,.35);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.9), inset 0 -1px 0 rgba(240,222,140,.14), 0 2px 8px rgba(0,0,0,.5)}
+.vu svg{display:block;width:100%;height:auto}
+.vu .face-glow{position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:.25;transition:opacity .5s;
+  background:radial-gradient(90% 90% at 50% 30%, rgba(255,190,80,.20), rgba(255,190,80,0) 70%)}
+.vu.lit .face-glow{opacity:.85}
+
+/* ── Display window ────────────────────────────────────── */
+.display{margin-top:14px;position:relative;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,#070502,#0d0a04 55%,#080604);
+  border:1px solid rgba(200,168,32,.4);
+  box-shadow:inset 0 3px 16px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,207,110,.14), 0 2px 8px rgba(0,0,0,.5);
+  padding:13px 16px 12px}
+.display::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 34%)}
+.display::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, rgba(0,0,0,0) 1px 3px)}
+.d-status{display:flex;justify-content:space-between;gap:10px;font-family:'Courier Prime',monospace;font-weight:700;
+  font-size:10px;letter-spacing:.26em;color:#c89a3e;text-transform:uppercase}
+.d-status .st-live{color:var(--amber)}
+.d-title{margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  font-size:32px;line-height:1.04;color:var(--amber);
+  text-shadow:0 0 16px rgba(255,176,58,.45), 0 0 3px rgba(255,207,110,.7);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.08em}
+.d-artist{margin-top:3px;font-family:'Courier Prime',monospace;font-weight:700;font-size:11.5px;letter-spacing:.3em;
+  color:#d8ab4e;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-times{display:flex;align-items:flex-end;gap:14px;margin-top:11px}
+.d-elapsed{font-family:'Courier Prime',monospace;font-weight:700;font-size:27px;color:var(--amber);line-height:1;
+  text-shadow:0 0 12px rgba(255,176,58,.4);font-variant-numeric:tabular-nums}
+.d-remain{margin-left:auto;font-family:'Courier Prime',monospace;font-weight:700;font-size:14px;color:#b98f3e;font-variant-numeric:tabular-nums}
+.d-prog{margin-top:9px;height:3px;border-radius:2px;background:rgba(200,150,30,.18);overflow:hidden}
+.d-prog i{display:block;height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#c8862a,var(--amber));
+  box-shadow:0 0 8px rgba(255,176,58,.7);transition:width .3s linear}
+.display.swap .d-title{animation:dWipe .5s ease}
+.display.swap .d-artist{animation:dWipe .5s ease .04s}
+@keyframes dWipe{0%{opacity:.1;transform:translateX(10px)}100%{opacity:1;transform:none}}
+
+/* ── Detail strip: etched text · copper pipe · gauge ───── */
+.strip{display:flex;align-items:center;gap:14px;margin-top:16px;padding:0 6px}
+.strip .etched{line-height:1.7}
+.pipe{flex:1;display:flex;align-items:center;min-width:52px}
+.pipe .tube{flex:1;height:11px;border-radius:5px;position:relative;
+  background:linear-gradient(180deg,#f0bc84 0%,var(--copper-hi) 30%,var(--copper) 62%,#7c4a24 100%);
+  box-shadow:inset 0 1px 1px rgba(255,230,200,.55), inset 0 -2px 3px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5)}
+.pipe .collar{width:9px;height:17px;flex:none;border-radius:3px;margin:0 -2px;z-index:1;
+  background:linear-gradient(90deg,#5e3a1c,#c98a4e 45%,#5e3a1c);box-shadow:inset 0 1px 1px rgba(255,230,200,.5), 0 1px 3px rgba(0,0,0,.55)}
+.valve{flex:none;margin:0 7px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.valve svg{display:block}
+.playing .valve svg{animation:valveSpin 7s linear infinite}
+@keyframes valveSpin{to{transform:rotate(360deg)}}
+.gauge{flex:none;text-align:center}
+.gauge .g-shell{width:62px;height:62px;border-radius:50%;padding:4px;
+  background:radial-gradient(circle at 36% 30%,#f0d878,#9a8010 58%,#57450a);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.5), inset 0 1px 2px rgba(255,246,200,.85), 0 3px 8px rgba(0,0,0,.55)}
+.gauge svg{display:block;width:100%;height:100%;border-radius:50%}
+.gauge .g-lab{font-family:'Courier Prime',monospace;font-weight:700;font-size:8px;letter-spacing:.26em;color:#9a7c2c;margin-top:5px;text-transform:uppercase}
+
+/* ── Transport keys ────────────────────────────────────── */
+.keybed{margin-top:16px;border-radius:12px;padding:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.28));
+  border:1px solid rgba(0,0,0,.65);box-shadow:inset 0 3px 12px rgba(0,0,0,.85), inset 0 -1px 0 rgba(240,222,140,.1)}
+.keys{display:flex;gap:9px}
+.key{flex:1;appearance:none;border:1px solid rgba(220,180,80,.5);border-radius:9px;cursor:pointer;
+  padding:15px 4px 13px;color:var(--cream);
+  background:linear-gradient(180deg,#40320f 0%,#2a2008 52%,#1c1405 100%);
+  box-shadow:0 5px 0 #0a0702, 0 9px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,236,170,.4), inset 0 -3px 6px rgba(0,0,0,.5);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15.5px;letter-spacing:.22em;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease}
+.key svg{width:19px;height:19px;display:block}
+.key .k-lamp{width:7px;height:7px;border-radius:50%;background:#3a2808;box-shadow:inset 0 1px 2px rgba(0,0,0,.9);transition:all .25s}
+.key.key-down{transform:translateY(4px);color:#c2a054;
+  background:linear-gradient(180deg,#1c1405,#120d04);
+  box-shadow:0 1px 0 #0a0702, 0 3px 7px rgba(0,0,0,.5), inset 0 5px 13px rgba(0,0,0,.92), inset 0 -1px 0 rgba(255,224,150,.3)}
+.key.key-down .k-lamp{background:radial-gradient(circle at 40% 34%,#ffe9a8,var(--amber-hot) 60%,#b35c14);box-shadow:0 0 9px rgba(255,176,58,.8)}
+.key.is-loading .k-lamp{animation:lampBlink .55s ease-in-out infinite alternate}
+@keyframes lampBlink{from{background:#3a2808;box-shadow:none}to{background:radial-gradient(circle at 40% 34%,#ffe9a8,var(--amber-hot) 60%,#b35c14);box-shadow:0 0 9px rgba(255,176,58,.8)}}
+.key:focus-visible{outline:2px solid rgba(255,176,58,.8);outline-offset:2px}
+
+/* ── Lower row: pilot + volume ─────────────────────────── */
+.lower{display:flex;align-items:center;gap:16px;margin-top:18px;padding:0 6px}
+.pilot{display:flex;align-items:center;gap:9px}
+.vol{margin-left:auto;display:flex;align-items:center;gap:12px}
+.vol-step{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(200,150,30,.55);cursor:pointer;
+  background:radial-gradient(circle at 38% 32%,#33270d,#120d04);color:var(--brass-light);
+  font-family:'Courier Prime',monospace;font-weight:700;font-size:17px;line-height:1;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,160,.3)}
+.vol-step:active{transform:translateY(1px)}
+.knob-wrap{position:relative;width:92px;height:92px;flex:none}
+.knob-lamps{position:absolute;inset:0;pointer-events:none}
+.knob-lamps i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;
+  background:#33270a;box-shadow:inset 0 1px 2px rgba(0,0,0,.85);transition:all .2s}
+.knob-lamps i.on{background:radial-gradient(circle at 40% 34%,#ffe9a8,var(--amber-hot) 62%,#b35c14);box-shadow:0 0 7px rgba(255,176,58,.75)}
+.knob{position:absolute;inset:11px;border-radius:50%;cursor:grab;touch-action:none;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255,240,190,.10) 0deg 2deg, rgba(0,0,0,.12) 2deg 4deg),
+    radial-gradient(circle at 36% 30%,#e8cc62,#9a8010 52%,#5c490a 88%);
+  box-shadow:0 6px 14px rgba(0,0,0,.6), inset 0 2px 3px rgba(255,248,210,.75), inset 0 -5px 9px rgba(0,0,0,.5)}
+.knob:active{cursor:grabbing}
+.knob .pointer{position:absolute;left:50%;top:6%;width:5px;height:34%;margin-left:-2.5px;border-radius:3px;
+  background:linear-gradient(180deg,#241a05,#3a2c08);box-shadow:0 0 0 1px rgba(255,240,180,.35), 0 1px 2px rgba(0,0,0,.5)}
+.vol-read{text-align:center}
+.vol-read .v-num{font-family:'Courier Prime',monospace;font-weight:700;font-size:15px;color:var(--amber);font-variant-numeric:tabular-nums}
+.vol-read .etched{margin-top:3px}
+
+/* ── Queue: the track sheet ────────────────────────────── */
+.queue{margin-top:26px}
+.q-head{position:relative;padding:20px 16px 0;display:flex;justify-content:center}
+.q-divider{position:relative;z-index:2;width:min(300px,84%);text-align:center;padding:13px 12px 12px;margin-bottom:-5px;
+  background:linear-gradient(180deg,#efe3c2,#dcc893);color:#2c1e05;border-radius:4px 4px 0 0;transform:rotate(-1.2deg);
+  box-shadow:0 -4px 18px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,30,.35)}
+.q-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:23px;line-height:1.05;color:#2c1e05}
+.q-title span{display:block;font-family:'Courier Prime',monospace;font-weight:700;font-size:9px;letter-spacing:.22em;color:#7a5c22;margin-top:5px}
+.q-binfront{height:10px;background:linear-gradient(180deg,#3a2a12,#241a08);box-shadow:0 3px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,150,.25);border-radius:2px}
+.q-now{margin:14px 2px 2px;padding:9px 12px;font-size:13px;color:#e9dcb8;
+  background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.28));border:1px solid rgba(0,0,0,.55);border-radius:6px;
+  box-shadow:inset 0 2px 9px rgba(0,0,0,.8), inset 0 -1px 0 rgba(232,216,128,.12)}
+.q-now b{color:var(--amber);font-weight:700}
+.q-list{padding:20px 2px 4px}
+.q-loading{margin:4px 0;padding:26px 12px;color:#d8c49a;font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;text-align:center;
+  background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2));border:1px solid rgba(217,178,100,.25);border-radius:5px;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.6);animation:qShimmer 1.7s ease-in-out infinite}
+@keyframes qShimmer{0%,100%{opacity:.5}50%{opacity:1}}
+.jt-qrow{position:relative;display:flex;align-items:center;width:100%;text-align:left;border:0;border-radius:5px;
+  padding:11px 12px 13px 0;margin:0 0 -7px;cursor:pointer;color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+  background:linear-gradient(180deg,#221809,#1a1206);
+  box-shadow:0 -3px 10px rgba(0,0,0,.55), inset 0 0 0 1px rgba(217,178,100,.22), inset 0 1px 0 rgba(255,235,190,.12)}
+.jt-qrow:nth-child(odd){transform:rotate(.35deg)}
+.jt-qrow:nth-child(even){transform:rotate(-.3deg)}
+.jt-qrow:last-child{margin-bottom:0}
+.jt-qrow:hover{filter:brightness(1.13)}
+.jt-qrow:focus-visible{outline:2px solid rgba(255,176,58,.75);outline-offset:2px}
+.jt-qrow.is-now,.jt-qrow.is-next{margin-top:14px}
+.jt-qrow .q-spine{width:9px;align-self:stretch;flex:none;border-radius:5px 0 0 5px;margin:-11px 10px -13px 0;box-shadow:inset -2px 0 3px rgba(0,0,0,.45)}
+.jt-qrow .q-idx{width:24px;flex:none;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:#a5854c;font-variant-numeric:tabular-nums}
+.jt-qrow .q-main{flex:1;min-width:0}
+.jt-qrow .q-title{display:block;font-size:14.5px;font-weight:600;color:#f2e4bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jt-qrow .q-artist{display:block;font-size:11px;color:#a5854c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.jt-qrow .q-dur{position:relative;flex:none;margin-left:10px;transform:rotate(3deg);
+  background:linear-gradient(180deg,#efe3c2,#e2cf9c);color:#3a2708;border-radius:2px;padding:4px 8px 3px 15px;
+  font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.jt-qrow .q-dur::before{content:'';position:absolute;left:4px;top:50%;margin-top:-2.5px;width:5px;height:5px;border-radius:50%;background:#17100a;box-shadow:inset 0 0 2px #000}
+.jt-qrow .q-tag{position:absolute;top:-13px;left:22px;z-index:3;font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:3.5px 9px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#efe3c2,#d9c48f);color:#4a3208;box-shadow:0 -2px 6px rgba(0,0,0,.35)}
+.jt-qrow .q-tag[hidden]{display:none}
+.jt-qrow.is-now{background:linear-gradient(180deg,#33200a,#241705);
+  box-shadow:0 -3px 12px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,176,58,.55), 0 0 22px rgba(255,166,40,.14)}
+.jt-qrow.is-now .q-title{color:#ffd97a}
+.jt-qrow.is-now .q-tag{background:linear-gradient(180deg,#ffb03a,#d98f26);color:#241300;box-shadow:0 -2px 8px rgba(255,176,58,.4)}
+.jt-qrow .q-eq{display:none;align-items:flex-end;gap:2px;height:14px}
+.jt-qrow.is-now .q-eq{display:inline-flex}
+.jt-qrow.is-cued .q-eq{display:none}
+.jt-qrow.is-cued .q-idx-num{display:inline}
+.jt-qrow.is-now .q-idx-num{display:none}
+.jt-qrow .q-eq i{width:3px;background:#ffb03a;box-shadow:0 0 5px rgba(255,176,58,.8);border-radius:1px;animation:qEq .9s ease-in-out infinite}
+.jt-qrow .q-eq i:nth-child(1){height:60%}
+.jt-qrow .q-eq i:nth-child(2){height:100%;animation-delay:.22s}
+.jt-qrow .q-eq i:nth-child(3){height:45%;animation-delay:.44s}
+@keyframes qEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.queue.paused .q-eq i{animation-play-state:paused}
+
+/* ── Footer ────────────────────────────────────────────── */
+.foot{margin-top:30px;text-align:center}
+.foot .f-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;letter-spacing:3px;text-transform:uppercase}
+.foot p{margin-top:7px;font-size:12px;color:#8a743f;line-height:1.7}
+.foot a{color:var(--brass-light);text-underline-offset:3px}
+
+@media (min-width:640px){
+  .face{padding:24px 24px 20px}
+  .d-title{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .playing .valve svg{animation:none}
+  .jt-qrow .q-eq i{animation:none}
+  .q-loading{animation:none;opacity:.8}
+  .key{transition:none}
+  .display.swap .d-title,.display.swap .d-artist{animation:none}
+  .key.is-loading .k-lamp{animation-duration:1.6s}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="pageRoot">
+
+  <div class="topstrip">
+    <a class="back-disc" href="/" aria-label="Back to Jazz Ting Radio home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7"/></svg>
+    </a>
+    <div class="mini-logo" aria-label="Jazz Ting Radio"><span class="lg-jazz">Jazz</span><span class="lg-ting">Ting</span><span class="lg-radio">Radio</span></div>
+    <div class="spacer"></div>
+    <div class="etched">Full Player</div>
+  </div>
+
+  <!-- ═══ THE CONSOLE ═══ -->
+  <section class="cabinet" aria-label="Jazz Ting Radio broadcast console">
+    <div class="face">
+      <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+      <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+
+      <div class="brandrow">
+        <div class="plate">
+          <div class="p-name">JAZZ TING RADIO</div>
+          <div class="p-sub">Broadcast Console · Model No. 1 · Atlanta</div>
+        </div>
+        <div class="onair"><span class="jewel" id="onAirJewel" aria-hidden="true"></span><span class="etched">On Air</span></div>
+      </div>
+
+      <div class="meters">
+        <div class="vu" id="vuL"><div class="face-glow"></div></div>
+        <div class="vu" id="vuR"><div class="face-glow"></div></div>
+      </div>
+
+      <div class="display" id="display">
+        <div class="d-status"><span id="dStatus">Standby · Ready</span><span>ATL · Live</span></div>
+        <div class="d-title" id="dTitle">Jazz Ting Radio</div>
+        <div class="d-artist" id="dArtist">The broadcast · shuffled for this visit</div>
+        <div class="d-times">
+          <div class="d-elapsed" id="dElapsed">0:00</div>
+          <div class="d-remain" id="dRemain">−0:00</div>
+        </div>
+        <div class="d-prog"><i id="dProgFill"></i></div>
+      </div>
+
+      <div class="strip" aria-hidden="true">
+        <div class="etched">Hand-built<br>Broadcast Apparatus</div>
+        <div class="pipe">
+          <span class="tube"></span><span class="collar"></span><span class="tube"></span>
+          <span class="valve"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="#c98a4e" stroke-width="2.4"><circle cx="15" cy="15" r="10.5"/><path d="M15 4.5v21M4.5 15h21M7.6 7.6l14.8 14.8M22.4 7.6L7.6 22.4"/></g><circle cx="15" cy="15" r="3.4" fill="#8c5a2b"/></svg></span>
+          <span class="tube"></span><span class="collar"></span><span class="tube"></span>
+        </div>
+        <div class="gauge">
+          <div class="g-shell"><svg id="gaugeSvg" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+          <div class="g-lab">Track</div>
+        </div>
+      </div>
+
+      <div class="keybed">
+        <div class="keys">
+          <button class="key" id="keyPrev" type="button" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z"/></svg>Prev
+          </button>
+          <button class="key" id="keyPlay" type="button" aria-label="Play" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play<span class="k-lamp" aria-hidden="true"></span>
+          </button>
+          <button class="key" id="keyPause" type="button" aria-label="Pause" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>Pause<span class="k-lamp" aria-hidden="true"></span>
+          </button>
+          <button class="key" id="keyNext" type="button" aria-label="Next track">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.5-7z"/></svg>Next
+          </button>
+        </div>
+      </div>
+
+      <div class="lower">
+        <div class="pilot"><span class="jewel" id="pilotJewel" aria-hidden="true"></span><span class="etched">Broadcast</span></div>
+        <div class="vol">
+          <div class="vol-read"><div class="v-num" id="volNum">80</div><div class="etched">Volume</div></div>
+          <button class="vol-step" id="volDown" type="button" aria-label="Volume down">−</button>
+          <div class="knob-wrap">
+            <div class="knob-lamps" id="knobLamps" aria-hidden="true"></div>
+            <div class="knob" id="knob" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" tabindex="0"><span class="pointer"></span></div>
+          </div>
+          <button class="vol-step" id="volUp" type="button" aria-label="Volume up">+</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ THE TRACK SHEET ═══ -->
+  <section class="queue paused" id="queueSection" aria-label="Broadcast queue">
+    <div class="q-head"><div class="q-divider"><div class="q-title">The Broadcast <span>SoundCloud playlist · shuffled for this visit</span></div></div></div>
+    <div class="q-binfront" aria-hidden="true"></div>
+    <div class="q-now" id="qNow">Nothing playing yet — tap a track or press play.</div>
+    <div class="q-list" id="qList"><div class="q-loading">Loading the broadcast…</div></div>
+  </section>
+
+  <footer class="foot">
+    <div class="f-logo"><span style="color:var(--brass-bright)">Jazz</span><span style="color:var(--cream)">Ting</span> <span style="font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:3px;color:var(--muted)">RADIO</span></div>
+    <p>Vinyl-first. Broadcast-ready. Live from Atlanta.<br><a href="/">Back to the landing page</a></p>
+  </footer>
+</div>
+
+<iframe id="scPlayer" width="1" height="1" title="Jazz Ting Radio on SoundCloud" allow="autoplay" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1151487817&color=%23c8a820&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var SPINE = ['#c9862f','#a03d26','#2e6b57','#6d3a5e','#31556e','#8a6a2f','#7a2e1d','#44603a','#b98f3e'];
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── state ─────────────────────────────────────────────── */
+var widget=null, ready=false, playing=false, loading=false, pendingPlay=false;
+var sounds=[], order=[], pos=-1, started=false, curIdx=-1, lastFix=0, everDown=false;
+var loadTimer=null, volume=80;
+var curPosMs=0, durMs=0, relPos=0;
+var shownTitle='', shownArtist='';
+
+/* ── helpers (fallbacks mirror the catalog player) ─────── */
+function fmtDur(ms){ if(!ms && ms!==0) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function slugTitle(s){ var u=s&&(s.permalink_url||s.permalink); if(!u) return ''; u=String(u); var i=u.lastIndexOf('/'); if(i>=0) u=u.substring(i+1); var g=u.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim(); return g?g.charAt(0).toUpperCase()+g.substring(1):''; }
+function titleOf(s){ return (s&&s.title)?s.title:slugTitle(s); }
+function artistOf(s){ return (s&&s.user&&s.user.username)?s.user.username:'Jazz Ting Radio'; }
+function buildOrder(){ order=sounds.map(function(_,i){return i;}); for(var j=order.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=order[j]; order[j]=order[k]; order[k]=t; } }
+function nextIdx(){ return (pos>=0 && pos<order.length-1) ? order[pos+1] : -1; }
+
+/* ── VU meters (SVG built here; levels are simulated) ──── */
+var TICKS=[[-20,-40],[-10,-27],[-7,-20],[-5,-15],[-3,-8],[-2,-4],[-1,0],[0,5],[1,10],[2,16],[3,23]];
+var PIVOT={x:100,y:134}, REST=-44;
+function buildMeter(el, label){
+  var cx=PIVOT.x, cy=PIVOT.y, rT=112, rN=88, s='';
+  s+='<svg viewBox="0 0 200 152" role="img" aria-label="VU meter, '+label+'">';
+  s+='<defs><linearGradient id="faceG'+label+'" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="#f6e8c0"/><stop offset=".55" stop-color="#eedca6"/><stop offset="1" stop-color="#e2cb8d"/></linearGradient></defs>';
+  s+='<rect x="2" y="2" width="196" height="148" rx="9" fill="url(#faceG'+label+')"/>';
+  // red zone arc (0..+3)
+  function pt(r,deg){ var a=(deg-90)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+  var p0=pt(rT,5), p1=pt(rT,23);
+  s+='<path d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+rT+' '+rT+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'" fill="none" stroke="#b3371f" stroke-width="5"/>';
+  var LABELS={ '-20':1,'-10':1,'-7':1,'-5':1,'-3':1,'0':1,'3':1 };
+  TICKS.forEach(function(t){
+    var v=t[0], a=t[1], big=(v===-20||v===-10||v===-5||v===0||v===3);
+    var q1=pt(rT,a), q2=pt(rT-(big?15:10),a), qn=pt(rN,a);
+    s+='<line x1="'+q1[0].toFixed(1)+'" y1="'+q1[1].toFixed(1)+'" x2="'+q2[0].toFixed(1)+'" y2="'+q2[1].toFixed(1)+'" stroke="'+(v>=0?'#b3371f':'#3a2c10')+'" stroke-width="'+(big?2.6:1.6)+'"/>';
+    if (LABELS[String(v)]) s+='<text x="'+qn[0].toFixed(1)+'" y="'+(qn[1]+4).toFixed(1)+'" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="12.5" fill="'+(v>0?'#b3371f':'#3a2c10')+'">'+(v>0?'+':'')+v+'</text>';
+  });
+  s+='<text x="100" y="98" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="27" letter-spacing="2" fill="#2c1e05">VU</text>';
+  s+='<text x="121" y="115" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="9" letter-spacing="3" fill="#6b5518">'+label.toUpperCase()+'</text>';
+  s+='<ellipse cx="66" cy="26" rx="52" ry="13" fill="#ffffff" opacity=".14" transform="rotate(-9 66 26)"/>';
+  s+='<g class="needle"><line x1="'+cx+'" y1="'+(cy+7)+'" x2="'+cx+'" y2="24" stroke="#241a05" stroke-width="3" stroke-linecap="round"/></g>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="10.5" fill="#241a05"/><circle cx="'+cx+'" cy="'+cy+'" r="10.5" fill="none" stroke="#9a8010" stroke-width="2"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#c8a820"/>';
+  s+='</svg>';
+  el.insertAdjacentHTML('afterbegin', s);
+  return el.querySelector('.needle');
+}
+var needleL = buildMeter($('vuL'), 'Left');
+var needleR = buildMeter($('vuR'), 'Right');
+function setNeedle(g, deg){ g.setAttribute('transform','rotate('+deg.toFixed(2)+' '+PIVOT.x+' '+PIVOT.y+')'); }
+setNeedle(needleL, REST); setNeedle(needleR, REST);
+
+/* simulated levels — the widget iframe exposes no audio tap,
+   so the needles are driven from playback state + progress */
+var lvlL=0, lvlR=0, ph1=Math.random()*7, ph2=Math.random()*7;
+function levelTarget(t){
+  var base = 0.55 + 0.28*Math.sin(t*1.7+ph1) + 0.17*Math.sin(t*4.3+ph2);
+  var beat = Math.pow(Math.max(0, Math.sin(t*2.2+ph1)), 6)*0.22;
+  return Math.min(1, Math.max(0.04, base + beat));
+}
+function vuLoop(ts){
+  var t = ts/1000;
+  if (playing && !reduced){
+    var tl = levelTarget(t), tr = levelTarget(t*1.13+2.1);
+    lvlL += (tl-lvlL)*0.16; lvlR += (tr-lvlR)*0.16;
+  } else {
+    lvlL += (0-lvlL)*0.045; lvlR += (0-lvlR)*0.045;
+  }
+  setNeedle(needleL, REST + lvlL*76);
+  setNeedle(needleR, REST + lvlR*76);
+  requestAnimationFrame(vuLoop);
+}
+requestAnimationFrame(vuLoop);
+
+/* ── progress gauge ────────────────────────────────────── */
+(function buildGauge(){
+  var s='', cx=50, cy=50;
+  function pt(r,deg){ var a=(deg-90)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+  s+='<circle cx="50" cy="50" r="48" fill="#efe3c2"/>';
+  s+='<circle cx="50" cy="50" r="48" fill="none" stroke="#d9c48f" stroke-width="1.5"/>';
+  [0,25,50,75,100].forEach(function(v){
+    var a=-120 + v*2.4, q1=pt(43,a), q2=pt(36,a);
+    s+='<line x1="'+q1[0].toFixed(1)+'" y1="'+q1[1].toFixed(1)+'" x2="'+q2[0].toFixed(1)+'" y2="'+q2[1].toFixed(1)+'" stroke="#3a2c10" stroke-width="2"/>';
+  });
+  s+='<text x="50" y="70" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="10.5" fill="#6b5518">%</text>';
+  s+='<g id="gaugeNeedle"><line x1="50" y1="55" x2="50" y2="14" stroke="#8c1f0e" stroke-width="2.6" stroke-linecap="round"/></g>';
+  s+='<circle cx="50" cy="50" r="5" fill="#241a05"/><circle cx="50" cy="50" r="5" fill="none" stroke="#9a8010" stroke-width="1.4"/>';
+  $('gaugeSvg').innerHTML = s;
+})();
+var gaugeNeedle = $('gaugeNeedle');
+function setGauge(rel){ gaugeNeedle.setAttribute('transform','rotate('+(-120 + Math.min(1,Math.max(0,rel))*240).toFixed(1)+' 50 50)'); }
+setGauge(0);
+
+/* ── display ───────────────────────────────────────────── */
+var dStatus=$('dStatus'), dTitle=$('dTitle'), dArtist=$('dArtist'),
+    dElapsed=$('dElapsed'), dRemain=$('dRemain'), dFill=$('dProgFill'), displayEl=$('display');
+function setStatus(){
+  if (loading) dStatus.innerHTML = '<span class="st-live">●</span> Connecting…';
+  else if (playing) dStatus.innerHTML = '<span class="st-live">●</span> On Air · Playing';
+  else if (started) dStatus.textContent = '❚❚ Paused';
+  else dStatus.textContent = 'Standby · Ready';
+}
+function showTrack(title, artist, animate){
+  if (title === shownTitle && artist === shownArtist) return;
+  shownTitle = title; shownArtist = artist;
+  var apply = function(){ dTitle.textContent = title || 'Jazz Ting Radio'; dArtist.textContent = artist || ''; };
+  if (animate && !reduced){
+    displayEl.classList.remove('swap'); void displayEl.offsetWidth;
+    apply(); displayEl.classList.add('swap');
+    setTimeout(function(){ displayEl.classList.remove('swap'); }, 560);
+  } else apply();
+  var now = $('qNow');
+  now.innerHTML = 'Now playing: ';
+  var b = document.createElement('b'); b.textContent = title || '';
+  now.appendChild(b);
+  now.appendChild(document.createTextNode(' — ' + (artist || '')));
+}
+function setTimes(){
+  dElapsed.textContent = fmtDur(curPosMs) || '0:00';
+  var rem = Math.max(0, (durMs||0) - curPosMs);
+  dRemain.textContent = '−' + (fmtDur(rem) || '0:00');
+  dFill.style.width = ((relPos||0)*100) + '%';
+  setGauge(relPos||0);
+}
+
+/* ── transport UI ──────────────────────────────────────── */
+var keyPlay=$('keyPlay'), keyPause=$('keyPause'), keyPrev=$('keyPrev'), keyNext=$('keyNext');
+function setPlayUI(){
+  keyPlay.classList.toggle('key-down', playing);
+  keyPlay.setAttribute('aria-pressed', playing?'true':'false');
+  keyPause.classList.toggle('key-down', !playing && everDown);
+  keyPause.setAttribute('aria-pressed', (!playing && everDown)?'true':'false');
+  keyPlay.classList.toggle('is-loading', loading);
+  $('onAirJewel').classList.toggle('lit', playing);
+  $('pilotJewel').classList.toggle('lit', playing);
+  $('vuL').classList.toggle('lit', playing);
+  $('vuR').classList.toggle('lit', playing);
+  document.body.classList.toggle('playing', playing);
+  $('pageRoot').classList.toggle('playing', playing);
+  var q = $('queueSection');
+  q.classList.toggle('paused', !playing);
+  setStatus();
+}
+function setLoading(on){
+  loading = on;
+  clearTimeout(loadTimer);
+  if (on) loadTimer = setTimeout(function(){ setLoading(false); }, 9000);
+  setPlayUI();
+}
+function momentary(key){ key.classList.add('key-down'); setTimeout(function(){ key.classList.remove('key-down'); }, 190); }
+
+/* ── playback core (same broadcast + shuffle as the bar) ── */
+function playAt(p){
+  if (!widget || !ready || !order.length) return;
+  pos = Math.max(0, Math.min(p, order.length-1));
+  started = true; curIdx = order[pos];
+  setLoading(true);
+  widget.skip(curIdx);
+  widget.play();
+  markQueue();
+}
+function startPlay(){
+  if (!ready) { pendingPlay = !pendingPlay; if (pendingPlay) setLoading(true); return; }
+  if (playing) return;
+  if (!started && order.length) playAt(0);
+  else { setLoading(true); widget.play(); }
+}
+function doPause(){
+  if (!ready) { pendingPlay = false; setLoading(false); return; }
+  if (playing || loading) widget.pause();
+  setLoading(false);
+}
+keyPlay.addEventListener('click', startPlay);
+keyPause.addEventListener('click', doPause);
+keyNext.addEventListener('click', function(){ momentary(keyNext); if (ready && order.length) playAt(pos<0 ? 0 : (pos+1)%order.length); });
+keyPrev.addEventListener('click', function(){ momentary(keyPrev); if (ready && order.length) playAt(pos<0 ? order.length-1 : (pos-1+order.length)%order.length); });
+
+/* ── volume knob ───────────────────────────────────────── */
+var knob=$('knob'), lampsBox=$('knobLamps'), NUM_LAMPS=9, lampEls=[];
+(function buildLamps(){
+  for (var i=0;i<NUM_LAMPS;i++){
+    var a = (-135 + i*(270/(NUM_LAMPS-1))) * Math.PI/180;
+    var dot = document.createElement('i');
+    dot.style.left = (50 + 50*Math.sin(a)) + '%';
+    dot.style.top  = (50 - 50*Math.cos(a)) + '%';
+    lampsBox.appendChild(dot); lampEls.push(dot);
+  }
+})();
+function renderVolume(){
+  knob.style.transform = 'rotate(' + (-135 + volume*2.7) + 'deg)';
+  knob.setAttribute('aria-valuenow', Math.round(volume));
+  $('volNum').textContent = Math.round(volume);
+  var lit = Math.round(volume/100*NUM_LAMPS);
+  lampEls.forEach(function(el,i){ el.classList.toggle('on', i<lit); });
+}
+function applyVolume(v){
+  volume = Math.max(0, Math.min(100, v));
+  renderVolume();
+  if (widget && ready) widget.setVolume(Math.round(volume));
+}
+(function wireKnob(){
+  var dragging=false, startY=0, startVol=0;
+  knob.addEventListener('pointerdown', function(e){ dragging=true; startY=e.clientY; startVol=volume; knob.setPointerCapture(e.pointerId); e.preventDefault(); });
+  knob.addEventListener('pointermove', function(e){ if (dragging) applyVolume(startVol + (startY - e.clientY)/1.7); });
+  knob.addEventListener('pointerup', function(){ dragging=false; });
+  knob.addEventListener('pointercancel', function(){ dragging=false; });
+  knob.addEventListener('wheel', function(e){ e.preventDefault(); applyVolume(volume + (e.deltaY<0 ? 5 : -5)); }, {passive:false});
+  knob.addEventListener('keydown', function(e){
+    if (e.key==='ArrowUp'||e.key==='ArrowRight'){ applyVolume(volume+5); e.preventDefault(); }
+    if (e.key==='ArrowDown'||e.key==='ArrowLeft'){ applyVolume(volume-5); e.preventDefault(); }
+  });
+  $('volUp').addEventListener('click', function(){ applyVolume(volume+5); });
+  $('volDown').addEventListener('click', function(){ applyVolume(volume-5); });
+})();
+renderVolume();
+
+/* ── queue (Record Bin track sheet) ────────────────────── */
+function renderQueue(){
+  var list = $('qList');
+  if (!sounds.length){ list.innerHTML = '<div class="q-loading">Loading the broadcast…</div>'; return; }
+  if (!order.length) buildOrder();
+  list.innerHTML = '';
+  order.forEach(function(i, p){
+    var s = sounds[i];
+    var row = document.createElement('button');
+    row.className = 'jt-qrow'; row.type = 'button'; row.setAttribute('data-idx', i);
+    row.innerHTML =
+      '<span class="q-spine" style="background:' + SPINE[i % SPINE.length] + '"></span>' +
+      '<span class="q-idx"><span class="q-idx-num">' + (p+1) + '</span>' +
+      '<span class="q-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
+      '<span class="q-main"><span class="q-title"></span><span class="q-artist"></span></span>' +
+      '<span class="q-tag" hidden>Up next</span>' +
+      '<span class="q-dur">' + (s.duration ? fmtDur(s.duration) : '—') + '</span>';
+    row.querySelector('.q-title').textContent = titleOf(s) || ('Track ' + (i+1));
+    row.querySelector('.q-artist').textContent = artistOf(s);
+    row.addEventListener('click', function(){ if (ready) playAt(p); });
+    list.appendChild(row);
+  });
+  markQueue();
+}
+function markQueue(){
+  document.querySelectorAll('.jt-qrow').forEach(function(row){
+    var i = Number(row.getAttribute('data-idx'));
+    var isNow = pos>=0 ? i===order[pos] : (order.length ? i===order[0] : i===curIdx);
+    var isNext = i===nextIdx();
+    row.classList.toggle('is-now', isNow);
+    row.classList.toggle('is-cued', isNow && !started);
+    row.classList.toggle('is-next', isNext);
+    var tag = row.querySelector('.q-tag');
+    if (tag){
+      if (isNow){ tag.hidden=false; tag.textContent = started ? 'Playing' : 'Cued'; }
+      else if (isNext){ tag.hidden=false; tag.textContent='Up next'; }
+      else tag.hidden = true;
+    }
+  });
+}
+
+/* ── now playing ───────────────────────────────────────── */
+function showCued(){
+  if (!sounds.length || !order.length) return;
+  var s = sounds[order[0]];
+  shownTitle = ''; // force showTrack to render
+  showTrack(titleOf(s), artistOf(s), false);
+  var now = $('qNow');
+  now.innerHTML = 'First up: ';
+  var b = document.createElement('b'); b.textContent = titleOf(s) || '';
+  now.appendChild(b);
+  now.appendChild(document.createTextNode(' — tap a track or press play.'));
+  markQueue();
+}
+function refreshNow(){
+  if (!widget || !ready) return;
+  if (!started){ showCued(); return; }
+  widget.getCurrentSoundIndex(function(idx){
+    if (typeof idx === 'number'){
+      if (started && order.length && pos>=0 && idx !== order[pos]){
+        var nowMs = Date.now();
+        if (nowMs - lastFix > 1500){ lastFix = nowMs; widget.skip(order[pos]); }
+        return;
+      }
+      curIdx = idx;
+    }
+    widget.getCurrentSound(function(sound){
+      if (sound) showTrack(titleOf(sound), artistOf(sound), true);
+      markQueue();
+    });
+  });
+}
+
+/* ── widget wiring ─────────────────────────────────────── */
+function init(){
+  var iframe = $('scPlayer');
+  if (!iframe || typeof SC === 'undefined'){ dStatus.textContent = 'Player unavailable'; return; }
+  widget = SC.Widget(iframe);
+  widget.bind(SC.Widget.Events.READY, function(){
+    ready = true;
+    widget.setVolume(Math.round(volume));
+    widget.getSounds(function(s){
+      sounds = s || [];
+      buildOrder();
+      renderQueue();
+      showCued();
+      if (pendingPlay){ pendingPlay=false; playAt(0); }
+    });
+  });
+  widget.bind(SC.Widget.Events.PLAY, function(){
+    playing = true; everDown = true;
+    setLoading(false);
+    refreshNow();
+    setTimeout(refreshNow, 700);
+    widget.getSounds(function(s){ if (s && s.length){ sounds = s; renderQueue(); } });
+  });
+  widget.bind(SC.Widget.Events.PAUSE, function(){
+    playing = false; setLoading(false); setPlayUI(); markQueue();
+  });
+  widget.bind(SC.Widget.Events.FINISH, function(){
+    if (started && pos>=0 && pos < order.length-1) playAt(pos+1);
+    else if (started && order.length){
+      var doneIdx = curIdx;
+      buildOrder();
+      if (order.length>1 && order[0]===doneIdx){ var t=order[0]; order[0]=order[1]; order[1]=t; }
+      renderQueue();
+      playAt(0);
+    } else refreshNow();
+  });
+  widget.bind(SC.Widget.Events.PLAY_PROGRESS, function(e){
+    if (!e) return;
+    if (typeof e.currentPosition === 'number') curPosMs = e.currentPosition;
+    if (typeof e.duration === 'number') durMs = e.duration;
+    if (typeof e.relativePosition === 'number') relPos = e.relativePosition;
+    setTimes();
+  });
+  setPlayUI();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+</body>
+</html>
