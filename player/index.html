@@ -63,8 +63,18 @@ a{color:inherit}
 .stage{display:flex;flex-direction:column;height:calc(100svh - 12px - env(safe-area-inset-bottom))}
 @media (min-width:720px){.stage{height:auto}}
 
-/* ── Footer strip (back disc + wordmark, moved from the top) ── */
-.foot{display:flex;align-items:center;gap:12px;padding:0 2px}
+/* ── Footer strip (back disc + wordmark, moved from the top) ──
+   The strip sits on its own walnut plinth — same wood, brass trim
+   and etched pinstripe as the cabinet — so it reads as the
+   machine's base, not text floating on the page's black. */
+.foot{display:flex;align-items:center;gap:12px;padding:13px 16px;position:relative;overflow:hidden;border-radius:14px;
+  background:
+    repeating-linear-gradient(93deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 7px),
+    linear-gradient(160deg,#513812 0%,#3d2a09 30%,#2a1c05 62%,#1d1304 100%);
+  border:1px solid rgba(200,168,32,.35);
+  box-shadow:0 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,150,.25), inset 0 -2px 6px rgba(0,0,0,.5)}
+.foot::after{content:'';position:absolute;inset:6px;border:1px solid rgba(200,168,32,.30);border-radius:9px;pointer-events:none;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.28), inset 0 0 0 4px rgba(176,112,58,.26)}
 .back-disc{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 38% 32%,#2a2010,#0d0a04);border:1px solid rgba(200,150,30,.6);color:var(--brass-light);
   text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,160,.25)}
@@ -88,7 +98,7 @@ a{color:inherit}
 }
 .face{
   flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;
-  position:relative;border-radius:14px;padding:14px 15px 12px;overflow:hidden;
+  position:relative;border-radius:14px;padding:14px 15px 16px;overflow:hidden;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
     linear-gradient(168deg,#26200c 0%,#1a1606 46%,#121003 100%);
@@ -108,22 +118,46 @@ a{color:inherit}
 .screw.bl{bottom:12px;left:12px}.screw.bl::before{transform:rotate(112deg)}
 .screw.br{bottom:12px;right:12px}.screw.br::before{transform:rotate(-18deg)}
 
-/* top valance: a plain dark walnut rail across the head of the
-   cabinet, composed around the phone's status bar. That zone has
-   three parts — time on the left, the Dynamic Island in the
-   center, signal/battery on the right — and the rail's height IS
-   that zone (the top safe-area inset): walnut fills the flanks
-   behind the indicators, nothing of the page's is placed in the
-   left, center, or right zone, and the faceplate, screws
-   included, starts clean below it. The whole top edge reads as
-   one intentional bar: phone info left and right, island center,
-   machine below. No content lives in the rail. */
-.valance{flex:none;height:calc(env(safe-area-inset-top, 0px) + 8px);margin-bottom:8px;border-radius:12px 12px 4px 4px;
+/* top valance — the Pinstripe Rail: a dark walnut rail across the
+   head of the cabinet, finished like furniture trim and composed
+   around the phone's status bar. The status zone has three parts
+   — time on the left, the Dynamic Island in the center,
+   signal/battery on the right — and the rail's top band IS that
+   zone (the top safe-area inset): walnut fills the flanks behind
+   the indicators, nothing of the page's sits in the left, center,
+   or right zone, and the faceplate starts clean below. Under the
+   status zone the rail carries the comms ticker (see .ticker): a
+   message scrolls across the band between two small brass screws
+   seated in the flanks, under the time and under the indicators,
+   then the rail rests plain before it repeats. A double
+   pinstripe — brass over copper, fading at the ends, the face's
+   own etch language — finishes the rail's lower edge. */
+.valance{flex:none;position:relative;height:calc(env(safe-area-inset-top, 0px) + 34px);margin-bottom:8px;border-radius:12px 12px 4px 4px;
   background:linear-gradient(180deg, rgba(18,11,2,.6), rgba(18,11,2,.16));
   box-shadow:inset 0 -1px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,150,.10)}
+.valance::before{content:'';position:absolute;left:14px;right:14px;bottom:7px;height:1px;
+  background:linear-gradient(90deg, rgba(200,168,32,0), rgba(200,168,32,.55) 12%, rgba(200,168,32,.55) 88%, rgba(200,168,32,0))}
+.valance::after{content:'';position:absolute;left:14px;right:14px;bottom:10.5px;height:1px;
+  background:linear-gradient(90deg, rgba(176,112,58,0), rgba(176,112,58,.5) 12%, rgba(176,112,58,.5) 88%, rgba(176,112,58,0))}
+.screw.mini{width:13px;height:13px;z-index:2}
+.screw.mini::before{left:1.5px;right:1.5px;height:1.8px;margin-top:-.9px}
+.screw.mini.sl{left:31px;top:calc(env(safe-area-inset-top, 0px) + 4px)}.screw.mini.sl::before{transform:rotate(38deg)}
+.screw.mini.sr{right:37px;top:calc(env(safe-area-inset-top, 0px) + 4px)}.screw.mini.sr::before{transform:rotate(-64deg)}
+/* the comms ticker: amber Courier on the walnut, clipped to the
+   channel between the flank screws, edges faded. The message is
+   set from COMMS_MESSAGE in the ticker script at the foot of the
+   page. Reduced motion never scrolls — .is-static centers it. */
+.ticker{position:absolute;left:54px;right:54px;top:calc(env(safe-area-inset-top, 0px) + 1px);height:20px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent)}
+.ticker-msg{position:absolute;left:0;top:50%;transform:translate(0,-50%);white-space:nowrap;opacity:0;
+  font-family:'Courier Prime',monospace;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--amber);text-shadow:0 0 9px rgba(255,176,58,.45), 0 1px 0 rgba(0,0,0,.6)}
+.ticker.is-static{left:34px;right:34px;display:flex;align-items:center;justify-content:center;-webkit-mask-image:none;mask-image:none}
+.ticker.is-static .ticker-msg{position:static;transform:none;opacity:1;font-size:10.5px;letter-spacing:.12em;text-align:center}
 
 /* brand row */
-.brandrow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 10px;flex:none}
+.brandrow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 8px;flex:none}
 .plate{
   background:linear-gradient(180deg,#2e2408,#1d1705);border:1px solid rgba(200,168,32,.4);border-radius:6px;
   padding:8px 14px 7px;box-shadow:inset 0 1px 0 rgba(240,222,140,.22), inset 0 -6px 12px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.45)}
@@ -144,17 +178,17 @@ a{color:inherit}
   background:linear-gradient(180deg,#0a0803,#141003);
   border:1px solid rgba(200,168,32,.35);
   box-shadow:inset 0 2px 10px rgba(0,0,0,.9), inset 0 -1px 0 rgba(240,222,140,.14), 0 2px 8px rgba(0,0,0,.5)}
-.vu svg{display:block;height:11.2svh;width:auto;max-width:100%;margin:0 auto}
+.vu svg{display:block;height:9.8svh;width:auto;max-width:100%;margin:0 auto}
 .vu .face-glow{position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:.25;transition:opacity .5s;
   background:radial-gradient(90% 90% at 50% 30%, rgba(255,190,80,.20), rgba(255,190,80,0) 70%)}
 .vu.lit .face-glow{opacity:.85}
 
 /* ── Display window ────────────────────────────────────── */
-.display{margin-top:10px;position:relative;border-radius:10px;overflow:hidden;flex:none;
+.display{margin-top:8px;position:relative;border-radius:10px;overflow:hidden;flex:none;
   background:linear-gradient(180deg,#070502,#0d0a04 55%,#080604);
   border:1px solid rgba(200,168,32,.4);
   box-shadow:inset 0 3px 16px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,207,110,.14), 0 2px 8px rgba(0,0,0,.5);
-  padding:13px 16px 12px}
+  padding:11px 16px 12px}
 .display::before{content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 34%)}
 .display::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
@@ -185,7 +219,7 @@ a{color:inherit}
 @keyframes dWipe{0%{opacity:.1;transform:translateX(10px)}100%{opacity:1;transform:none}}
 
 /* ── Detail strip: etched text · copper pipe · gauge ───── */
-.strip{display:flex;align-items:center;gap:14px;margin-top:10px;padding:0 6px;flex:none}
+.strip{display:flex;align-items:center;gap:14px;margin-top:8px;padding:0 6px;flex:none}
 .strip .etched{line-height:1.7}
 .pipe{flex:1;display:flex;align-items:center;min-width:52px}
 .pipe .tube{flex:1;height:11px;border-radius:5px;position:relative;
@@ -205,7 +239,7 @@ a{color:inherit}
 .gauge .g-lab{font-family:'Courier Prime',monospace;font-weight:700;font-size:8px;letter-spacing:.26em;color:#9a7c2c;margin-top:5px;text-transform:uppercase}
 
 /* ── Transport keys ────────────────────────────────────── */
-.keybed{margin-top:10px;border-radius:12px;padding:8px;flex:none;
+.keybed{margin-top:8px;border-radius:12px;padding:8px;flex:none;
   background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.28));
   border:1px solid rgba(0,0,0,.65);box-shadow:inset 0 3px 12px rgba(0,0,0,.85), inset 0 -1px 0 rgba(240,222,140,.1)}
 .keys{display:flex;gap:9px}
@@ -233,15 +267,15 @@ a{color:inherit}
 .key:focus-visible{outline:2px solid rgba(255,176,58,.8);outline-offset:2px}
 
 /* ── Lower row: pilot + volume ─────────────────────────── */
-.lower{display:flex;align-items:center;gap:16px;margin-top:12px;padding:0 6px;flex:none}
+.lower{display:flex;align-items:center;gap:12px;margin-top:10px;padding:0 26px 0 8px;flex:none}
 .pilot{display:flex;align-items:center;gap:9px;min-width:0}
-.vol{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+.vol{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .vol-step{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(200,150,30,.55);cursor:pointer;
   background:radial-gradient(circle at 38% 32%,#33270d,#120d04);color:var(--brass-light);
   font-family:'Courier Prime',monospace;font-weight:700;font-size:17px;line-height:1;
   display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,160,.3)}
 .vol-step:active{transform:translateY(1px)}
-.knob-wrap{position:relative;width:78px;height:78px;flex:none}
+.knob-wrap{position:relative;width:70px;height:70px;flex:none}
 .knob-lamps{position:absolute;inset:0;pointer-events:none}
 .knob-lamps i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;
   background:#33270a;box-shadow:inset 0 1px 2px rgba(0,0,0,.85);transition:all .2s}
@@ -352,7 +386,7 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
 .jtq.paused .q-eq i{animation-play-state:paused}
 
 /* ── Footer ────────────────────────────────────────────── */
-.foot{margin-top:26px}
+.foot{margin-top:14px}
 
 @media (min-width:640px){
   .face{padding:20px 22px 16px}
@@ -362,7 +396,7 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
   /* mid-height phones (Safari's svh lands here on the big iPhones):
      the display window is flex:none and never gives height back, so
      the meters and the spacing between sections give it back instead */
-  .vu svg{height:10.2svh}
+  .vu svg{height:9.2svh}
   .brandrow{padding-bottom:8px}
   .display{padding:11px 16px 10px}
   .strip{margin-top:8px}
@@ -372,41 +406,51 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
 }
 @media (max-height:740px){
   .cabinet{padding:6px}
-  .face{padding:10px 12px 8px}
-  .brandrow{padding-bottom:6px}
+  .face{padding:10px 12px 12px}
+  .brandrow{padding-bottom:4px}
   .plate{padding:6px 14px}
   .plate .p-name{font-size:19px}
-  .vu svg{height:8.2svh}
-  .display{margin-top:8px;padding:10px 14px 9px}
+  .vu svg{height:6.2svh}
+  .display{margin-top:6px;padding:10px 14px 9px}
+  /* short titles are the display's worst case at this height: the
+     base tier's big font makes its two-line reservation the tallest
+     object on the face, so every tier steps down a size here */
+  .d-title{font-size:23px}
+  .d-title.t-long{font-size:21px}
+  .d-title.t-xlong{font-size:18.5px}
   .d-times{margin-top:5px}
-  .strip{margin-top:4px}
+  .strip{margin-top:2px}
   .gauge .g-shell{width:46px;height:46px}
-  .keybed{margin-top:6px;padding:6px}
-  .key{padding:9px 4px 8px}
-  .qkey{margin-top:6px;padding:5px 12px}
-  .lower{margin-top:5px}
-  .knob-wrap{width:66px;height:66px}
+  .keybed{margin-top:4px;padding:5px}
+  .key{padding:7px 4px 7px}
+  .qkey{margin-top:4px;padding:4px 12px}
+  .lower{margin-top:3px}
+  .knob-wrap{width:60px;height:60px}
 }
 @media (max-width:430px){
   /* the volume row must live inside the face at phone widths:
      pilot label + readout + both steppers + knob, nothing clipped */
-  .lower{gap:8px;padding:0 2px}
+  .lower{gap:8px;padding:0 24px 0 8px}
   .pilot{gap:7px}
   .pilot .etched{letter-spacing:.16em}
   .vol{gap:8px}
   .vol-read .etched{letter-spacing:.16em}
   .vol-step{width:31px;height:31px;font-size:15px}
-  .knob-wrap{width:70px;height:70px}
+  .knob-wrap{width:62px;height:62px}
 }
 @media (max-width:375px){
   .pilot .etched{display:none}
   .vol-step{width:29px;height:29px}
-  .knob-wrap{width:64px;height:64px}
+  .knob-wrap{width:56px;height:56px}
 }
 @media (max-height:740px){
   /* after the width blocks so the short-screen knob wins over the
-     narrow-screen one — short screens need the height more */
-  .knob-wrap{width:60px;height:60px}
+     narrow-screen one — short screens need the height more. The
+     volume row also re-claims its screw clearance here: the short
+     ladder narrows the face padding, so the row's right inset
+     grows to keep the + stepper clear of the corner screw. */
+  .knob-wrap{width:54px;height:54px}
+  .lower{padding-right:30px}
 }
 @media (prefers-reduced-motion:reduce){
   .playing .valve svg{animation:none}
@@ -442,7 +486,7 @@ html.fx-in #pageRoot{transform:rotateY(-90deg)}
 
   <!-- ═══ THE CONSOLE ═══ -->
   <section class="cabinet" aria-label="Jazz Ting Radio broadcast console">
-    <div class="valance" aria-hidden="true"></div>
+    <div class="valance" aria-hidden="true"><span class="screw mini sl"></span><span class="screw mini sr"></span><div class="ticker" id="ticker"><span class="ticker-msg" id="tickerMsg"></span></div></div>
     <div class="face">
       <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
       <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
@@ -745,8 +789,8 @@ var knob=$('knob'), lampsBox=$('knobLamps'), NUM_LAMPS=9, lampEls=[];
   for (var i=0;i<NUM_LAMPS;i++){
     var a = (-135 + i*(270/(NUM_LAMPS-1))) * Math.PI/180;
     var dot = document.createElement('i');
-    dot.style.left = (50 + 50*Math.sin(a)) + '%';
-    dot.style.top  = (50 - 50*Math.cos(a)) + '%';
+    dot.style.left = (50 + 44*Math.sin(a)) + '%';
+    dot.style.top  = (50 - 44*Math.cos(a)) + '%';
     lampsBox.appendChild(dot); lampEls.push(dot);
   }
 })();
@@ -1048,6 +1092,51 @@ else init();
     if(dx>=80&&Math.abs(dy)<=60&&Math.abs(dy)<=dx*0.6&&dt<=700)goBack();
   },{passive:true});
   document.addEventListener('touchcancel',function(){swipeOk=false;},{passive:true});
+})();
+</script>
+<script>
+/* ── Comms ticker (the Pinstripe Rail) ─────────────────────
+   A single comms line that scrolls across the rail band under
+   the status zone, crosses, then lets the rail rest plain for
+   an interval before repeating — periodic, never a constant
+   loop. To rotate the message later, change COMMS_MESSAGE and
+   nothing else. Reduced motion: the message sits static and
+   centered in the band, no scroll, ever. */
+(function(){
+  var COMMS_MESSAGE = 'Smooth Jazz Criminal Riddim is out now';
+  var REST_MS = 12000;   /* plain-rail rest between passes */
+  var FIRST_MS = 1600;   /* first pass shortly after load */
+  var SPEED = 62;        /* scroll speed, px per second */
+  var band = document.getElementById('ticker');
+  var msg = document.getElementById('tickerMsg');
+  if(!band || !msg) return;
+  msg.textContent = COMMS_MESSAGE;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ band.classList.add('is-static'); return; }
+  var raf = null, timer = null;
+  function stop(){ if(raf) cancelAnimationFrame(raf); if(timer) clearTimeout(timer); raf = null; timer = null; }
+  function rest(){ msg.style.opacity = '0'; timer = setTimeout(scroll, REST_MS); }
+  function scroll(){
+    var bw = band.clientWidth, mw = msg.offsetWidth;
+    if(!bw || !mw){ rest(); return; }
+    var dur = ((bw + mw) / SPEED) * 1000, start = null;
+    msg.style.opacity = '1';
+    function frame(ts){
+      if(start === null) start = ts;
+      var p = (ts - start) / dur;
+      if(p >= 1){ raf = null; rest(); return; }
+      msg.style.transform = 'translate(' + (bw - p * (bw + mw)).toFixed(1) + 'px, -50%)';
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', function(){
+    stop();
+    if(!document.hidden){ msg.style.opacity = '0'; timer = setTimeout(scroll, 600); }
+  });
+  timer = setTimeout(scroll, FIRST_MS);
+  /* poke() starts a pass on demand (proofs, future comms hooks) */
+  window.jtComms = { message: COMMS_MESSAGE, poke: function(){ stop(); scroll(); } };
 })();
 </script>
 </body>
