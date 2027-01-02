@@ -127,7 +127,7 @@ body.pull-open{overflow:hidden}
 .endcap-rec .cap small{display:block;font-family:Archivo,sans-serif;text-transform:none;color:#e8d880;font-size:15px;margin-top:8px}
 .new-tag{display:inline-block;background:#d4b430;color:#1c1404;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px;padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}
 @media(max-width:560px){.endcap-rec{flex-direction:column;align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){.held .vinyl,.held .sleeve-big{animation:none}.spine,.wall-rec .sleeve,.held .vinyl,.pull-rec,.pull-flip,.pull-vinyl{transition:none}}
+@media(prefers-reduced-motion:reduce){.held .vinyl,.held .sleeve-big{animation:none}.spine,.wall-rec .sleeve,.held .vinyl,.pull-rec,.pull-flip,.pull-vinyl,.lift-vinyl{transition:none}}
 
 /* ===== 8B / Jazz Ting conversion (stamped splash system) ===== */
 :root{--bg:#120d04;--ink:#f4ecd8;--mut:#cbbd97;--brass:#c8a820;--brass2:#e8d880;--line:#c8a82044}
@@ -274,6 +274,19 @@ button.stream-btn{font:inherit;padding:0;cursor:pointer}
 .pull-open-btn{background:linear-gradient(180deg,var(--brass2),var(--brass));color:#1c1404}
 .pull-flip-btn{color:var(--ink);border-color:#c8a82088}
 .pull-hint{color:var(--mut)}
+/* straight-to-record lift (Dell 2027-01-01): tap a wall record, a crate
+   spine or the endcap and a generic black vinyl disc (grooves + gold
+   label, pure CSS — never fake cover art) rises up out of the top of
+   the sleeve, then the record page loads. No held inspection, no flip. */
+.sleeve img{position:relative;z-index:1}
+.lift-vinyl{position:absolute;left:4%;top:1%;width:92%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0c 0 2px,#1b1b20 2px 4px);box-shadow:0 16px 34px #000b;z-index:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.25,1)}
+.lift-vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,#ffffff26 55deg,transparent 85deg,transparent 200deg,#ffffff1c 220deg,transparent 255deg)}
+.lift-vinyl::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--accent,#c8a820);box-shadow:inset 0 0 0 6px #00000033}
+.lifting .lift-vinyl{transform:translateY(-58%) rotate(22deg)}
+.wall-rec.lifting,.endcap-rec.lifting{z-index:6}
+.spine{position:relative}
+.spine .lift-vinyl{left:50%;top:4px;width:38px;margin-left:-19px}
+.spine.lifting .lift-vinyl{transform:translateY(-128%) rotate(22deg)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 12px;text-align:center;color:var(--mut);font-size:14px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--brass2)}
