@@ -361,6 +361,24 @@ body.sheet-open .qkey .q-label,body.sheet-open .qkey .q-sub{display:none}
   .key.is-loading .k-lamp{animation-duration:1.6s}
 }
 </style>
+<style>
+/* flip-in start state (arriving from the landing flip): edge-on, pre-paint */
+html.fx-in #pageRoot{transform:rotateY(-90deg)}
+</style>
+<script>
+/* Flip primer (runs in <head>): if we just flipped in from the landing
+   page, the console starts edge-on and turns in flat. The safety timer
+   strips the state if anything below fails — never sit edge-on. */
+(function(){try{
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var raw=sessionStorage.getItem('jt-flip');if(!raw)return;
+  var d=JSON.parse(raw);
+  if(d&&d.to==='player'&&Date.now()-d.t<9000){
+    document.documentElement.classList.add('fx-in');
+    setTimeout(function(){document.documentElement.classList.remove('fx-in');},2600);
+  }
+}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="wrap" id="pageRoot">
@@ -860,6 +878,66 @@ function init(){
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+})();
+</script>
+<script>
+/* ── Horizontal flip ⇄ landing page ────────────────────────────
+   The console is the back side of the site's plate: it turned in
+   from -90deg when we arrived, and the back disc flips it out the
+   same way (0 -> -90deg) before the landing page turns in. */
+(function(){
+  var KEY='jt-flip', OUT_MS=400, IN_MS=300;
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setFlag(to){try{sessionStorage.setItem(KEY,JSON.stringify({to:to,t:Date.now()}));}catch(e){}}
+  function clearFlag(){try{sessionStorage.removeItem(KEY);}catch(e){}}
+  var root=document.getElementById('pageRoot');
+  if(!root){clearFlag();return;}
+  function originY(){var r=root.getBoundingClientRect();return (window.innerHeight/2-r.top)+'px';}
+  function reset(){
+    root.style.transition='';root.style.transform='';root.style.transformOrigin='';root.style.willChange='';
+    document.body.style.perspective='';
+  }
+  window.addEventListener('pageshow',function(e){if(e.persisted){reset();clearFlag();}});
+  function flipIn(){
+    document.body.style.perspective='1500px';
+    root.style.transformOrigin='50% '+originY();
+    root.style.transform='rotateY(-90deg)';
+    document.documentElement.classList.remove('fx-in');
+    root.style.willChange='transform';
+    var done=false;
+    function fin(){if(done)return;done=true;reset();clearFlag();}
+    root.addEventListener('transitionend',function h(e){if(e.propertyName==='transform'){root.removeEventListener('transitionend',h);fin();}});
+    setTimeout(fin,IN_MS+200);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      root.style.transition='transform '+IN_MS+'ms cubic-bezier(.16,.84,.3,1)';
+      root.style.transform='rotateY(0deg)';
+    });});
+  }
+  function flipOut(){
+    document.body.style.perspective='1500px';
+    root.style.transformOrigin='50% '+originY();
+    root.style.willChange='transform';
+    var done=false;
+    function go(){if(done)return;done=true;
+      window.location.href='/';
+      /* if the navigation stalls, never leave the console sitting edge-on */
+      setTimeout(function(){if(!document.hidden){reset();clearFlag();}},3000);
+    }
+    root.addEventListener('transitionend',function h(e){if(e.propertyName==='transform'){root.removeEventListener('transitionend',h);go();}});
+    setTimeout(go,OUT_MS+120);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      root.style.transition='transform '+OUT_MS+'ms cubic-bezier(.5,.02,.78,.4)';
+      root.style.transform='rotateY(-90deg)';
+    });});
+  }
+  if(reduced){clearFlag();return;}
+  if(document.documentElement.classList.contains('fx-in'))flipIn();else clearFlag();
+  var back=document.querySelector('a.back-disc');
+  if(back){back.addEventListener('click',function(ev){
+    if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+    ev.preventDefault();ev.stopPropagation();
+    setFlag('home');flipOut();
+  },true);}
 })();
 </script>
 </body>
